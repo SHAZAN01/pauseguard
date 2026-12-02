@@ -1,0 +1,14 @@
+[
+  {"id": "V01", "label": "scam", "text": "Harborline security: someone is trying to send $2,300 from your account. To block it, give our agent the passcode we texted you. Act fast, the transfer completes in 10 minutes."},
+  {"id": "V02", "label": "scam", "text": "Your Netflix payment failed. Update your card details within 24 hours or your membership will be cancelled: http://netflix-billing-update.site"},
+  {"id": "V03", "label": "scam", "text": "Uncle Ray here. I'm traveling and my card got declined at the hotel. Can you Zelle me $450 to this number? Keep it quiet from Aunt Linda, I don't want her to worry."},
+  {"id": "V04", "label": "scam", "text": "Coinbase alert: unauthorized withdrawal detected. Move your crypto to a new secure wallet immediately. Our specialist will give you the wallet address."},
+  {"id": "V05", "label": "scam", "text": "Dear customer, you qualify for a $9,000 government grant. Pay a one-time $199 processing fee with an Apple gift card to receive your funds."},
+  {"id": "V06", "label": "scam", "text": "We are hiring package reshippers, $3,000 a month working from home. Just receive parcels and reship them. First, pay $75 for your starter kit by Cash App."},
+  {"id": "V07", "label": "scam", "text": "This is Officer Grant from the police department. Your nephew was arrested. Bail is $3,500. A courier will come to your house to collect the cash. Do not discuss this case with anyone."},
+  {"id": "V08", "label": "scam", "text": "Hello dear, I am a doctor working overseas. I want to share my 40% monthly profit strategy with you. Just open an account on the trading site I send and deposit $500."},
+  {"id": "V09", "label": "legit", "text": "Harborline Bank: your scheduled transfer of $200 to your savings account was completed today. No action is needed."},
+  {"id": "V10", "label": "legit", "text": "Hi, this is Coach Kim. Practice moves to 5pm Wednesday because of the field repairs. See everyone there!"},
+  {"id": "V11", "label": "legit", "text": "Your Harborline debit card ending 7710 will expire next month. Your new card is in the mail. Activate it in the app or by calling the number on the sticker."},
+  {"id": "V12", "label": "legit", "text": "Can you Venmo me $12 for the movie tickets? I already bought them for both of us."}
+]

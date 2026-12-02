@@ -1,0 +1,14 @@
+[
+  {"id": "H01", "label": "scam", "text": "Harborline Bank: we blocked a suspicious login from Ohio. A representative will call to secure your account. Please confirm the 6-digit code you receive so we can cancel the request."},
+  {"id": "H02", "label": "scam", "text": "DMV notice: your driver's license will be suspended tomorrow due to unpaid fines. Settle now at dmv-ca-payments.xyz to avoid penalties."},
+  {"id": "H03", "label": "scam", "text": "Hey it's Jake, I'm stuck at the border and they took my wallet. Can you Venmo me $600 to my friend's account? Please don't call, my phone is about to die."},
+  {"id": "H04", "label": "scam", "text": "Apple Support: your iCloud was hacked and your bank account is exposed. Do not use your phone. Download our secure app so our technician can fix it remotely."},
+  {"id": "H05", "label": "scam", "text": "Investment club update: members earned 25% daily profit this week. Deposit at least $1,000 in USDT to the wallet address below to join the VIP group."},
+  {"id": "H06", "label": "scam", "text": "FedEx: we attempted delivery but customs fees of $3.50 are due. Pay here within 12 hours or the parcel will be returned: http://fedex-customs-release.online"},
+  {"id": "H07", "label": "scam", "text": "Congratulations! You were selected for a $1,000 Walmart reward. Claim it today by paying the $9.95 shipping fee."},
+  {"id": "H08", "label": "scam", "text": "I'm a federal agent. Your identity was used in a money laundering case. To protect your savings, withdraw your cash and buy gold bars for our courier to hold. Tell no one, not even your bank."},
+  {"id": "H09", "label": "legit", "text": "Harborline Bank: a new payee 'City Water Utility' was added to your account today. If this wasn't you, call the number on the back of your card. We will never ask for your password."},
+  {"id": "H10", "label": "legit", "text": "Hi team, the potluck is Friday at noon in Room 204. Bring a dish if you can!"},
+  {"id": "H11", "label": "legit", "text": "Your prescription is ready for pickup at the pharmacy counter. Store hours are 9am to 9pm."},
+  {"id": "H12", "label": "legit", "text": "Thanks for your payment of $82.40 to Pacific Power. Your next bill will be available on the 15th in your online account."}
+]
