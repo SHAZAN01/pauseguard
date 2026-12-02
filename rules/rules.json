@@ -3,7 +3,8 @@
  "languages": [
   "en",
   "es",
-  "zh"
+  "zh",
+  "ko"
  ],
  "signals": [
   {
@@ -13,12 +14,14 @@
    "label": {
     "en": "Pressure to act fast",
     "es": "Presión para actuar rápido",
-    "zh": "催促你马上行动"
+    "zh": "催促你马上行动",
+    "ko": "빠른 행동 압박"
    },
    "why": {
     "en": "Scammers rush you so you don't stop to think or check with someone.",
     "es": "Los estafadores lo apuran para que no se detenga a pensar ni consulte a nadie.",
-    "zh": "骗子催你快点行动，让你没时间思考或找人核实。"
+    "zh": "骗子催你快点行动，让你没时间思考或找人核实。",
+    "ko": "사기꾼은 당신이 생각할 시간이 없도록 급하게 몰아붙입니다."
    },
    "patterns": [
     "\\bwithin \\d+ (?:hours?|minutes?|hrs?)\\b",
@@ -41,7 +44,10 @@
     "立刻",
     "紧急",
     "尽快",
-    "今天之内"
+    "今天之内",
+    "즉시",
+    "긴급",
+    "지금 바로"
    ]
   },
   {
@@ -51,12 +57,14 @@
    "label": {
     "en": "Threats or fear",
     "es": "Amenazas o miedo",
-    "zh": "威胁或恐吓"
+    "zh": "威胁或恐吓",
+    "ko": "위협 또는 공포"
    },
    "why": {
     "en": "Real agencies and banks don't threaten arrest or instant account closure by text or phone.",
     "es": "Las agencias y los bancos reales no amenazan con arresto ni con cerrar su cuenta por mensaje o teléfono.",
-    "zh": "真正的机构和银行不会通过短信或电话威胁逮捕你或立即冻结账户。"
+    "zh": "真正的机构和银行不会通过短信或电话威胁逮捕你或立即冻结账户。",
+    "ko": "진짜 기관이나 은행은 문자나 전화로 체포 협박을 하지 않습니다."
    },
    "patterns": [
     "\\barrest(?:ed)?\\b",
@@ -83,7 +91,11 @@
     "法律责任",
     "逮捕",
     "通缉",
-    "涉嫌"
+    "涉嫌",
+    "체포",
+    "영장",
+    "동결",
+    "법적 조치"
    ]
   },
   {
@@ -93,12 +105,14 @@
    "label": {
     "en": "Asks for gift cards",
     "es": "Pide tarjetas de regalo",
-    "zh": "要求用礼品卡付款"
+    "zh": "要求用礼品卡付款",
+    "ko": "상품권 요구"
    },
    "why": {
     "en": "No real bank, company, or government office will ever ask you to pay with gift cards.",
     "es": "Ningún banco, empresa u oficina de gobierno real le pedirá pagar con tarjetas de regalo.",
-    "zh": "真正的银行、公司或政府机构绝不会要求你用礼品卡付款。"
+    "zh": "真正的银行、公司或政府机构绝不会要求你用礼品卡付款。",
+    "ko": "진짜 은행·회사·정부 기관은 절대 상품권으로 결제하라고 하지 않습니다."
    },
    "patterns": [
     "\\bgift ?cards?\\b",
@@ -109,7 +123,9 @@
     "\\bcard numbers? on the back\\b",
     "\\btarjetas? de regalo\\b",
     "礼品卡",
-    "购物卡"
+    "购物卡",
+    "기프트 카드",
+    "상품권"
    ]
   },
   {
@@ -119,12 +135,14 @@
    "label": {
     "en": "Asks for cryptocurrency",
     "es": "Pide criptomonedas",
-    "zh": "要求用加密货币付款"
+    "zh": "要求用加密货币付款",
+    "ko": "암호화폐 요구"
    },
    "why": {
     "en": "Crypto payments are almost impossible to reverse, which is why scammers demand them.",
     "es": "Los pagos en cripto casi nunca se pueden revertir; por eso los estafadores los exigen.",
-    "zh": "加密货币付款几乎无法追回，所以骗子专门要这个。"
+    "zh": "加密货币付款几乎无法追回，所以骗子专门要这个。",
+    "ko": "암호화폐 결제는 되돌리기 거의 불가능합니다—그래서 사기꾼이 요구하는 것입니다."
    },
    "patterns": [
     "\\bbitcoin\\b",
@@ -139,7 +157,10 @@
     "比特币",
     "虚拟货币",
     "加密货币",
-    "数字货币"
+    "数字货币",
+    "비트코인",
+    "암호화폐",
+    "코인"
    ]
   },
   {
@@ -149,12 +170,14 @@
    "label": {
     "en": "Asks for wire / instant payment",
     "es": "Pide transferencia o pago instantáneo",
-    "zh": "要求电汇或即时转账"
+    "zh": "要求电汇或即时转账",
+    "ko": "송금 또는 즉시 결제 요구"
    },
    "why": {
     "en": "Wires and instant payment apps work like cash: once sent, the money is usually gone.",
     "es": "Las transferencias y apps de pago instantáneo son como efectivo: una vez enviado, el dinero se pierde.",
-    "zh": "电汇和即时转账就像现金，一旦转出通常就追不回来。"
+    "zh": "电汇和即时转账就像现金，一旦转出通常就追不回来。",
+    "ko": "전신환·즉시 결제 앱은 현금과 같아서 한번 보내면 보통 돌아오지 않습니다."
    },
    "patterns": [
     "\\bwire (?:transfer|the money|funds)\\b",
@@ -178,12 +201,14 @@
    "label": {
     "en": "Asks for codes, PIN, or passwords",
     "es": "Pide códigos, PIN o contraseñas",
-    "zh": "索要验证码、PIN或密码"
+    "zh": "索要验证码、PIN或密码",
+    "ko": "코드·PIN·비밀번호 요구"
    },
    "why": {
     "en": "Your bank will never ask you to share a one-time code, PIN, or password.",
     "es": "Su banco nunca le pedirá compartir un código de un solo uso, su PIN o su contraseña.",
-    "zh": "你的银行绝不会要求你提供一次性验证码、PIN或密码。"
+    "zh": "你的银行绝不会要求你提供一次性验证码、PIN或密码。",
+    "ko": "은행은 절대 일회용 코드, PIN 또는 비밀번호를 공유하라고 요청하지 않습니다."
    },
    "patterns": [
     "\\bone[- ]time (?:code|passcode|password|pin)\\b",
@@ -210,7 +235,10 @@
     "身份证号",
     "银行卡号",
     "验证身份",
-    "社安号"
+    "社安号",
+    "인증번호",
+    "비밀번호",
+    "보안카드"
    ]
   },
   {
@@ -220,12 +248,14 @@
    "label": {
     "en": "Move money to a 'safe' account",
     "es": "Mover dinero a una cuenta 'segura'",
-    "zh": "把钱转到“安全账户”"
+    "zh": "把钱转到“安全账户”",
+    "ko": "'안전계좌'로 이체"
    },
    "why": {
     "en": "Banks never ask you to move money to a 'safe account' — that account belongs to the scammer.",
     "es": "Los bancos nunca le piden mover su dinero a una 'cuenta segura': esa cuenta es del estafador.",
-    "zh": "银行绝不会让你把钱转到“安全账户”——那个账户属于骗子。"
+    "zh": "银行绝不会让你把钱转到“安全账户”——那个账户属于骗子。",
+    "ko": "은행이 '안전계좌'로 돈을 이체하라고 하지 않습니다—그 계좌는 사기꾼 것입니다."
    },
    "patterns": [
     "\\bsafe (?:account|wallet)\\b",
@@ -239,7 +269,8 @@
     "安全账户",
     "指定账户",
     "保护(?:你|您)的资金",
-    "把(?:钱|存款)转到"
+    "把(?:钱|存款)转到",
+    "안전계좌"
    ]
   },
   {
@@ -249,12 +280,14 @@
    "label": {
     "en": "Asks you to keep it secret",
     "es": "Le pide guardar el secreto",
-    "zh": "要求你保密"
+    "zh": "要求你保密",
+    "ko": "비밀 유지 요구"
    },
    "why": {
     "en": "Secrecy cuts you off from people who could warn you. Real officials don't need it.",
     "es": "El secreto lo aísla de quienes podrían advertirle. Los funcionarios reales no lo necesitan.",
-    "zh": "要求保密是为了不让别人提醒你。真正的官员不需要你保密。"
+    "zh": "要求保密是为了不让别人提醒你。真正的官员不需要你保密。",
+    "ko": "비밀 유지는 도움을 받을 수 없게 만듭니다. 진짜 공무원은 이를 요구하지 않습니다."
    },
    "patterns": [
     "\\bdon'?t tell\\b",
@@ -280,7 +313,9 @@
     "不要告诉",
     "别告诉",
     "不要挂",
-    "不要跟[^。！？]{0,4}说"
+    "不要跟[^。！？]{0,4}说",
+    "비밀로",
+    "아무에게도 말하지"
    ]
   },
   {
@@ -290,12 +325,14 @@
    "label": {
     "en": "Asks for remote access to your device",
     "es": "Pide acceso remoto a su dispositivo",
-    "zh": "要求远程控制你的设备"
+    "zh": "要求远程控制你的设备",
+    "ko": "기기 원격 접근 요구"
    },
    "why": {
     "en": "Remote-access apps let a stranger see and control your device and your bank account.",
     "es": "Las apps de acceso remoto permiten que un extraño vea y controle su dispositivo y su cuenta.",
-    "zh": "远程控制软件会让陌生人看到并控制你的设备和银行账户。"
+    "zh": "远程控制软件会让陌生人看到并控制你的设备和银行账户。",
+    "ko": "원격 접근 앱은 낯선 사람이 당신의 기기와 계좌를 볼 수 있게 합니다."
    },
    "patterns": [
     "\\banydesk\\b",
@@ -320,12 +357,14 @@
    "label": {
     "en": "Prize or guaranteed returns",
     "es": "Premio o ganancias garantizadas",
-    "zh": "中奖或保证收益"
+    "zh": "中奖或保证收益",
+    "ko": "경품 또는 보장 수익"
    },
    "why": {
     "en": "If you have to pay to get a prize, or returns are 'guaranteed', it's a scam.",
     "es": "Si tiene que pagar para recibir un premio, o las ganancias están 'garantizadas', es una estafa.",
-    "zh": "如果领奖要先付钱，或者收益“保证”，那就是骗局。"
+    "zh": "如果领奖要先付钱，或者收益“保证”，那就是骗局。",
+    "ko": "상품을 받으려면 돈을 내야 하거나 수익을 '보장'한다면 사기입니다."
    },
    "patterns": [
     "\\byou(?:'ve| have)? won\\b",
@@ -360,12 +399,14 @@
    "label": {
     "en": "Refund / overpayment trick",
     "es": "Truco de reembolso o pago de más",
-    "zh": "退款/多付款骗局"
+    "zh": "退款/多付款骗局",
+    "ko": "환불/초과 결제 사기"
    },
    "why": {
     "en": "Fake 'overpayments' get you to send real money back before the original payment bounces.",
     "es": "Los 'pagos de más' falsos hacen que usted devuelva dinero real antes de que el pago original rebote.",
-    "zh": "假的“多付款”是让你先退回真钱，原来的付款随后会被退回。"
+    "zh": "假的“多付款”是让你先退回真钱，原来的付款随后会被退回。",
+    "ko": "가짜 '초과 결제'는 원래 결제가 반송되기 전에 실제 돈을 돌려보내게 합니다."
    },
    "patterns": [
     "\\boverpaid\\b",
@@ -390,12 +431,14 @@
    "label": {
     "en": "Pay a fee to get money or a job",
     "es": "Pagar una tarifa para recibir dinero o un trabajo",
-    "zh": "先交费才能拿钱或工作"
+    "zh": "先交费才能拿钱或工作",
+    "ko": "돈이나 일자리를 위한 선불 수수료"
    },
    "why": {
     "en": "Legit jobs and prizes don't make you pay first.",
     "es": "Los trabajos y premios legítimos no le cobran primero.",
-    "zh": "正规的工作和奖品不会让你先付钱。"
+    "zh": "正规的工作和奖品不会让你先付钱。",
+    "ko": "합법적인 일자리나 상품은 먼저 돈을 요구하지 않습니다."
    },
    "patterns": [
     "\\bprocessing fee\\b",
@@ -420,12 +463,14 @@
    "label": {
     "en": "Family emergency story",
     "es": "Historia de emergencia familiar",
-    "zh": "家人出事的故事"
+    "zh": "家人出事的故事",
+    "ko": "가족 긴급 상황 이야기"
    },
    "why": {
     "en": "Scammers pose as a loved one in trouble. Hang up and call the person on a number you already know.",
     "es": "Los estafadores se hacen pasar por un ser querido en apuros. Cuelgue y llame a esa persona a un número que ya conoce.",
-    "zh": "骗子会冒充遇到麻烦的亲人。挂断电话，用你原来就有的号码打给这个人。"
+    "zh": "骗子会冒充遇到麻烦的亲人。挂断电话，用你原来就有的号码打给这个人。",
+    "ko": "사기꾼이 어려움에 처한 가족인 척 합니다. 전화를 끊고 이미 아는 번호로 직접 연락하세요."
    },
    "patterns": [
     "\\bgrand(?:ma|pa|mother|father|son|daughter)\\b",
@@ -451,7 +496,11 @@
     "保释",
     "出事了",
     "新号码",
-    "换号码"
+    "换号码",
+    "할머니",
+    "할아버지",
+    "사고",
+    "보석금"
    ]
   },
   {
@@ -461,12 +510,14 @@
    "label": {
     "en": "Claims to be a bank, agency, or big company",
     "es": "Dice ser un banco, agencia o gran empresa",
-    "zh": "自称银行、政府机构或大公司"
+    "zh": "自称银行、政府机构或大公司",
+    "ko": "은행·기관·대기업 사칭"
    },
    "why": {
     "en": "Anyone can fake a name or caller ID. Contact the organization yourself using a number you trust.",
     "es": "Cualquiera puede falsificar un nombre o identificador de llamada. Comuníquese usted mismo con la organización.",
-    "zh": "任何人都能伪造名字或来电显示。请用你信任的号码自己联系该机构。"
+    "zh": "任何人都能伪造名字或来电显示。请用你信任的号码自己联系该机构。",
+    "ko": "누구나 이름이나 발신자 번호를 위조할 수 있습니다. 직접 신뢰하는 번호로 연락하세요."
    },
    "patterns": [
     "\\bfraud (?:department|team|alert|prevention)\\b",
@@ -500,7 +551,12 @@
     "警官",
     "海关",
     "安全中心",
-    "移民局"
+    "移民局",
+    "검찰",
+    "경찰청",
+    "금융감독원",
+    "영사관",
+    "대사관"
    ]
   },
   {
@@ -510,12 +566,14 @@
    "label": {
     "en": "Online contact pushing an investment",
     "es": "Contacto en línea que empuja una inversión",
-    "zh": "网上认识的人推荐投资"
+    "zh": "网上认识的人推荐投资",
+    "ko": "온라인 지인의 투자 권유"
    },
    "why": {
     "en": "Strangers who build trust online and then talk about investing are a top cause of losses.",
     "es": "Los desconocidos que ganan su confianza en línea y luego hablan de invertir causan grandes pérdidas.",
-    "zh": "网上先取得你信任、再谈投资的陌生人，是造成巨额损失的主要骗局。"
+    "zh": "网上先取得你信任、再谈投资的陌生人，是造成巨额损失的主要骗局。",
+    "ko": "온라인에서 신뢰를 쌓은 후 투자 이야기를 꺼내는 낯선 사람은 거액 손실의 주요 원인입니다."
    },
    "patterns": [
     "\\bmy uncle\\b.*\\b(?:trading|platform)\\b",
@@ -576,54 +634,63 @@
   "label": {
    "en": "Suspicious link",
    "es": "Enlace sospechoso",
-   "zh": "可疑链接"
+   "zh": "可疑链接",
+   "ko": "의심스러운 링크"
   },
   "intro": {
    "en": "This link",
    "es": "Este enlace",
-   "zh": "这个链接"
+   "zh": "这个链接",
+   "ko": "이 링크는"
   },
   "outro": {
    "en": "Type the company's address yourself instead.",
    "es": "Mejor escriba usted mismo la dirección de la empresa.",
-   "zh": "请自己输入公司的官方网址。"
+   "zh": "请自己输入公司的官方网址。",
+   "ko": "직접 회사 주소를 입력하세요."
   },
   "reasons": {
    "shortener": {
     "en": "uses a link shortener that hides the real website",
     "es": "usa un acortador que oculta el sitio real",
-    "zh": "使用了隐藏真实网址的短链接"
+    "zh": "使用了隐藏真实网址的短链接",
+    "ko": "실제 웹사이트를 숨기는 단축 링크를 사용합니다"
    },
    "tld": {
     "en": "uses an unusual web ending often used by scam sites",
     "es": "usa una terminación web poco común en sitios fraudulentos",
-    "zh": "使用了诈骗网站常用的罕见后缀"
+    "zh": "使用了诈骗网站常用的罕见后缀",
+    "ko": "사기 사이트에서 자주 쓰는 비정상적인 도메인을 사용합니다"
    },
    "lookalike": {
     "en": "looks like a copy-cat address (extra words and dashes)",
     "es": "parece una dirección imitada (palabras y guiones extra)",
-    "zh": "看起来是仿冒网址（多了词语和横线）"
+    "zh": "看起来是仿冒网址（多了词语和横线）",
+    "ko": "모방 주소처럼 보입니다（추가 단어와 대시）"
    },
    "ip": {
     "en": "is a raw number address, not a real company website",
     "es": "es una dirección numérica, no el sitio de una empresa",
-    "zh": "是纯数字地址，不是正规公司网站"
+    "zh": "是纯数字地址，不是正规公司网站",
+    "ko": "정규 회사 사이트가 아닌 숫자 주소입니다"
    },
    "http": {
     "en": "is not a secure (https) link",
     "es": "no es un enlace seguro (https)",
-    "zh": "不是安全的https链接"
+    "zh": "不是安全的https链接",
+    "ko": "보안(https) 링크가 아닙니다"
    }
   }
  },
- "negation": "(?:\\b(?:never|not|won'?t|will not|don'?t|do not|cannot|can'?t|no one|nobody|nunca|jam[aá]s)\\b|绝不|决不|从不|不会|请勿|切勿|不要)[^.!?\\n。！？]{0,40}$",
+ "negation": "(?:\\b(?:never|not|won'?t|will not|don'?t|do not|cannot|can'?t|no one|nobody|nunca|jam[aá]s)\\b|绝不|决不|从不|不会|请勿|切勿|不要|절대|요구하지 않습니다)[^.!?\\n。！？]{0,40}$",
  "playbooks": [
   {
    "id": "bank_impersonation",
    "name": {
     "en": "Bank impersonation",
     "es": "Suplantación de banco",
-    "zh": "冒充银行"
+    "zh": "冒充银行",
+    "ko": "은행 사칭"
    },
    "keywords": [
     "bank",
@@ -662,12 +729,14 @@
    "what_it_is": {
     "en": "Someone pretends to be your bank's fraud team to get your codes or make you move money.",
     "es": "Alguien se hace pasar por el equipo de fraude de su banco para obtener sus códigos o hacer que mueva su dinero.",
-    "zh": "有人冒充你银行的反诈团队，骗取验证码或让你转钱。"
+    "zh": "有人冒充你银行的反诈团队，骗取验证码或让你转钱。",
+    "ko": "누군가가 은행 반사기팀인 척하여 코드를 얻거나 돈을 이체하게 만듭니다."
    },
    "verify": {
     "en": "Hang up. Call the number printed on the back of your card or in your bank's official app.",
     "es": "Cuelgue. Llame al número impreso al reverso de su tarjeta o en la app oficial de su banco.",
-    "zh": "挂断电话，拨打你银行卡背面或银行官方App上的号码。"
+    "zh": "挂断电话，拨打你银行卡背面或银行官方App上的号码。",
+    "ko": "전화를 끊으세요. 카드 뒷면이나 은행 공식 앱에 있는 번호로 전화하세요."
    }
   },
   {
@@ -675,7 +744,8 @@
    "name": {
     "en": "Government impostor",
     "es": "Impostor del gobierno",
-    "zh": "冒充政府机构"
+    "zh": "冒充政府机构",
+    "ko": "정부기관 사칭"
    },
    "keywords": [
     "irs",
@@ -717,12 +787,14 @@
    "what_it_is": {
     "en": "Someone claims to be a government agency and threatens you unless you pay right away.",
     "es": "Alguien dice ser una agencia del gobierno y lo amenaza si no paga de inmediato.",
-    "zh": "有人自称政府机构，威胁你必须马上付钱。"
+    "zh": "有人自称政府机构，威胁你必须马上付钱。",
+    "ko": "누군가가 정부 기관이라고 주장하며 즉시 돈을 내지 않으면 위협합니다."
    },
    "verify": {
     "en": "Government agencies don't demand payment by phone, text, gift card, or crypto. Look up the agency's real number.",
     "es": "El gobierno no exige pagos por teléfono, mensaje, tarjeta de regalo ni cripto. Busque el número real de la agencia.",
-    "zh": "政府机构不会通过电话、短信、礼品卡或加密货币要钱。请自己查找该机构的真实电话。"
+    "zh": "政府机构不会通过电话、短信、礼品卡或加密货币要钱。请自己查找该机构的真实电话。",
+    "ko": "정부 기관은 전화·문자·상품권·암호화폐로 결제를 요구하지 않습니다. 실제 번호를 직접 찾아보세요."
    }
   },
   {
@@ -730,7 +802,8 @@
    "name": {
     "en": "Consulate / overseas police impostor",
     "es": "Impostor de consulado o policía extranjera",
-    "zh": "冒充领事馆或国内公安"
+    "zh": "冒充领事馆或国内公安",
+    "ko": "영사관·해외 경찰 사칭"
    },
    "keywords": [
     "consulate",
@@ -762,12 +835,14 @@
    "what_it_is": {
     "en": "Callers posing as a consulate or overseas police say you're under investigation, then demand money or secrecy.",
     "es": "Personas que se hacen pasar por un consulado o policía extranjera dicen que lo investigan y exigen dinero o secreto.",
-    "zh": "冒充领事馆或国内公安的人说你涉案，然后要求你转钱或保密。"
+    "zh": "冒充领事馆或国内公安的人说你涉案，然后要求你转钱或保密。",
+    "ko": "영사관이나 해외 경찰을 사칭하는 사람이 수사 중이라며 돈이나 비밀 유지를 요구합니다."
    },
    "verify": {
     "en": "Consulates and police never ask for money or bank details by phone. Hang up and call the consulate's official number yourself.",
     "es": "Los consulados y la policía nunca piden dinero ni datos bancarios por teléfono. Cuelgue y llame usted mismo al número oficial.",
-    "zh": "领事馆和公安绝不会通过电话要钱或银行信息。挂断后自己拨打领事馆官方电话核实。"
+    "zh": "领事馆和公安绝不会通过电话要钱或银行信息。挂断后自己拨打领事馆官方电话核实。",
+    "ko": "영사관과 경찰은 절대 전화로 돈이나 계좌 정보를 요구하지 않습니다. 전화를 끊고 공식 번호로 직접 연락하세요."
    }
   },
   {
@@ -775,7 +850,8 @@
    "name": {
     "en": "Tech support scam",
     "es": "Estafa de soporte técnico",
-    "zh": "冒充技术支持"
+    "zh": "冒充技术支持",
+    "ko": "기술 지원 사기"
    },
    "keywords": [
     "microsoft",
@@ -813,12 +889,14 @@
    "what_it_is": {
     "en": "A fake 'support agent' says your device is hacked or you're owed a refund, then takes control of it.",
     "es": "Un falso 'agente de soporte' dice que su equipo fue hackeado o que le deben un reembolso, y luego lo controla.",
-    "zh": "假“客服”说你的设备被黑或要给你退款，然后控制你的设备。"
+    "zh": "假“客服”说你的设备被黑或要给你退款，然后控制你的设备。",
+    "ko": "가짜 '지원 상담원'이 기기가 해킹됐거나 환불이 있다고 하며 기기를 원격 제어합니다."
    },
    "verify": {
     "en": "Never let a caller control your device. Close the window and contact the company through its official site.",
     "es": "Nunca deje que alguien controle su dispositivo. Cierre la ventana y contacte a la empresa por su sitio oficial.",
-    "zh": "绝不要让来电者控制你的设备。关闭窗口，通过官网联系该公司。"
+    "zh": "绝不要让来电者控制你的设备。关闭窗口，通过官网联系该公司。",
+    "ko": "절대 발신자가 기기를 제어하게 두지 마세요. 창을 닫고 공식 사이트에서 직접 연락하세요."
    }
   },
   {
@@ -826,7 +904,8 @@
    "name": {
     "en": "Family emergency (grandparent) scam",
     "es": "Estafa de emergencia familiar",
-    "zh": "冒充亲人求救"
+    "zh": "冒充亲人求救",
+    "ko": "가족 긴급 상황 (조부모) 사기"
    },
    "keywords": [
     "grandma",
@@ -871,12 +950,14 @@
    "what_it_is": {
     "en": "Someone pretends to be a relative in trouble and begs for money fast and in secret.",
     "es": "Alguien se hace pasar por un familiar en problemas y pide dinero rápido y en secreto.",
-    "zh": "有人冒充遇到麻烦的亲人，急着要钱还让你保密。"
+    "zh": "有人冒充遇到麻烦的亲人，急着要钱还让你保密。",
+    "ko": "누군가가 어려움에 처한 가족인 척하며 급하게 돈을 요구하고 비밀로 해달라고 합니다."
    },
    "verify": {
     "en": "Hang up and call your family member on the number you already have, or ask a question only they'd know.",
     "es": "Cuelgue y llame a su familiar al número que ya tiene, o hágale una pregunta que solo él o ella sabría.",
-    "zh": "挂断后用你原有的号码打给家人，或问一个只有他们知道答案的问题。"
+    "zh": "挂断后用你原有的号码打给家人，或问一个只有他们知道答案的问题。",
+    "ko": "전화를 끊고 이미 아는 번호로 가족에게 연락하거나, 그 사람만 알 수 있는 질문을 하세요."
    }
   },
   {
@@ -884,7 +965,8 @@
    "name": {
     "en": "Package / toll text scam",
     "es": "Estafa de paquete o peaje",
-    "zh": "包裹/过路费短信诈骗"
+    "zh": "包裹/过路费短信诈骗",
+    "ko": "택배·통행료 문자 사기"
    },
    "keywords": [
     "package",
@@ -923,12 +1005,14 @@
    "what_it_is": {
     "en": "A text says a package or toll payment is waiting, and the link steals your card details.",
     "es": "Un mensaje dice que tiene un paquete o un peaje pendiente, y el enlace roba los datos de su tarjeta.",
-    "zh": "短信说你有包裹或过路费待付，链接会盗取你的银行卡信息。"
+    "zh": "短信说你有包裹或过路费待付，链接会盗取你的银行卡信息。",
+    "ko": "문자에 택배나 통행료가 대기 중이라고 하며 링크로 카드 정보를 탈취합니다."
    },
    "verify": {
     "en": "Don't tap the link. Check your tracking number or toll account on the official website you type in yourself.",
     "es": "No toque el enlace. Revise su número de rastreo o cuenta de peaje en el sitio oficial que usted escriba.",
-    "zh": "不要点链接。自己输入官网地址查询快递单号或过路费账户。"
+    "zh": "不要点链接。自己输入官网地址查询快递单号或过路费账户。",
+    "ko": "링크를 탭하지 마세요. 직접 주소를 입력한 공식 웹사이트에서 운송장 번호나 통행료 계정을 확인하세요."
    }
   },
   {
@@ -936,7 +1020,8 @@
    "name": {
     "en": "Investment / romance scam",
     "es": "Estafa de inversión o romance",
-    "zh": "投资/杀猪盘诈骗"
+    "zh": "投资/杀猪盘诈骗",
+    "ko": "투자·로맨스 사기"
    },
    "keywords": [
     "investment",
@@ -978,12 +1063,14 @@
    "what_it_is": {
     "en": "A friendly stranger builds trust over days or weeks, then steers you into a fake investment.",
     "es": "Un desconocido amable gana su confianza durante días o semanas y luego lo lleva a una inversión falsa.",
-    "zh": "热情的陌生人花几天或几周取得你信任，再把你引向假投资（杀猪盘）。"
+    "zh": "热情的陌生人花几天或几周取得你信任，再把你引向假投资（杀猪盘）。",
+    "ko": "친절한 낯선 사람이 며칠·몇 주에 걸쳐 신뢰를 쌓은 후 가짜 투자로 유도합니다."
    },
    "verify": {
     "en": "Never invest through a platform a new online contact recommends. Talk to someone you trust first.",
     "es": "Nunca invierta en una plataforma que le recomiende un contacto nuevo en línea. Hable primero con alguien de confianza.",
-    "zh": "绝不要在网上新认识的人推荐的平台投资。先和你信任的人商量。"
+    "zh": "绝不要在网上新认识的人推荐的平台投资。先和你信任的人商量。",
+    "ko": "새로 온라인에서 알게 된 사람이 추천하는 플랫폼에 절대 투자하지 마세요. 먼저 신뢰하는 사람과 상담하세요."
    }
   },
   {
@@ -991,7 +1078,8 @@
    "name": {
     "en": "Fake job / overpayment scam",
     "es": "Estafa de trabajo falso o pago de más",
-    "zh": "假工作/多付款诈骗"
+    "zh": "假工作/多付款诈骗",
+    "ko": "가짜 취업·초과 결제 사기"
    },
    "keywords": [
     "job",
@@ -1027,12 +1115,14 @@
    "what_it_is": {
     "en": "A 'job' or buyer sends a check, then asks you to send part of it back before it bounces.",
     "es": "Un 'trabajo' o comprador le manda un cheque y le pide devolver una parte antes de que rebote.",
-    "zh": "所谓“工作”或买家给你寄支票，然后让你在支票退票前先退回一部分钱。"
+    "zh": "所谓“工作”或买家给你寄支票，然后让你在支票退票前先退回一部分钱。",
+    "ko": "'취업' 또는 구매자가 수표를 보내고 반송되기 전에 일부를 돌려달라고 합니다."
    },
    "verify": {
     "en": "Never send money back from a check you just deposited. Wait until your bank confirms the check is real.",
     "es": "Nunca devuelva dinero de un cheque que acaba de depositar. Espere a que su banco confirme que es real.",
-    "zh": "刚存入的支票，绝不要先退钱。等银行确认支票真实再说。"
+    "zh": "刚存入的支票，绝不要先退钱。等银行确认支票真实再说。",
+    "ko": "방금 입금한 수표에서 절대 돈을 돌려보내지 마세요. 은행이 수표가 실제임을 확인할 때까지 기다리세요."
    }
   },
   {
@@ -1040,7 +1130,8 @@
    "name": {
     "en": "Prize / lottery scam",
     "es": "Estafa de premio o lotería",
-    "zh": "中奖诈骗"
+    "zh": "中奖诈骗",
+    "ko": "경품·복권 사기"
    },
    "keywords": [
     "won",
@@ -1072,12 +1163,14 @@
    "what_it_is": {
     "en": "You're told you won something but must pay a fee first.",
     "es": "Le dicen que ganó algo, pero que primero debe pagar una tarifa.",
-    "zh": "说你中奖了，但要先交费。"
+    "zh": "说你中奖了，但要先交费。",
+    "ko": "당첨되었다고 하지만 먼저 수수료를 내야 한다고 합니다."
    },
    "verify": {
     "en": "You never have to pay to collect a real prize. Ignore it.",
     "es": "Nunca tiene que pagar para cobrar un premio real. Ignórelo.",
-    "zh": "真正的奖品绝不需要先付钱。直接忽略。"
+    "zh": "真正的奖品绝不需要先付钱。直接忽略。",
+    "ko": "진짜 경품을 받는 데 돈을 낼 필요가 없습니다. 무시하세요."
    }
   }
  ],
@@ -1086,7 +1179,8 @@
   "name": {
    "en": "No clear scam pattern",
    "es": "Sin patrón claro de estafa",
-   "zh": "未发现明显的诈骗模式"
+   "zh": "未发现明显的诈骗模式",
+   "ko": "명확한 사기 패턴 없음"
   },
   "keywords": [],
   "entities": [],
@@ -1094,12 +1188,14 @@
   "what_it_is": {
    "en": "This doesn't match a common scam pattern.",
    "es": "No coincide con un patrón de estafa común.",
-   "zh": "不符合常见的诈骗模式。"
+   "zh": "不符合常见的诈骗模式。",
+   "ko": "일반적인 사기 패턴과 일치하지 않습니다."
   },
   "verify": {
    "en": "If in doubt, contact the company yourself using a number or website you already trust.",
    "es": "Si tiene dudas, contacte usted mismo a la empresa con un número o sitio que ya conoce.",
-   "zh": "如有疑问，请用你信任的电话或网站自己联系该公司。"
+   "zh": "如有疑问，请用你信任的电话或网站自己联系该公司。",
+   "ko": "의심스러우면 직접 신뢰하는 번호나 웹사이트로 해당 회사에 연락하세요."
   }
  },
  "floors": [
@@ -1286,7 +1382,8 @@
     "label": {
      "en": "No payment yet",
      "es": "Aún sin pago",
-     "zh": "尚未付款"
+     "zh": "尚未付款",
+     "ko": "아직 결제 없음"
     }
    },
    "card": {
@@ -1294,7 +1391,8 @@
     "label": {
      "en": "Debit / credit card",
      "es": "Tarjeta de débito o crédito",
-     "zh": "借记卡/信用卡"
+     "zh": "借记卡/信用卡",
+     "ko": "직불카드/신용카드"
     }
    },
    "bank_transfer": {
@@ -1302,7 +1400,8 @@
     "label": {
      "en": "Bank transfer (ACH)",
      "es": "Transferencia bancaria (ACH)",
-     "zh": "银行转账（ACH）"
+     "zh": "银行转账（ACH）",
+     "ko": "계좌이체 (ACH)"
     }
    },
    "p2p": {
@@ -1310,7 +1409,8 @@
     "label": {
      "en": "Zelle / Venmo / Cash App",
      "es": "Zelle / Venmo / Cash App",
-     "zh": "Zelle / Venmo / Cash App"
+     "zh": "Zelle / Venmo / Cash App",
+     "ko": "Zelle / Venmo / Cash App"
     }
    },
    "wire": {
@@ -1318,7 +1418,8 @@
     "label": {
      "en": "Wire transfer",
      "es": "Transferencia cablegráfica",
-     "zh": "电汇"
+     "zh": "电汇",
+     "ko": "전신환"
     }
    },
    "gift_card": {
@@ -1326,7 +1427,8 @@
     "label": {
      "en": "Gift cards",
      "es": "Tarjetas de regalo",
-     "zh": "礼品卡"
+     "zh": "礼品卡",
+     "ko": "상품권"
     }
    },
    "crypto": {
@@ -1334,7 +1436,8 @@
     "label": {
      "en": "Crypto / Bitcoin ATM",
      "es": "Cripto / cajero de Bitcoin",
-     "zh": "加密货币/比特币ATM"
+     "zh": "加密货币/比特币ATM",
+     "ko": "암호화폐/비트코인 ATM"
     }
    }
   },
@@ -1359,59 +1462,70 @@
    "method": {
     "en": "Payment method is {label} (+{p})",
     "es": "Método de pago: {label} (+{p})",
-    "zh": "付款方式：{label}（+{p}）"
+    "zh": "付款方式：{label}（+{p}）",
+    "ko": "결제 방법: {label} (+{p})"
    },
    "new_payee": {
     "en": "Paying someone new (+10)",
     "es": "Pago a alguien nuevo (+10)",
-    "zh": "付款给新收款人（+10）"
+    "zh": "付款给新收款人（+10）",
+    "ko": "새로운 수취인에게 결제 (+10)"
    },
    "inbound": {
     "en": "They contacted you first (+10)",
     "es": "Ellos lo contactaron primero (+10)",
-    "zh": "对方主动联系你（+10）"
+    "zh": "对方主动联系你（+10）",
+    "ko": "상대방이 먼저 연락함 (+10)"
    },
    "amount_high": {
     "en": "Large amount, $5,000 or more (+15)",
     "es": "Monto alto, $5,000 o más (+15)",
-    "zh": "大额，5000美元或以上（+15）"
+    "zh": "大额，5000美元或以上（+15）",
+    "ko": "고액, $5,000 이상 (+15)"
    },
    "amount_mid": {
     "en": "Amount is $1,000 or more (+8)",
     "es": "Monto de $1,000 o más (+8)",
-    "zh": "金额1000美元或以上（+8）"
+    "zh": "金额1000美元或以上（+8）",
+    "ko": "금액 $1,000 이상 (+8)"
    }
   },
   "shared_options": {
    "code": {
     "en": "A one-time code",
     "es": "Un código de un solo uso",
-    "zh": "一次性验证码"
+    "zh": "一次性验证码",
+    "ko": "일회용 코드"
    },
    "password": {
     "en": "A password or PIN",
     "es": "Una contraseña o PIN",
-    "zh": "密码或PIN"
+    "zh": "密码或PIN",
+    "ko": "비밀번호 또는 PIN"
    },
    "card": {
     "en": "Card number",
     "es": "Número de tarjeta",
-    "zh": "银行卡号"
+    "zh": "银行卡号",
+    "ko": "카드 번호"
    },
    "ssn": {
     "en": "Social Security number",
     "es": "Número de Seguro Social",
-    "zh": "社会安全号码"
+    "zh": "社会安全号码",
+    "ko": "사회보장번호"
    },
    "remote": {
     "en": "Installed an app / gave remote access",
     "es": "Instalé una app / di acceso remoto",
-    "zh": "安装了App/给了远程控制"
+    "zh": "安装了App/给了远程控制",
+    "ko": "앱 설치 / 원격 접근 허용"
    },
    "money": {
     "en": "Already sent money",
     "es": "Ya envié dinero",
-    "zh": "已经转了钱"
+    "zh": "已经转了钱",
+    "ko": "이미 돈을 보냈음"
    }
   }
  },
@@ -1420,60 +1534,71 @@
    "Low": {
     "en": "Low",
     "es": "Bajo",
-    "zh": "低"
+    "zh": "低",
+    "ko": "낮음"
    },
    "Medium": {
     "en": "Medium",
     "es": "Medio",
-    "zh": "中"
+    "zh": "中",
+    "ko": "중간"
    },
    "High": {
     "en": "High",
     "es": "Alto",
-    "zh": "高"
+    "zh": "高",
+    "ko": "높음"
    },
    "Critical": {
     "en": "Critical",
     "es": "Crítico",
-    "zh": "极高"
+    "zh": "极高",
+    "ko": "위험"
    }
   },
   "coach_intro": {
    "Critical": {
     "en": "Stop — this looks like a scam.",
     "es": "Alto: esto parece una estafa.",
-    "zh": "停下——这看起来是诈骗。"
+    "zh": "停下——这看起来是诈骗。",
+    "ko": "중단하세요 — 이것은 사기처럼 보입니다."
    },
    "High": {
     "en": "Be very careful — this has strong scam warning signs.",
     "es": "Tenga mucho cuidado: tiene señales fuertes de estafa.",
-    "zh": "务必小心——有明显的诈骗迹象。"
+    "zh": "务必小心——有明显的诈骗迹象。",
+    "ko": "매우 주의하세요 — 강력한 사기 경고 신호가 있습니다."
    },
    "Medium": {
     "en": "Slow down — this has some warning signs.",
     "es": "Vaya despacio: tiene algunas señales de alerta.",
-    "zh": "先别急——有一些可疑迹象。"
+    "zh": "先别急——有一些可疑迹象。",
+    "ko": "서두르지 마세요 — 경고 신호가 몇 가지 있습니다."
    },
    "Low": {
     "en": "This looks mostly normal, but stay alert.",
     "es": "Parece normal, pero manténgase alerta.",
-    "zh": "看起来基本正常，但请保持警惕。"
+    "zh": "看起来基本正常，但请保持警惕。",
+    "ko": "대부분 정상으로 보이지만 주의를 유지하세요."
    }
   },
   "coach_none": {
    "en": "PauseGuard didn't find common scam warning signs in this message. That doesn't guarantee it's safe — if it asks for money or personal details, contact the company yourself using a number or website you already trust.",
    "es": "PauseGuard no encontró señales comunes de estafa en este mensaje. Eso no garantiza que sea seguro: si le pide dinero o datos personales, contacte usted mismo a la empresa con un número o sitio que ya conoce.",
-   "zh": "PauseGuard 没有在这条消息中发现常见的诈骗迹象。但这不代表一定安全——如果对方要钱或个人信息，请用你信任的电话或网站自己联系该公司。"
+   "zh": "PauseGuard 没有在这条消息中发现常见的诈骗迹象。但这不代表一定安全——如果对方要钱或个人信息，请用你信任的电话或网站自己联系该公司。",
+   "ko": "PauseGuard가 이 메시지에서 일반적인 사기 경고 신호를 발견하지 못했습니다. 그렇다고 반드시 안전하다는 의미는 아닙니다—돈이나 개인 정보를 요구하면 직접 신뢰하는 번호나 웹사이트로 해당 회사에 연락하세요."
   },
   "coach_kind": {
    "en": " It matches the **{name}** pattern. {what}",
    "es": " Coincide con el patrón de **{name}**. {what}",
-   "zh": "这符合**{name}**的模式。{what}"
+   "zh": "这符合**{name}**的模式。{what}",
+   "ko": "이것은 **{name}** 패턴과 일치합니다. {what}"
   },
   "next_step": {
    "en": "**Safest next step:**",
    "es": "**El paso más seguro:**",
-   "zh": "**最安全的下一步：**"
+   "zh": "**最安全的下一步：**",
+   "ko": "**가장 안전한 다음 단계:**"
   },
   "actions": {
    "money": {
@@ -1481,12 +1606,14 @@
     "title": {
      "en": "Call your bank's fraud line now",
      "es": "Llame ya a la línea de fraude de su banco",
-     "zh": "立即致电银行反诈热线"
+     "zh": "立即致电银行反诈热线",
+     "ko": "지금 바로 은행 사기 신고 전화"
     },
     "detail": {
      "en": "Use the number on the back of your card. Ask them to stop or recall the payment — the sooner you call, the better the chance.",
      "es": "Use el número al reverso de su tarjeta. Pida detener o recuperar el pago: mientras antes llame, mejor.",
-     "zh": "拨打银行卡背面的号码，要求止付或追回款项——越早打，机会越大。"
+     "zh": "拨打银行卡背面的号码，要求止付或追回款项——越早打，机会越大。",
+     "ko": "카드 뒷면 번호로 전화하세요. 결제 중단 또는 환수를 요청하세요—빨리 전화할수록 가능성이 높아집니다."
     }
    },
    "lock": {
@@ -1494,12 +1621,14 @@
     "title": {
      "en": "Lock your account",
      "es": "Bloquee su cuenta",
-     "zh": "锁定你的账户"
+     "zh": "锁定你的账户",
+     "ko": "계좌 잠금"
     },
     "detail": {
      "en": "Freeze your card in your bank app and change your online banking password from a device you trust.",
      "es": "Congele su tarjeta en la app de su banco y cambie su contraseña desde un dispositivo de confianza.",
-     "zh": "在银行App里冻结银行卡，并用可信的设备修改网银密码。"
+     "zh": "在银行App里冻结银行卡，并用可信的设备修改网银密码。",
+     "ko": "은행 앱에서 카드를 동결하고 신뢰할 수 있는 기기에서 인터넷 뱅킹 비밀번호를 변경하세요."
     }
    },
    "identity": {
@@ -1507,12 +1636,14 @@
     "title": {
      "en": "Protect your identity",
      "es": "Proteja su identidad",
-     "zh": "保护你的身份信息"
+     "zh": "保护你的身份信息",
+     "ko": "신원 보호"
     },
     "detail": {
      "en": "Go to IdentityTheft.gov for a recovery plan and consider a credit freeze with the three credit bureaus.",
      "es": "Visite IdentityTheft.gov para un plan de recuperación y considere congelar su crédito en las tres agencias.",
-     "zh": "访问 IdentityTheft.gov 获取恢复方案，并考虑在三大征信机构冻结信用。"
+     "zh": "访问 IdentityTheft.gov 获取恢复方案，并考虑在三大征信机构冻结信用。",
+     "ko": "신원 도용 복구 계획을 위해 IdentityTheft.gov를 방문하고 세 곳의 신용 기관에서 신용 동결을 고려하세요."
     }
    },
    "device": {
@@ -1520,12 +1651,14 @@
     "title": {
      "en": "Disconnect and clean your device",
      "es": "Desconecte y limpie su dispositivo",
-     "zh": "断网并清理设备"
+     "zh": "断网并清理设备",
+     "ko": "기기 연결 해제 및 정리"
     },
     "detail": {
      "en": "Turn off Wi-Fi, uninstall the remote-access app, and have the device checked before using online banking again.",
      "es": "Apague el Wi-Fi, desinstale la app de acceso remoto y revise el equipo antes de volver a usar la banca en línea.",
-     "zh": "关闭Wi-Fi，卸载远程控制软件，检查设备后再使用网银。"
+     "zh": "关闭Wi-Fi，卸载远程控制软件，检查设备后再使用网银。",
+     "ko": "Wi-Fi를 끄고, 원격 접근 앱을 제거하고, 인터넷 뱅킹을 다시 사용하기 전에 기기를 점검하세요."
     }
    },
    "stop": {
@@ -1533,12 +1666,14 @@
     "title": {
      "en": "Don't pay, don't reply, don't click",
      "es": "No pague, no responda, no haga clic",
-     "zh": "不付款、不回复、不点链接"
+     "zh": "不付款、不回复、不点链接",
+     "ko": "결제하지 말고, 답장하지 말고, 클릭하지 마세요"
     },
     "detail": {
      "en": "Stop all contact. Do not send money, codes, or personal details.",
      "es": "Corte todo contacto. No envíe dinero, códigos ni datos personales.",
-     "zh": "停止一切联系。不要转钱、不要给验证码或个人信息。"
+     "zh": "停止一切联系。不要转钱、不要给验证码或个人信息。",
+     "ko": "모든 연락을 중단하세요. 돈, 코드, 개인 정보를 보내지 마세요."
     }
    },
    "verify": {
@@ -1546,7 +1681,8 @@
     "title": {
      "en": "Verify on your own",
      "es": "Verifique por su cuenta",
-     "zh": "自己核实"
+     "zh": "自己核实",
+     "ko": "직접 확인"
     },
     "detail": null
    },
@@ -1555,12 +1691,14 @@
     "title": {
      "en": "Tell someone you trust",
      "es": "Cuénteselo a alguien de confianza",
-     "zh": "告诉你信任的人"
+     "zh": "告诉你信任的人",
+     "ko": "신뢰하는 사람에게 알리세요"
     },
     "detail": {
      "en": "Scammers rely on secrecy. A 2-minute call with family or a friend can stop a loss.",
      "es": "Los estafadores dependen del secreto. Una llamada de 2 minutos con familia o amigos puede evitar una pérdida.",
-     "zh": "骗子靠的就是保密。和家人朋友通个两分钟电话，就可能避免损失。"
+     "zh": "骗子靠的就是保密。和家人朋友通个两分钟电话，就可能避免损失。",
+     "ko": "사기꾼은 비밀 유지에 의존합니다. 가족이나 친구와 2분간 통화하면 손실을 막을 수 있습니다."
     }
    },
    "pause": {
@@ -1568,12 +1706,14 @@
     "title": {
      "en": "Pause before acting",
      "es": "Haga una pausa antes de actuar",
-     "zh": "先暂停，再行动"
+     "zh": "先暂停，再行动",
+     "ko": "행동 전에 멈추세요"
     },
     "detail": {
      "en": "Don't use links or numbers in the message. ",
      "es": "No use enlaces ni números del mensaje. ",
-     "zh": "不要使用消息里的链接或号码。"
+     "zh": "不要使用消息里的链接或号码。",
+     "ko": "메시지에 있는 링크나 번호를 사용하지 마세요. "
     }
    },
    "alert": {
@@ -1581,12 +1721,14 @@
     "title": {
      "en": "Stay alert",
      "es": "Manténgase alerta",
-     "zh": "保持警惕"
+     "zh": "保持警惕",
+     "ko": "주의를 유지하세요"
     },
     "detail": {
      "en": "If it later asks for money, codes, or personal info, run it through PauseGuard again.",
      "es": "Si luego le pide dinero, códigos o datos personales, vuelva a revisarlo con PauseGuard.",
-     "zh": "如果之后对方要钱、验证码或个人信息，请再用 PauseGuard 检查一次。"
+     "zh": "如果之后对方要钱、验证码或个人信息，请再用 PauseGuard 检查一次。",
+     "ko": "나중에 돈, 코드, 개인 정보를 요구하면 PauseGuard로 다시 확인하세요."
     }
    },
    "ftc": {
@@ -1594,12 +1736,14 @@
     "title": {
      "en": "Report the scam to the FTC",
      "es": "Reporte la estafa a la FTC",
-     "zh": "向FTC举报诈骗"
+     "zh": "向FTC举报诈骗",
+     "ko": "FTC에 사기 신고"
     },
     "detail": {
      "en": "Reporting helps stop scammers: https://reportfraud.ftc.gov",
      "es": "Reportar ayuda a detener a los estafadores: https://reportfraud.ftc.gov",
-     "zh": "举报有助于阻止骗子：https://reportfraud.ftc.gov"
+     "zh": "举报有助于阻止骗子：https://reportfraud.ftc.gov",
+     "ko": "신고는 사기꾼을 막는 데 도움이 됩니다: https://reportfraud.ftc.gov"
     }
    },
    "spam_text": {
@@ -1607,12 +1751,14 @@
     "title": {
      "en": "Forward scam texts to 7726 (SPAM)",
      "es": "Reenvíe los mensajes de estafa al 7726 (SPAM)",
-     "zh": "把诈骗短信转发到7726（SPAM）"
+     "zh": "把诈骗短信转发到7726（SPAM）",
+     "ko": "사기 문자를 7726(SPAM)으로 전달"
     },
     "detail": {
      "en": "Then delete the text. Most U.S. carriers support this.",
      "es": "Luego borre el mensaje. La mayoría de las compañías de EE. UU. lo aceptan.",
-     "zh": "然后删除短信。美国大多数运营商都支持。"
+     "zh": "然后删除短信。美国大多数运营商都支持。",
+     "ko": "그런 다음 문자를 삭제하세요. 대부분의 미국 통신사에서 지원합니다."
     }
    },
    "ic3": {
@@ -1620,12 +1766,14 @@
     "title": {
      "en": "Report internet crime to the FBI",
      "es": "Reporte el delito al FBI",
-     "zh": "向FBI举报网络犯罪"
+     "zh": "向FBI举报网络犯罪",
+     "ko": "FBI에 인터넷 범죄 신고"
     },
     "detail": {
      "en": "https://www.ic3.gov",
      "es": "https://www.ic3.gov",
-     "zh": "https://www.ic3.gov"
+     "zh": "https://www.ic3.gov",
+     "ko": "https://www.ic3.gov"
     }
    },
    "dfpi": {
@@ -1633,36 +1781,42 @@
     "title": {
      "en": "California: report to the DFPI",
      "es": "California: reporte al DFPI",
-     "zh": "加州：向DFPI举报"
+     "zh": "加州：向DFPI举报",
+     "ko": "캘리포니아: DFPI에 신고"
     },
     "detail": {
      "en": "California's financial regulator tracks crypto and investment scams: https://dfpi.ca.gov/file-a-complaint",
      "es": "El regulador financiero de California rastrea estafas de cripto e inversión: https://dfpi.ca.gov/file-a-complaint",
-     "zh": "加州金融监管机构专门追踪加密货币和投资诈骗：https://dfpi.ca.gov/file-a-complaint"
+     "zh": "加州金融监管机构专门追踪加密货币和投资诈骗：https://dfpi.ca.gov/file-a-complaint",
+     "ko": "캘리포니아 금융 감독관이 암호화폐·투자 사기를 추적합니다: https://dfpi.ca.gov/file-a-complaint"
     }
    }
   },
   "trusted": {
    "en": "Hi, it's me. I got a message asking me to {ask}. My bank's PauseGuard tool flagged it as {level} risk ({pb}: {reasons}). Can you call me before I do anything? I'm not sending anything until we talk.",
    "es": "Hola, soy yo. Recibí un mensaje que me pide {ask}. La herramienta PauseGuard de mi banco lo marcó como riesgo {level} ({pb}: {reasons}). ¿Me puedes llamar antes de que haga algo? No voy a enviar nada hasta que hablemos.",
-   "zh": "是我。我收到一条消息要我{ask}。银行的 PauseGuard 工具把它标为{level}风险（{pb}：{reasons}）。你能先给我打个电话吗？我们谈之前我什么都不会转。"
+   "zh": "是我。我收到一条消息要我{ask}。银行的 PauseGuard 工具把它标为{level}风险（{pb}：{reasons}）。你能先给我打个电话吗？我们谈之前我什么都不会转。",
+   "ko": "저예요. {ask} 요청하는 메시지를 받았어요. 은행의 PauseGuard 도구가 이것을 {level} 위험({pb}: {reasons})으로 표시했어요. 제가 아무것도 하기 전에 전화해 줄 수 있어요? 우리가 이야기할 때까지 아무것도 보내지 않을게요."
   },
   "ask": {
    "money": {
     "en": "send money",
     "es": "enviar dinero",
-    "zh": "转钱"
+    "zh": "转钱",
+    "ko": "돈을 보내달라고"
    },
    "info": {
     "en": "share personal information",
     "es": "compartir información personal",
-    "zh": "提供个人信息"
+    "zh": "提供个人信息",
+    "ko": "개인 정보를 공유하라고"
    }
   },
   "joiner": {
    "en": " and ",
    "es": " y ",
-   "zh": "和"
+   "zh": "和",
+   "ko": " 및 "
   },
   "bank_action": {
    "Critical": "HOLD payment; outbound call to member on number of record; flag payee",
@@ -1674,10 +1828,12 @@
   "granite_lang": {
    "en": "English",
    "es": "Spanish",
-   "zh": "Simplified Chinese"
+   "zh": "Simplified Chinese",
+   "ko": "Korean"
   }
  },
  "detect": {
+  "hangul": "[가-힯]",
   "cjk": "[一-鿿]",
   "es_words": [
    "usted",

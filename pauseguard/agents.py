@@ -26,7 +26,7 @@ from .playbooks import playbook, playbooks, unknown
 from .rules import rules, tr
 from .signals import Hit, scan
 
-LANGS = ("en", "es", "zh")
+LANGS = ("en", "es", "zh", "ko")
 
 
 @dataclass
@@ -88,6 +88,8 @@ def redact(text: str) -> str:
 
 def detect_language(text: str) -> str:
     cfg = rules()["detect"]
+    if re.search(cfg["hangul"], text):
+        return "ko"
     if re.search(cfg["cjk"], text):
         return "zh"
     words = re.findall(r"[a-záéíóúñü]+", text.lower())
@@ -216,12 +218,12 @@ class CoachAgent:
         if level == "Low" and not hits:
             return tr(t["coach_none"], lang)
         top = sorted(hits, key=lambda h: -h.weight)[:3]
-        sep = "：" if lang == "zh" else ":"
+        sep = "：" if lang in ("zh", "ko") else ":"
         reasons = "\n".join(f"- **{h.label}{sep}** {h.why}" for h in top)
         intro = tr(t["coach_intro"][level], lang)
         kind = ""
         if pb["id"] != "unknown":
-            kind = tr(t["coach_kind"], lang).format(name=tr(pb["name"], lang).lower() if lang != "zh" else tr(pb["name"], lang),
+            kind = tr(t["coach_kind"], lang).format(name=tr(pb["name"], lang).lower() if lang not in ("zh", "ko") else tr(pb["name"], lang),
                                                    what=tr(pb["what_it_is"], lang))
         return f"{intro}{kind}\n\n{reasons}\n\n{tr(t['next_step'], lang)} {tr(pb['verify'], lang)}"
 
@@ -304,13 +306,13 @@ class GuardianAgent:
         if level not in ("High", "Critical"):
             return None
         t = rules()["text"]
-        top = [h.label if lang == "zh" else h.label.lower() for h in sorted(hits, key=lambda h: -h.weight)[:2]]
+        top = [h.label if lang in ("zh", "ko") else h.label.lower() for h in sorted(hits, key=lambda h: -h.weight)[:2]]
         money_ids = {"gift_card", "crypto", "p2p_wire", "safe_account", "overpayment", "upfront_fee"}
         ask_key = "money" if ctx.method != "none" or ({h.signal_id for h in hits} & money_ids) else "info"
         reasons = tr(t["joiner"], lang).join(top)
-        pb_name = tr(pb["name"], lang) if lang == "zh" else tr(pb["name"], lang).lower()
+        pb_name = tr(pb["name"], lang) if lang in ("zh", "ko") else tr(pb["name"], lang).lower()
         lvl = tr(t["levels"][level], lang)
-        return tr(t["trusted"], lang).format(ask=tr(t["ask"][ask_key], lang), level=lvl if lang == "zh" else lvl.upper(),
+        return tr(t["trusted"], lang).format(ask=tr(t["ask"][ask_key], lang), level=lvl if lang in ("zh", "ko") else lvl.upper(),
                                              pb=pb_name, reasons=reasons)
 
 

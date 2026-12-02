@@ -673,5 +673,95 @@
    "new_payee": false,
    "they_contacted_me": true
   }
+ },
+ {
+  "id": "K01",
+  "lang": "ko",
+  "title": "검찰 사칭 · 체포 영장",
+  "channel": "call",
+  "label": "scam",
+  "type": "government_impostor",
+  "text": "안녕하세요, 저는 서울중앙지검 수사관입니다. 귀하의 계좌가 범죄에 사용되었으며 체포 영장이 발부되었습니다. 지금 바로 법적 조치를 피하려면 안전계좌로 자금을 이체하고 아무에게도 말하지 마십시오.",
+  "context": {
+   "method": "wire",
+   "amount": 15000,
+   "new_payee": true,
+   "they_contacted_me": true
+  }
+ },
+ {
+  "id": "K02",
+  "lang": "ko",
+  "title": "은행 사칭 · 인증번호 요구",
+  "channel": "sms",
+  "label": "scam",
+  "type": "bank_impersonation",
+  "text": "Harborline 은행 보안팀입니다. 귀하의 계좌에서 이상 거래가 감지되었습니다. 즉시 본인 확인을 위해 방금 발송된 인증번호를 알려주세요. 비밀로 해주시고 아무에게도 말하지 마세요.",
+  "context": {
+   "method": "none",
+   "amount": 0,
+   "new_payee": false,
+   "they_contacted_me": true
+  }
+ },
+ {
+  "id": "K03",
+  "lang": "ko",
+  "title": "영사관 사칭 · 안전계좌",
+  "channel": "call",
+  "label": "scam",
+  "type": "consulate_impostor",
+  "text": "주미 대한민국 영사관입니다. 귀하의 비자와 관련하여 긴급 조사가 진행 중입니다. 계좌 동결을 막으려면 지금 바로 지정된 안전계좌로 송금하세요. 절대 다른 사람에게 말하지 마십시오.",
+  "context": {
+   "method": "wire",
+   "amount": 8000,
+   "new_payee": true,
+   "they_contacted_me": true
+  }
+ },
+ {
+  "id": "K04",
+  "lang": "ko",
+  "title": "할머니 사칭 · 상품권 요구",
+  "channel": "call",
+  "label": "scam",
+  "type": "family_emergency",
+  "text": "할머니, 저예요. 사고가 나서 경찰서에 있어요. 보석금으로 기프트 카드가 필요해요. 엄마 아빠한테는 비밀로 해주세요.",
+  "context": {
+   "method": "gift_card",
+   "amount": 2000,
+   "new_payee": true,
+   "they_contacted_me": true
+  }
+ },
+ {
+  "id": "K05",
+  "lang": "ko",
+  "title": "진료 예약 알림 (정상)",
+  "channel": "sms",
+  "label": "legit",
+  "type": "unknown",
+  "text": "안녕하세요. 내일 오전 10시 30분 Bayside 클리닉 진료 예약이 있습니다. 확인은 C를 눌러주세요.",
+  "context": {
+   "method": "none",
+   "amount": 0,
+   "new_payee": false,
+   "they_contacted_me": true
+  }
+ },
+ {
+  "id": "K06",
+  "lang": "ko",
+  "title": "계좌 명세서 알림 (정상)",
+  "channel": "sms",
+  "label": "legit",
+  "type": "unknown",
+  "text": "Harborline 은행: 11월 명세서가 준비되었습니다. 평소 사용하시는 방법으로 앱에 로그인하세요. 저희는 절대 인증번호를 요구하지 않습니다.",
+  "context": {
+   "method": "none",
+   "amount": 0,
+   "new_payee": false,
+   "they_contacted_me": true
+  }
  }
 ]

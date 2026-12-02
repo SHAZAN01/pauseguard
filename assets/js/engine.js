@@ -3,7 +3,7 @@
 // (for the parity test). Keep this file in sync with the Python engine:
 // `python -m pytest tests/test_parity.py` fails if the two ever disagree.
 
-const LANGS = ["en", "es", "zh"];
+const LANGS = ["en", "es", "zh", "ko"];
 
 export function tr(obj, lang) {
   if (obj && typeof obj === "object") return obj[lang] || obj.en || "";
@@ -51,6 +51,7 @@ export function createEngine(rules) {
   }
 
   function detectLanguage(text) {
+    if (new RegExp(rules.detect.hangul).test(text)) return "ko";
     if (new RegExp(rules.detect.cjk).test(text)) return "zh";
     const words = text.toLowerCase().match(/[a-záéíóúñü]+/g) || [];
     const set = new Set(rules.detect.es_words);
@@ -73,7 +74,7 @@ export function createEngine(rules) {
       if (/^\d{1,3}(?:\.\d{1,3}){3}/.test(host)) reasons.push("ip");
       if (low.startsWith("http://")) reasons.push("http");
       if (reasons.length) {
-        const sep = lang === "zh" ? "；" : "; ";
+        const sep = (lang === "zh" || lang === "ko") ? "；" : "; ";
         const why = tr(cfg.intro, lang) + " " + reasons.map((r) => tr(cfg.reasons[r], lang)).join(sep) + ". " + tr(cfg.outro, lang);
         hits.push({ signal_id: "suspicious_link", label: tr(cfg.label, lang), weight: reasons.length === 1 ? 20 : 28,
           why, evidence: url, span: [m.index, m.index + url.length], source: "rule" });
@@ -209,12 +210,12 @@ export function createEngine(rules) {
   function coachTemplate(level, pb, hits, lang) {
     if (level === "Low" && !hits.length) return tr(T.coach_none, lang);
     const top = [...hits].sort((a, b) => b.weight - a.weight).slice(0, 3);
-    const sep = lang === "zh" ? "：" : ":";
+    const sep = (lang === "zh" || lang === "ko") ? "：" : ":";
     const reasons = top.map((h) => `- **${h.label}${sep}** ${h.why}`).join("\n");
     const intro = tr(T.coach_intro[level], lang);
     let kind = "";
     if (pb.id !== "unknown") {
-      const name = lang === "zh" ? tr(pb.name, lang) : tr(pb.name, lang).toLowerCase();
+      const name = (lang === "zh" || lang === "ko") ? tr(pb.name, lang) : tr(pb.name, lang).toLowerCase();
       kind = fmt(tr(T.coach_kind, lang), { name, what: tr(pb.what_it_is, lang) });
     }
     return `${intro}${kind}\n\n${reasons}\n\n${tr(T.next_step, lang)} ${tr(pb.verify, lang)}`;
@@ -278,12 +279,12 @@ export function createEngine(rules) {
 
   function guardianAgent(level, pb, hits, ctx, lang) {
     if (level !== "High" && level !== "Critical") return null;
-    const top = [...hits].sort((a, b) => b.weight - a.weight).slice(0, 2).map((h) => (lang === "zh" ? h.label : h.label.toLowerCase()));
+    const top = [...hits].sort((a, b) => b.weight - a.weight).slice(0, 2).map((h) => ((lang === "zh" || lang === "ko") ? h.label : h.label.toLowerCase()));
     const moneyIds = ["gift_card", "crypto", "p2p_wire", "safe_account", "overpayment", "upfront_fee"];
     const askKey = ctx.method !== "none" || hits.some((h) => moneyIds.includes(h.signal_id)) ? "money" : "info";
-    const pbName = lang === "zh" ? tr(pb.name, lang) : tr(pb.name, lang).toLowerCase();
+    const pbName = (lang === "zh" || lang === "ko") ? tr(pb.name, lang) : tr(pb.name, lang).toLowerCase();
     const lvl = tr(T.levels[level], lang);
-    return fmt(tr(T.trusted, lang), { ask: tr(T.ask[askKey], lang), level: lang === "zh" ? lvl : lvl.toUpperCase(),
+    return fmt(tr(T.trusted, lang), { ask: tr(T.ask[askKey], lang), level: (lang === "zh" || lang === "ko") ? lvl : lvl.toUpperCase(),
       pb: pbName, reasons: top.join(tr(T.joiner, lang)) });
   }
 

@@ -73,6 +73,29 @@ const UI = {
     legit: "真实", scam: "诈骗",
     gOn: "已连接 IBM Granite", gOff: "规则模式",
   },
+  ko: {
+    navHow: "작동 원리", navCheck: "메시지 확인", navConsole: "은행 콘솔",
+    title: "사기인가요? 잠깐 멈추고 확인하세요.",
+    sub: "문자, 이메일, 채팅 또는 전화에서 들은 내용을 붙여넣으세요. 붙여넣은 내용은 저장되지 않습니다.",
+    msgLabel: "메시지", placeholder: "예: '안녕하세요, 저는 Harborline 은행 사기팀입니다. 방금 보내드린 인증번호를 말씀해 주세요…'",
+    samples: "예시 사용해 보기", more: "결제 정보 (선택: 더 정확한 확인에 도움)",
+    method: "어떻게 결제하라고 하나요?", amount: "금액 (USD)", newPayee: "처음 보내는 수취인",
+    inbound: "상대방이 먼저 연락했음", elder: "65세 이상", shared: "이미 다음 중 하나를 공유하거나 했나요?",
+    go: "멈추고 확인", clear: "지우기", checking: "에이전트가 확인 중…",
+    disclaimer: "PauseGuard는 학생 프로토타입으로 금융 조언이 아닙니다. 사기를 당했다고 생각되면 카드 뒷면 번호로 전화하세요.",
+    emptyTitle: "결과가 여기에 표시됩니다",
+    emptySub: "9개의 AI 에이전트가 사기 수법을 확인하고 결제 정보를 평가하며 알려진 사기 패턴과 비교합니다.",
+    tabFlags: "위험 신호", tabPlan: "안전 계획", tabTrusted: "신뢰하는 연락처", tabCase: "케이스 메모", tabTrace: "에이전트 추적",
+    risk: (l) => `${l} 위험`, noPattern: "일반적인 사기 패턴 없음",
+    byGranite: "IBM Granite 작성", byRules: "규칙 모드 설명",
+    noFlags: "문자에서 사기 수법이 발견되지 않았습니다.", context: "결제 상황",
+    trustedIntro: "무엇이든 하기 전에 가족이나 친구에게 보내세요.", copy: "복사", sms: "문자로 보내기",
+    trustedNone: "위험이 '높음' 미만이므로 메시지가 필요 없습니다. 변경 사항이 있으면 다시 확인하세요.",
+    caseIntro: "은행 사기팀용. 긴 숫자는 자동으로 가려집니다.", download: "JSON 다운로드",
+    copied: "복사됨", empty: "먼저 메시지를 붙여넣거나 예시를 선택하세요.",
+    legit: "정상", scam: "사기",
+    gOn: "IBM Granite 연결됨", gOff: "규칙 모드",
+  },
 };
 
 const SAMPLE_IDS = ["S02", "S03", "S10", "S13", "L01", "E01", "E02", "E06", "Z01", "Z02", "Z03", "Z06"];
@@ -82,7 +105,7 @@ const t = (k) => UI[state.lang][k];
 /* ---------------- language ---------------- */
 function setLang(lang) {
   state.lang = lang;
-  document.documentElement.lang = lang === "zh" ? "zh-Hans" : lang;
+  document.documentElement.lang = lang === "zh" ? "zh-Hans" : lang === "ko" ? "ko" : lang;
   $$(".seg [data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
   $$("[data-i18n]").forEach((el) => { el.textContent = t(el.dataset.i18n); });
   $$("[data-i18n-ph]").forEach((el) => { el.placeholder = t(el.dataset.i18nPh); });
@@ -103,8 +126,9 @@ function buildForm() {
 }
 
 function renderSamples() {
+  const langTag = { zh: "中文", ko: "한국어" };
   $("#samples").innerHTML = state.samples.map((s) =>
-    `<button type="button" class="sample ${s.label === "legit" ? "legit" : ""}" data-id="${s.id}"><span class="tag">${s.label === "legit" ? t("legit") : t("scam")} · ${s.lang === "zh" ? "中文" : s.lang.toUpperCase()}</span>${esc(s.title)}</button>`).join("");
+    `<button type="button" class="sample ${s.label === "legit" ? "legit" : ""}" data-id="${s.id}"><span class="tag">${s.label === "legit" ? t("legit") : t("scam")} · ${langTag[s.lang] || s.lang.toUpperCase()}</span>${esc(s.title)}</button>`).join("");
 }
 
 function loadSample(id) {
@@ -282,7 +306,7 @@ $("#gSave").addEventListener("click", () => {
   let saved = null;
   try { saved = localStorage.getItem("pauseguard.lang"); } catch { /* ignore */ }
   const nav = (navigator.language || "en").toLowerCase();
-  const initial = saved || (nav.startsWith("es") ? "es" : nav.startsWith("zh") ? "zh" : "en");
+  const initial = saved || (nav.startsWith("ko") ? "ko" : nav.startsWith("es") ? "es" : nav.startsWith("zh") ? "zh" : "en");
   state.engine = await loadEngine("rules/rules.json");
   const data = await (await fetch("data/sample_messages.json")).json();
   state.samples = SAMPLE_IDS.map((id) => data.find((d) => d.id === id)).filter(Boolean);
