@@ -17,10 +17,10 @@ with a clear verdict, a safety plan, a call to someone they trust, and an explai
 ![No build step](https://img.shields.io/badge/stack-vanilla%20JS%20%C2%B7%20Python-111)
 ![License](https://img.shields.io/badge/license-MIT-111)
 
-**[🌐 Website](https://shazan01.github.io/pauseguard/)** ·
-**[▶ Live phone demo](https://shazan01.github.io/pauseguard/demo.html)** ·
-**[🛡️ Scam checker](https://shazan01.github.io/pauseguard/app.html)** ·
-**[🏦 Bank console](https://shazan01.github.io/pauseguard/console.html)** ·
+**[🌐 Website](https://pauseguard.vercel.app/)** ·
+**[▶ Live phone demo](https://pauseguard.vercel.app/demo.html)** ·
+**[🛡️ Scam checker](https://pauseguard.vercel.app/app.html)** ·
+**[🏦 Bank console](https://pauseguard.vercel.app/console.html)** ·
 **[🎬 3-min video](#-video)**
 
 <img src="docs/screenshots/1_landing.png" alt="PauseGuard landing page" width="100%">
@@ -75,10 +75,10 @@ Challenge: *Revolutionizing Banking & Financial Services*
 
 | Page | What you'll see | Try this |
 |---|---|---|
-| [**Website**](https://shazan01.github.io/pauseguard/) | Animated story, FTC trend chart, interactive architecture, "how a score of 88 is built", live results | Click any box in the architecture diagram |
-| [**▶ Live phone demo**](https://shazan01.github.io/pauseguard/demo.html) | A credit-union app on a phone. PauseGuard interrupts a scam wire while the 9 agents run live beside it | Pick **Fake police · 中文**, then click **Auto-play** |
-| [**Scam checker**](https://shazan01.github.io/pauseguard/app.html) | Paste any message and get a verdict, highlighted red flags, safety plan, trusted-contact message, case note and agent trace | Switch **EN / ES / 中文** |
-| [**Bank console**](https://shazan01.github.io/pauseguard/console.html) | Fraud-ops queue, payment holds, 65+ SOC 342 notes, scam insights and detection quality | Filter **Members 65+**, open a case, then **SOC 342 notes** |
+| [**Website**](https://pauseguard.vercel.app/) | Animated story, FTC trend chart, interactive architecture, "how a score of 88 is built", live results | Click any box in the architecture diagram |
+| [**▶ Live phone demo**](https://pauseguard.vercel.app/demo.html) | A credit-union app on a phone. PauseGuard interrupts a scam wire while the 9 agents run live beside it | Pick **Fake police · 中文**, then click **Auto-play** |
+| [**Scam checker**](https://pauseguard.vercel.app/app.html) | Paste any message and get a verdict, highlighted red flags, safety plan, trusted-contact message, case note and agent trace | Switch **EN / ES / 中文** |
+| [**Bank console**](https://pauseguard.vercel.app/console.html) | Fraud-ops queue, payment holds, 65+ SOC 342 notes, scam insights and detection quality | Filter **Members 65+**, open a case, then **SOC 342 notes** |
 
 | Scam checker | Bank fraud-ops console |
 |---|---|
