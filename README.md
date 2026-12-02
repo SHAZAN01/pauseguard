@@ -45,8 +45,8 @@ scam and what to do next.
 | Deliverable | Link |
 |---|---|
 | 3-minute video | [Video section](#-video) |
-| Problem & Solution Statement | [`docs/PROBLEM_AND_SOLUTION.md`](docs/PROBLEM_AND_SOLUTION.md) |
-| Technology Statement (IBM Bob) | [`docs/TECHNOLOGY_STATEMENT.md`](docs/TECHNOLOGY_STATEMENT.md) |
+| Problem & Solution Statement | [PDF](docs/PauseGuard_Problem_and_Solution_Statement.pdf) · [Markdown](docs/PROBLEM_AND_SOLUTION.md) |
+| Technology Statement (IBM Bob) | [PDF](docs/PauseGuard_Technology_Statement.pdf) · [Markdown](docs/TECHNOLOGY_STATEMENT.md) |
 | Working prototype | [shazan01.github.io/pauseguard](https://shazan01.github.io/pauseguard/) |
 | IBM Bob session reports | [`bob_sessions/`](bob_sessions/) |
 
