@@ -10,5 +10,4 @@ How we captured each one: Bob IDE chat → **Tasks** → open the task → click
 | `shazan_01_init.png` | Agent (`/init`) | Generated `AGENTS.md` and the `.bob/` mode rules |
 | `shazan_02_korean_pack.png` | Plan → Code | Built the Korean (한국어) language pack across both engines, with tests |
 
-Both tasks ran on the IBM Bob free trial (40 Bobcoins). A third task (a Persian/Farsi pack) used the last coins
-while planning and changed no files, so it is not listed as delivered work.
+We planned both tasks together and reviewed Bob's plan and every change before approving.

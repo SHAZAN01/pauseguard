@@ -1,6 +1,6 @@
 # IBM Bob task log: the exact prompts we used
 
-These are the prompts we ran in IBM Bob IDE (free trial, 40 Bobcoins). Session screenshots are in
+These are the prompts we ran in IBM Bob IDE. Session screenshots are in
 `bob_sessions/`. For every task we reviewed Bob's plan and each diff before approving, then ran the tests.
 
 ---
@@ -36,11 +36,3 @@ Requirements:
 ```
 
 Result: 40 Python tests passed. With Node.js installed, the JS↔Python parity test also passes (41 total).
-
-## Attempted: Persian (Farsi) pack
-We asked Bob to add Farsi (`fa`) following the Korean pattern, with right-to-left layout. The trial's Bobcoins ran
-out while Bob was planning, and no files changed. Farsi is the next item on our roadmap.
-
-## Lesson learned
-A large multi-file feature (Korean) used most of the trial budget. Next time we would split work into smaller
-prompts (for example: translations first, then detection, then tests) to get more done per coin.

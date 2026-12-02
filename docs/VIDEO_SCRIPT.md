@@ -1,26 +1,28 @@
-# 3-minute demo video script (max 3:00, at least 90 seconds of live demo)
+# 3-minute video script (both of us on camera, about 50/50)
 
-**Before recording**
-1. In Terminal, from the project folder: `python3 -m http.server 8000`. Open `http://localhost:8000` in Chrome.
-2. Optional: open Ollama so the app page shows **IBM Granite connected** (the violet pill).
-3. Set browser zoom to 110%, hide the bookmarks bar (`Cmd + Shift + B`) and turn on Do Not Disturb.
-4. Open IBM Bob IDE with the project and the **Tasks** list ready.
-5. Record: `Cmd + Shift + 5` → *Record Entire Screen* → *Options* → your microphone.
-6. Upload to YouTube with Visibility set to **Unlisted**, then test the link in a private window.
+## How we record it: Zoom (free with our CSUDH accounts)
+1. Open the Zoom app, click **Sign In → SSO**, type `csudh`, and log in with your CSUDH account.
+2. Shazan starts a meeting and sends the link to Saina. You can each be at home or sit side by side.
+3. Both turn **camera and microphone on**.
+4. Shazan clicks **Share Screen → Chrome**. Both faces stay in the small video strip, so you both appear.
+5. Click **Record → Record on this Computer**. When done, click **Stop** and **End meeting**. Zoom saves an MP4
+   in **Documents → Zoom**.
+6. **Edit (optional):** open the MP4 in **iMovie** (free on Mac), trim the start and end, and keep it ≤ 3:00.
+7. **Upload:** YouTube → **Create → Upload video** → Visibility **Unlisted** → copy the link.
 
-| Time | Who | On screen | Say (naturally) |
+**Before recording:** open these Chrome tabs in order: website, `demo.html`, `console.html`, `app.html`,
+and GitHub `bob_sessions/`. Have Bob open with the Korean task. Turn on Do Not Disturb. Rehearse once with a timer.
+
+## Script
+| Time | Who | On screen | Say |
 |---|---|---|---|
-| 0:00–0:15 | Saina | Landing hero (glow + live demo card) | "Hi, I'm Saina, and this is Shazan. In 2025 Americans reported losing almost sixteen billion dollars to fraud, and California loses more than any other state." |
-| 0:15–0:30 | Saina | Scroll to the **FTC chart**, then the **3-step phone story** | "Losses grow every year. And in most scams, the victim sends the money themselves. Banks watch transactions, not the conversation. So we built PauseGuard: an AI pause button inside your credit union's app." |
-| 0:30–1:15 | Shazan | `demo.html` → **Fake bank call** → click **Auto-play** (or tap through) | "Here's a member about to wire eighteen thousand dollars to a new payee. PauseGuard pauses and asks one question: is someone telling you to make this payment? Yes. They paste what the caller said, and on the right you can watch our nine agents work. Critical, 88 out of 100: a 'safe account' script, secrecy, a new payee. One tap cancels the payment, or texts their daughter first." |
-| 1:15–1:35 | Shazan | Click **'Grandson' in jail · ES**, then **Fake police · 中文** | "Scammers target California's Spanish, Chinese and Korean speakers in their own language, so PauseGuard answers in their language. These are native rules and explanations, not just a translated menu." |
-| 1:35–1:45 | Shazan | Click **Paying my plumber**, then Send → **No, I know this person** | "And it doesn't get in the way of normal life. A real payment goes straight through." |
-| 1:45–2:05 | Saina | `console.html` → open a **65+** case → **SOC 342 notes**; then landing **"How a score of 88 is built"** | "The credit union's fraud team sees every case with a full trace. California bank staff must report elder financial abuse, so cases for members 65 and older get SOC 342 notes ready. And there's no black box: every point of the score is explained." |
-| 2:05–2:35 | Shazan | **Bob IDE**: task history → `/init` task → Korean task (plan, then the "40 passed" summary) → `bob_sessions/` on GitHub → app.html in **한국어** | "IBM Bob was our development partner. Bob's /init mapped our nine-agent architecture. Then in Plan mode Bob designed a Korean language pack, and in Code mode it built it across both engines, with tests. We reviewed every change. Here's the result: PauseGuard now works in Korean too." |
-| 2:35–2:50 | Shazan | Landing **architecture diagram** (hover Granite) → **Detection results** chart | "IBM Granite adds language understanding, but it can only raise risk, never lower it. On blind tests we got zero false alarms." |
-| 2:50–3:00 | Shazan | Pricing → CTA | "It's free for people and costs credit unions ten cents per member per month. PauseGuard: pause, check, protect." |
+| 0:00–0:20 | **Saina** | Website hero | "Hi, I'm Saina, and this is Shazan, from CSU Dominguez Hills. In 2025 Americans reported losing about sixteen billion dollars to fraud, and California loses more than any other state." |
+| 0:20–0:40 | **Saina** | Scroll to the 3-step phone story | "In most scams, nobody hacks the account. A fake bank or police officer talks the person into sending the money themselves, so the bank sees a normal payment. That's why we built PauseGuard: an AI pause button inside a credit union's app." |
+| 0:40–1:20 | **Shazan** | `demo.html` → **Fake bank call** → **Auto-play** | "Here a member is about to wire eighteen thousand dollars. PauseGuard pauses and asks: is someone telling you to make this payment? They paste what the caller said, and our nine AI agents check it. Critical, 88 out of 100: a 'safe account' script and secrecy. One tap cancels the payment or texts a family member first." |
+| 1:20–1:40 | **Saina** | `demo.html` → **Fake police · 中文**, then `app.html` → **한국어** | "Scammers target Californians in their own language, so PauseGuard works in English, Spanish, Chinese and Korean, with real scam rules in each language." |
+| 1:40–2:00 | **Saina** | `console.html` → open a **65+** case → **SOC 342 notes** | "The credit union's fraud team sees every case with the reasons. For members 65 and older, it prepares notes for California's elder-abuse report." |
+| 2:00–2:35 | **Shazan** | Bob task history → Korean task plan → `bob_sessions/` on GitHub | "We used IBM Bob as our development partner. Bob's /init mapped our project, then in Plan and Code mode it built the Korean language pack with tests. We reviewed every change, and GitHub checks all our tests automatically." |
+| 2:35–2:50 | **Shazan** | Website → architecture diagram | "IBM Granite adds AI understanding, but it can only raise the risk, never lower it, so an AI mistake can't make a scam look safe." |
+| 2:50–3:00 | **Saina** | Website → pricing | "It's free for people and ten cents per member per month for credit unions. PauseGuard: pause, check, protect. Thank you!" |
 
-**Notes**
-- If Saina can't record, Shazan can read her lines too. Keep the "Hi, I'm … and this is …" intro with both names.
-- Rehearse once with a timer. If you run long, cut the 1:35–1:45 part first.
-- Speak slowly and move the cursor slowly. Clear audio matters more than fancy edits.
+**Tips:** speak slowly, move the mouse slowly, and if you run long, shorten the console part.

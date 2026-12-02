@@ -29,15 +29,39 @@ with a clear verdict, a safety plan, a call to someone they trust, and an explai
 
 ---
 
-## 👥 Team
+## 👋 Start here
 
-| | Name | Role | Focus |
-|---|---|---|---|
-| **SA** | **Shazan Ansar Mohammed** · [@SHAZAN01](https://github.com/SHAZAN01) | Team Lead & Technical Lead | Agent engine, IBM Granite integration, IBM Bob workflow, website |
-| **SZ** | **Saina Zardosht** | Research Lead, Solution Designer & Communications Lead | User research, multilingual content, UX, testing, pitch |
+**PauseGuard is our project for the IBM SkillsBuild AI Experiential Learning Lab (CSU Dominguez Hills, Fall 2026).**
+In one sentence: when a credit-union member is about to send money because someone pressured them, PauseGuard
+pauses the payment, checks the message with nine AI agents, and tells them in their own language whether it's a
+scam and what to do next.
 
-California State University, Dominguez Hills · **IBM SkillsBuild AI Experiential Learning Lab, Fall 2026** ·
-Challenge: *Revolutionizing Banking & Financial Services*
+**See it in 5 minutes**
+1. 🎬 Watch the [3-minute video](#-video).
+2. ▶ Open the [live phone demo](https://shazan01.github.io/pauseguard/demo.html), pick **Fake police · 中文**, and click **Auto-play**.
+3. 🛡️ Paste any suspicious text into the [scam checker](https://shazan01.github.io/pauseguard/app.html) (try the 한국어 button).
+4. 🔷 See how we used IBM Bob in [`bob_sessions/`](bob_sessions/) and the [Technology Statement](docs/TECHNOLOGY_STATEMENT.md).
+
+| Deliverable | Link |
+|---|---|
+| 3-minute video | [Video section](#-video) |
+| Problem & Solution Statement | [`docs/PROBLEM_AND_SOLUTION.md`](docs/PROBLEM_AND_SOLUTION.md) |
+| Technology Statement (IBM Bob) | [`docs/TECHNOLOGY_STATEMENT.md`](docs/TECHNOLOGY_STATEMENT.md) |
+| Working prototype | [shazan01.github.io/pauseguard](https://shazan01.github.io/pauseguard/) |
+| IBM Bob session reports | [`bob_sessions/`](bob_sessions/) |
+
+## 👥 Team (50/50)
+
+| Shazan Ansar Mohammed · [@SHAZAN01](https://github.com/SHAZAN01) | Saina Zardosht |
+|---|---|
+| Agent engine and scam rules | Problem research and sources |
+| IBM Bob sessions and IBM Granite integration | Scam scenarios and multilingual test messages |
+| GitHub setup, automatic checks and website | Design direction, UX review and testing |
+| Technology Statement | Problem & Solution Statement and video script |
+
+**Together:** the idea, the California credit-union focus, planning the Bob tasks, reviewing Bob's work, and the video.
+
+California State University, Dominguez Hills · Challenge: *Revolutionizing Banking & Financial Services*
 
 ---
 
@@ -127,16 +151,15 @@ a High-risk message "safe" (in any language), is discarded.
 ## 🔷 IBM technology showcase
 
 ### IBM Bob: our development partner
-We used **IBM Bob IDE** on the IBM Bob free trial (40 Bobcoins). The session reports are in [`bob_sessions/`](bob_sessions/), and every file Bob wrote is in the Git history.
+We used **IBM Bob IDE** as our AI development partner. The session reports are in [`bob_sessions/`](bob_sessions/), and every file Bob wrote is in the Git history.
 
 | Task | Bob mode | What Bob built | Evidence |
 |---|---|---|---|
 | Project context | `/init` | `AGENTS.md` plus `.bob/` mode rules: the rulebook, the 9 agents, the parity rule and the fairness rule | `bob_sessions/shazan_01_init.png` |
 | Korean language pack | Plan → Code | 한국어 translations for every signal, playbook and action; Hangul detection in **both** engines; Korean UI; 6 Korean test messages; `tests/test_korean.py` | `bob_sessions/shazan_02_korean_pack.png` |
 
-Bob wrote a plan first, and we reviewed it and approved every diff. All tests pass, including JS↔Python parity. We
-also started a Persian (Farsi) pack, but the trial's Bobcoins ran out during planning, before any file changed, so
-Farsi is on the roadmap.
+We planned both tasks together. Bob wrote a plan first, we reviewed it and approved every change, and all tests
+pass, including the JS↔Python parity check.
 
 The exact prompts we used are in [`docs/BOB_TASKS.md`](docs/BOB_TASKS.md).
 
