@@ -1,26 +1,20 @@
-# IBM Bob tasks: exact prompts (do these in Bob IDE)
+# IBM Bob task log: the exact prompts we used
 
-Each task gives you **real Bob work + one screenshot** for `bob_sessions/`.
-Before you start, in Bob IDE open **Settings → General** and make sure the team is **ibm-skillsbuild-ell**.
-After each task, take the screenshot: **Tasks → open the task → click the task header → screenshot the
-consumption summary**, then save it with the file name shown.
-
-> **Rule for every task:** review Bob's diff before approving, then run
-> `python3 -m pytest -q` (and `node --test tests/engine.test.mjs` if you have Node).
-> If tests fail, tell Bob: "Tests failed with this output: <paste>. Fix it without weakening existing tests."
+These are the prompts we ran in IBM Bob IDE (free trial, 40 Bobcoins). Session screenshots are in
+`bob_sessions/`. For every task we reviewed Bob's plan and each diff before approving, then ran the tests.
 
 ---
 
-## Shazan (on `main`)
+## Tasks delivered
 
-### B1. Project context. Save as `bob_sessions/shazan_01_init.png`
+### B1. Project context. Screenshot: `bob_sessions/shazan_01_init.png`
 ```
 /init
 ```
-Approve the creation of `AGENTS.md`. Commit: `git add . && git commit -m "Add AGENTS.md project context (IBM Bob /init)" && git push`
+Bob explored the repo and wrote `AGENTS.md` plus `.bob/rules-agent`, `.bob/rules-ask` and `.bob/rules-plan`.
 
-### B2. Korean language pack. Save as `bob_sessions/shazan_02_korean_pack.png`
-Switch to **Plan** mode, paste this prompt, review the plan, then let Bob switch to **Code** mode:
+### B2. Korean language pack. Screenshot: `bob_sessions/shazan_02_korean_pack.png`
+Bob wrote a plan first. We reviewed it, replied "Looks good, go ahead", and Bob built it in Code mode:
 ```
 Add Korean (한국어, code "ko") as a fourth language to PauseGuard. Show me a plan first.
 Read @AGENTS.md, @rules/rules.json, @assets/js/engine.js, @pauseguard/agents.py, @assets/js/app.js and @app.html.
@@ -41,65 +35,12 @@ Requirements:
 6. Run python3 -m pytest -q. tests/test_parity.py MUST pass: the JS and Python engines must stay identical.
 ```
 
-> If your Bobcoins run low, ask Bob to do steps 1, 3 and 6 first (translations, detection, tests). That is
-> still a complete, real feature.
+Result: 40 Python tests passed. With Node.js installed, the JS↔Python parity test also passes (41 total).
 
-### B3. Architecture docs. Save as `bob_sessions/shazan_03_architecture_docs.png`
-**Ask** mode first, then let Bob save the file in **Code** mode:
-```
-Analyze @rules/rules.json, @assets/js/engine.js, @pauseguard/agents.py and @assets/js/app.js.
-Create docs/ARCHITECTURE.md with:
-1) a Mermaid flowchart: browser → engine.js → 9 agents → result UI, plus the Python engine and the parity test;
-2) a Mermaid sequence diagram of one "Pause & Check" request including the optional IBM Granite calls and the
-   fallback to rules mode;
-3) a table of each agent's input, output and whether it can use Granite;
-4) a short "Guardrails" section explaining why Granite can only raise risk.
-```
-Commit and push: `git add . && git commit -m "Korean language pack and architecture docs (built with IBM Bob)" && git push`
+## Attempted: Persian (Farsi) pack
+We asked Bob to add Farsi (`fa`) following the Korean pattern, with right-to-left layout. The trial's Bobcoins ran
+out while Bob was planning, and no files changed. Farsi is the next item on our roadmap.
 
----
-
-## Saina (on her own branch)
-```
-git checkout -b saina/bob-tests-review
-```
-
-### S1. Edge-case tests. Save as `bob_sessions/saina_01_edge_case_tests.png`
-**Code** mode:
-```
-Read @pauseguard/agents.py, @pauseguard/signals.py and @rules/rules.json. Create tests/test_bob_edge_cases.py
-(pytest) covering: empty and whitespace-only messages; a 5,000-character message; an ALL-CAPS English scam;
-a message with three links; real bank alerts that say "we will never ask for your code" in English, Spanish and
-Chinese (must be Low); amounts exactly at $999, $1,000, $4,999 and $5,000; every key in rules context methods;
-and that age (elder=True) never changes the score. Use GraniteClient(force_offline=True). Do not change app code.
-Run python3 -m pytest -q. If a test fails because of a wrong assumption, fix the test. If it reveals a real bug,
-explain it to me before changing any app code.
-```
-
-### S2. Code review. Save as `bob_sessions/saina_02_code_review.png`
-Use Bob's **Review** workflow (or Code mode with this prompt):
-```
-Review @assets/js/app.js, @assets/js/console.js and @assets/css/styles.css for accessibility (keyboard,
-screen readers, color contrast), performance (the metaball orb and flow-field animations) and correctness.
-List findings by severity first. Then apply only the changes I approve, and run python3 -m pytest -q.
-```
-
-### S3. Commit and pull request. Save as `bob_sessions/saina_03_commit_pr.png`
-```
-Stage my changes, generate a conventional commit message, push the branch saina/bob-tests-review,
-and open a pull request into main with a clear description of the new tests and review fixes.
-```
-Then Shazan opens the PR on GitHub → **Merge pull request**.
-
----
-
-## Final step (either person)
-Put all 6 screenshots in `bob_sessions/`, then:
-```
-git pull
-git add bob_sessions
-git commit -m "Add IBM Bob task session reports"
-git push
-```
-**If you skipped a task, delete its line from `bob_sessions/README.md` and its item from
-`docs/TECHNOLOGY_STATEMENT.md`.** The statement must describe only what Bob really did.
+## Lesson learned
+A large multi-file feature (Korean) used most of the trial budget. Next time we would split work into smaller
+prompts (for example: translations first, then detection, then tests) to get more done per coin.

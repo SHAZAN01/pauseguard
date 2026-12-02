@@ -31,10 +31,10 @@ banks add to their payment flow, so members stop scams *before* they send money.
 1. **Pilot:** one California credit union with a large Spanish- or Chinese-speaking membership. Measure warnings
    shown, payments paused and member feedback for 90 days.
 2. **Community:** partner with senior centers and libraries on the free tier, and run in-language scam workshops.
-3. **Expand:** add languages (Korean, Vietnamese, Tagalog) and scam playbooks, then publish a quarterly California scam report.
+3. **Expand:** add languages (Persian, Vietnamese, Tagalog) and scam playbooks, then publish a quarterly California scam report.
 
 ## Roadmap
-- Korean language pack (in progress with IBM Bob) → Vietnamese and Tagalog
+- Korean language pack: done with IBM Bob. Next: Persian (Farsi), Vietnamese and Tagalog
 - Mobile "share to PauseGuard" button for texts and screenshots (Granite Vision)
 - Expose each agent as an IBM watsonx Orchestrate tool for bank workflows
 - Anonymous, aggregated scam-trend sharing between partner credit unions

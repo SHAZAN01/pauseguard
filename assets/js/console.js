@@ -9,7 +9,7 @@ const DATASETS = [
 ];
 const CITIES = ["Los Angeles", "San Francisco", "San Jose", "Oakland", "Fresno", "Sacramento", "San Diego", "Long Beach", "Carson", "Riverside"];
 const AGES = ["18–34", "35–49", "50–64", "65+", "50–64", "35–49", "65+"];
-const LANG = { en: "EN", es: "ES", zh: "中文" };
+const LANG = { en: "EN", es: "ES", zh: "中文", ko: "한국어" };
 const STATUS = { Critical: "Held", High: "Warned", Medium: "Educated", Low: "Allowed" };
 const STATUS_CLASS = { Held: "held", Called: "called", Cleared: "cleared" };
 
@@ -107,7 +107,7 @@ function bars(el, counts) {
 
 function renderCharts() {
   const risky = cases.filter((c) => c.a.level === "High" || c.a.level === "Critical");
-  const byType = {}, byCity = {}, byLang = { en: 0, es: 0, zh: 0 };
+  const byType = {}, byCity = {}, byLang = { en: 0, es: 0, zh: 0, ko: 0 };
   for (const c of risky) {
     const name = engine.rules.playbooks.find((p) => p.id === c.a.playbook_id)?.name.en || "Other";
     byType[name] = (byType[name] || 0) + 1;
@@ -116,7 +116,7 @@ function renderCharts() {
   }
   bars($("#chartType"), byType);
   bars($("#chartCity"), Object.fromEntries(Object.entries(byCity).sort((a, b) => b[1] - a[1]).slice(0, 6)));
-  const colors = { en: "#c6f432", es: "#8b7cff", zh: "#ffc53d" };
+  const colors = { en: "#c6f432", es: "#8b7cff", zh: "#ffc53d", ko: "#5ee1e6" };
   const total = risky.length || 1;
   let offset = 25;
   $("#donut").innerHTML = `<circle cx="21" cy="21" r="15.915" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="5"/>` +

@@ -197,6 +197,7 @@ async function langCards(engine) {
     { tag: "English", big: "EN", text: "Final notice from the IRS. Pay today with gift cards or face arrest." },
     { tag: "Español", big: "ES", text: "Llamada de inmigración: hay una orden de deportación. Pague una multa en Bitcoin inmediatamente." },
     { tag: "中文", big: "中文", text: "这里是中国领事馆，您有一份紧急文件需要领取，请立即按9，否则将影响您的身份。" },
+    { tag: "한국어", big: "한국어", text: "주미 대한민국 영사관입니다. 계좌 동결을 막으려면 지금 바로 지정된 안전계좌로 송금하세요. 아무에게도 말하지 마세요." },
   ];
   const html = [];
   for (const ex of examples) {

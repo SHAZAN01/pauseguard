@@ -74,7 +74,7 @@ export function architecture(el, captionEl) {
   const W = 1200, H = 440;
   const grid = [[430, 115], [600, 115], [770, 115], [770, 235], [600, 235], [430, 235], [430, 355], [600, 355], [770, 355]];
   const agents = [
-    ["Intake", "Cleans the message and detects English, Spanish or Chinese."],
+    ["Intake", "Cleans the message and detects English, Spanish, Chinese or Korean."],
     ["Signal", "15 multilingual red-flag rules + link analysis. IBM Granite reviews the whole message for tactics the rules miss."],
     ["Context", "Weighs the payment: method (wire, Zelle, gift card, crypto), amount, new payee, who made first contact."],
     ["Risk", "Combines everything into a 0–100 score. Safety floors guarantee known scam scripts are always High or Critical."],
@@ -118,7 +118,7 @@ export function architecture(el, captionEl) {
     ${node(1105, 320, 170, 64, "Bank fraud team", "out", "out2", "case note · hold")}
   </svg>`;
   const extra = {
-    in1: "What the scammer said, pasted by the member: a text, email, chat or phone script. Works in English, Español and 中文.",
+    in1: "What the scammer said, pasted by the member: a text, email, chat or phone script. Works in English, Español, 中文 and 한국어.",
     in2: "Optional details from the payment screen: method, amount, new payee and who made first contact.",
     orch: "The orchestrator runs the agents in order, decides which ones apply (for example, Trusted Circle only for High risk) and logs an audit trace.",
     granite: "IBM Granite can add red flags and write the explanation, but it can only RAISE risk, never lower it. Without Granite, every agent still runs in rules mode.",

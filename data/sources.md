@@ -3,7 +3,7 @@
 ## Datasets in this repo (all synthetic)
 | File | Messages | Purpose |
 |---|---|---|
-| `sample_messages.json` | 45 (EN, ES, 中文) | Development set used to build the rules, and the app's examples |
+| `sample_messages.json` | 51 (EN, ES, 中文, 한국어) | Development set used to build the rules, and the app's examples |
 | `holdout_messages.json` | 12 (EN) | First unseen test; its misses guided general rule fixes |
 | `holdout2_messages.json` | 12 (EN) | Written **before** those fixes and never tuned on (blind) |
 | `holdout_ml_messages.json` | 12 (ES, 中文) | Written **before** the Spanish/Chinese rules (blind) |

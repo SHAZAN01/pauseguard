@@ -17,7 +17,7 @@ California or New York.
 Before a risky payment (a new payee, a large wire, P2P or crypto), the member pastes the message or what the
 caller said. An orchestrator runs **nine agents**:
 
-**Intake** (detects English, Spanish, Chinese) → **Signal** (15 multilingual red-flag rules plus an IBM Granite
+**Intake** (detects English, Spanish, Chinese, Korean) → **Signal** (15 multilingual red-flag rules plus an IBM Granite
 review) → **Context** (payment details) → **Risk** (0–100 score with safety floors) → **Typology** (9 scam
 playbooks, including consulate impostors) → **Coach** (a Granite explanation in plain language) → **Action**
 (a safety plan, with damage control if a code or money was already shared) → **Trusted Circle** (a "call me

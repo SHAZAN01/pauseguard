@@ -1,23 +1,22 @@
 # PauseGuard: Technology Statement
 
-## IBM Bob (core development partner)
-Both team members used **IBM Bob IDE** with the lab-provisioned `ibm-skillsbuild-ell` account. A session-summary
-screenshot for every task is in `bob_sessions/`.
+## IBM Bob (development partner)
+We used **IBM Bob IDE** on the IBM Bob free trial (40 Bobcoins), run from Shazan's account. Each task's session
+screenshot is in `bob_sessions/`, and the files Bob wrote are in the Git history.
 
-1. **Project context (`/init`).** Bob analyzed the repo and generated `AGENTS.md`, which describes the shared
-   rulebook, the nine agents, the parity rule and the guardrails.
-2. **Feature development (Plan → Code): Korean language pack.** Bob planned 한국어 support (one of California's
-   largest languages, and supported by Granite), then added Korean red-flag patterns and translations to
-   `rules/rules.json`, detection in both engines, UI strings and tests. We reviewed every diff in the approval
-   workflow and accepted only once the parity test passed.
-3. **Test generation.** Bob wrote `tests/test_bob_edge_cases.py` (empty and very long messages, negations in three
-   languages, amount thresholds, every payment method).
-4. **Code review.** Bob's Review workflow checked `app.js` and `console.js` for accessibility, performance and
-   correctness. We applied the fixes we agreed with.
-5. **Architecture documentation.** In Ask mode, Bob explained the system. In Code mode, it wrote
-   `docs/ARCHITECTURE.md` with Mermaid diagrams.
-6. **Team Git workflow.** Bob generated commit messages and opened the pull request from Saina's branch, which
-   Shazan reviewed and merged.
+1. **Project context (`/init`).** Bob explored the repo and generated `AGENTS.md`, plus mode rules in `.bob/`
+   for Code, Ask and Plan. They document the rulebook, the nine agents, the JS/Python parity rule and the
+   rule that age must never change a score.
+2. **Feature development (Plan → Code): Korean language pack.** Bob first wrote a plan, which we reviewed and
+   approved. It then added 한국어, the fourth language and one of California's largest immigrant languages:
+   - Korean translations for all 15 signals, 11 playbooks, actions and context notes in `rules/rules.json`;
+   - Korean red-flag patterns and negation;
+   - Hangul detection in **both** engines;
+   - a Korean UI and a 한국어 button;
+   - six Korean test messages and `tests/test_korean.py`.
+   We approved each diff, and all tests pass, including the JS↔Python parity test.
+3. **Budget lesson.** We started a Persian (Farsi) pack, but the trial's Bobcoins ran out during planning, before
+   Bob changed any file. Farsi stays on our roadmap. Lesson: smaller prompts cost fewer coins.
 
 ## IBM Granite (reasoning inside the agents)
 PauseGuard uses **IBM Granite 4.1 (3B)**, an open-source Apache-2.0 model, running locally through **Ollama**. The
@@ -31,13 +30,12 @@ or phone numbers, or calls a High-risk message "safe." With no model connected, 
 mode, so the public site always works. Tests use a fake "misbehaving" model to prove the guardrails hold.
 
 ## watsonx Orchestrate
-Not used. The team IBM Cloud account is only issued to teams registered on the lab's My Team page, and the platform
-did not let our team register. Each agent has typed inputs and outputs, so each could be exposed as an Orchestrate tool later.
+Not used. Our team could not register for the lab's IBM Cloud account. Each agent has typed inputs and outputs, so each could be exposed as an Orchestrate tool later.
 
 ## Architecture and other technology
 - **One rulebook, two engines.** `rules/rules.json` (signals, playbooks, safety floors, translations) drives a
   JavaScript engine that runs in the browser and a Python reference engine. A **parity test** runs both on all
-  81 test messages and fails if any score, flag, explanation or highlight differs.
+  87 test messages and fails if any score, flag, explanation or highlight differs.
 - **Website:** an interactive phone "pause screen" demo, scam checker, bank console and SVG figures, all in vanilla
   JavaScript with no build step, hosted free on **GitHub Pages**.
 - **Quality:** pytest, Node tests and GitHub Actions CI, plus four labeled synthetic datasets (two blind).

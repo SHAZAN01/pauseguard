@@ -98,7 +98,7 @@ const UI = {
   },
 };
 
-const SAMPLE_IDS = ["S02", "S03", "S10", "S13", "L01", "E01", "E02", "E06", "Z01", "Z02", "Z03", "Z06"];
+const SAMPLE_IDS = ["S02", "S03", "S10", "S13", "L01", "E01", "E02", "E06", "Z01", "Z02", "Z03", "Z06", "K03", "K04", "K06"];
 const state = { lang: "en", engine: null, granite: new GraniteClient(), samples: [], last: null };
 const t = (k) => UI[state.lang][k];
 

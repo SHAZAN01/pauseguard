@@ -13,14 +13,14 @@ with a clear verdict, a safety plan, a call to someone they trust, and an explai
 [![tests](https://github.com/SHAZAN01/pauseguard/actions/workflows/ci.yml/badge.svg)](https://github.com/SHAZAN01/pauseguard/actions)
 ![IBM Granite](https://img.shields.io/badge/IBM%20Granite-4.1-8b7cff)
 ![IBM Bob](https://img.shields.io/badge/Built%20with-IBM%20Bob-c6f432)
-![Languages](https://img.shields.io/badge/languages-EN%20%C2%B7%20ES%20%C2%B7%20%E4%B8%AD%E6%96%87-c6f432)
+![Languages](https://img.shields.io/badge/languages-EN%20%C2%B7%20ES%20%C2%B7%20%E4%B8%AD%E6%96%87%20%C2%B7%20%ED%95%9C%EA%B5%AD%EC%96%B4-c6f432)
 ![No build step](https://img.shields.io/badge/stack-vanilla%20JS%20%C2%B7%20Python-111)
 ![License](https://img.shields.io/badge/license-MIT-111)
 
-**[🌐 Website](https://pauseguard.vercel.app/)** ·
-**[▶ Live phone demo](https://pauseguard.vercel.app/demo.html)** ·
-**[🛡️ Scam checker](https://pauseguard.vercel.app/app.html)** ·
-**[🏦 Bank console](https://pauseguard.vercel.app/console.html)** ·
+**[🌐 Website](https://shazan01.github.io/pauseguard/)** ·
+**[▶ Live phone demo](https://shazan01.github.io/pauseguard/demo.html)** ·
+**[🛡️ Scam checker](https://shazan01.github.io/pauseguard/app.html)** ·
+**[🏦 Bank console](https://shazan01.github.io/pauseguard/console.html)** ·
 **[🎬 3-min video](#-video)**
 
 <img src="docs/screenshots/1_landing.png" alt="PauseGuard landing page" width="100%">
@@ -75,10 +75,10 @@ Challenge: *Revolutionizing Banking & Financial Services*
 
 | Page | What you'll see | Try this |
 |---|---|---|
-| [**Website**](https://pauseguard.vercel.app/) | Animated story, FTC trend chart, interactive architecture, "how a score of 88 is built", live results | Click any box in the architecture diagram |
-| [**▶ Live phone demo**](https://pauseguard.vercel.app/demo.html) | A credit-union app on a phone. PauseGuard interrupts a scam wire while the 9 agents run live beside it | Pick **Fake police · 中文**, then click **Auto-play** |
-| [**Scam checker**](https://pauseguard.vercel.app/app.html) | Paste any message and get a verdict, highlighted red flags, safety plan, trusted-contact message, case note and agent trace | Switch **EN / ES / 中文** |
-| [**Bank console**](https://pauseguard.vercel.app/console.html) | Fraud-ops queue, payment holds, 65+ SOC 342 notes, scam insights and detection quality | Filter **Members 65+**, open a case, then **SOC 342 notes** |
+| [**Website**](https://shazan01.github.io/pauseguard/) | Animated story, FTC trend chart, interactive architecture, "how a score of 88 is built", live results | Click any box in the architecture diagram |
+| [**▶ Live phone demo**](https://shazan01.github.io/pauseguard/demo.html) | A credit-union app on a phone. PauseGuard interrupts a scam wire while the 9 agents run live beside it | Pick **Fake police · 中文**, then click **Auto-play** |
+| [**Scam checker**](https://shazan01.github.io/pauseguard/app.html) | Paste any message and get a verdict, highlighted red flags, safety plan, trusted-contact message, case note and agent trace | Switch **EN / ES / 中文 / 한국어** |
+| [**Bank console**](https://shazan01.github.io/pauseguard/console.html) | Fraud-ops queue, payment holds, 65+ SOC 342 notes, scam insights and detection quality | Filter **Members 65+**, open a case, then **SOC 342 notes** |
 
 | Scam checker | Bank fraud-ops console |
 |---|---|
@@ -104,7 +104,7 @@ flowchart LR
 
 | # | Agent | Job | Uses IBM Granite |
 |---|---|---|---|
-| 1 | Intake | Cleans the input, detects English / Spanish / Chinese | |
+| 1 | Intake | Cleans the input, detects English / Spanish / Chinese / Korean | |
 | 2 | Signal | 15 multilingual red-flag rules, link analysis, negation handling ("we will **never** ask for your PIN") | ✅ adds flags from a fixed list |
 | 3 | Transaction Context | Payment method, amount, new payee, who made first contact | |
 | 4 | Risk | A 0–100 score with diminishing returns, plus **safety floors** for known scam scripts | |
@@ -117,7 +117,7 @@ flowchart LR
 **Key design decision: one rulebook, two engines.** [`rules/rules.json`](rules/rules.json) holds every signal,
 playbook, safety floor and translation. It drives a **JavaScript engine** that runs in the browser with no server,
 and a **Python reference engine** used for tests, evaluation and bank deployments. A
-[parity test](tests/test_parity.py) runs both engines on all 81 test messages and fails if any score, flag,
+[parity test](tests/test_parity.py) runs both engines on all 87 test messages and fails if any score, flag,
 explanation or highlight differs.
 
 **Guardrail: *AI can escalate, never de-escalate.*** Granite can add red flags and write explanations, but the
@@ -127,16 +127,16 @@ a High-risk message "safe" (in any language), is discarded.
 ## 🔷 IBM technology showcase
 
 ### IBM Bob: our development partner
-Both team members used **IBM Bob IDE** (lab-provisioned `ibm-skillsbuild-ell` account). The session reports are in [`bob_sessions/`](bob_sessions/).
+We used **IBM Bob IDE** on the IBM Bob free trial (40 Bobcoins). The session reports are in [`bob_sessions/`](bob_sessions/), and every file Bob wrote is in the Git history.
 
 | Task | Bob mode | What Bob built | Evidence |
 |---|---|---|---|
-| Project context | `/init` | `AGENTS.md`, which maps the rulebook, the 9 agents and the parity rule | `bob_sessions/shazan_01_init.png` |
-| Korean language pack | Plan → Code | 한국어 rules, translations, detection in both engines, UI, tests | `bob_sessions/shazan_02_korean_pack.png` |
-| Architecture docs | Ask → Code | `docs/ARCHITECTURE.md` with Mermaid diagrams | `bob_sessions/shazan_03_architecture_docs.png` |
-| Edge-case tests | Code | `tests/test_bob_edge_cases.py` | `bob_sessions/saina_01_edge_case_tests.png` |
-| Code review | Review | Accessibility and performance fixes in `app.js` / `console.js` | `bob_sessions/saina_02_code_review.png` |
-| Team Git workflow | Code (Git) | Commit messages and a pull request | `bob_sessions/saina_03_commit_pr.png` |
+| Project context | `/init` | `AGENTS.md` plus `.bob/` mode rules: the rulebook, the 9 agents, the parity rule and the fairness rule | `bob_sessions/shazan_01_init.png` |
+| Korean language pack | Plan → Code | 한국어 translations for every signal, playbook and action; Hangul detection in **both** engines; Korean UI; 6 Korean test messages; `tests/test_korean.py` | `bob_sessions/shazan_02_korean_pack.png` |
+
+Bob wrote a plan first, and we reviewed it and approved every diff. All tests pass, including JS↔Python parity. We
+also started a Persian (Farsi) pack, but the trial's Bobcoins ran out during planning, before any file changed, so
+Farsi is on the roadmap.
 
 The exact prompts we used are in [`docs/BOB_TASKS.md`](docs/BOB_TASKS.md).
 
@@ -190,18 +190,19 @@ print(verdict.trusted_message)
 # (government impostor: asks for gift cards and threats or fear). Can you call me before I do anything? ...
 ```
 
-### 3. The same scam in three languages
+### 3. The same scam in four languages
 | Message | Language | Score | Verdict |
 |---|---|---|---|
 | "Move your savings to a safe account today. Don't tell anyone." | EN | 88 | 🔴 Critical · Bank impersonation |
 | "Pague hoy con tarjetas de regalo o será arrestado." | ES | 88 | 🔴 Critical · Government impostor |
 | "请把钱转到安全账户，不要告诉任何人。" | 中文 | 88 | 🔴 Critical · Bank impersonation |
+| "주미 대한민국 영사관입니다. … 지금 바로 지정된 안전계좌로 송금하세요." | 한국어 | 88 | 🔴 Critical · Consulate / overseas police impostor |
 | "Thanks for lunch! Just sent you $18 on Zelle." | EN | 0 | 🟢 Low · no scam pattern |
 
 ### 4. Measure accuracy from the command line
 ```bash
 $ python3 -m pauseguard.evaluate
-dev          n=45  scams caught (High+): 100%  any warning: 100%  precision: 100%  false alarms: 0%
+dev          n=51  scams caught (High+): 100%  any warning: 100%  precision: 100%  false alarms: 0%
 holdout1     n=12  scams caught (High+): 100%  any warning: 100%  precision: 100%  false alarms: 0%
 holdout2     n=12  scams caught (High+): 50%   any warning: 88%   precision: 100%  false alarms: 0%
 multilingual n=12  scams caught (High+): 88%   any warning: 100%  precision: 100%  false alarms: 0%
@@ -210,7 +211,7 @@ multilingual n=12  scams caught (High+): 88%   any warning: 100%  precision: 100
 ## 📊 Results
 | Dataset | Purpose | High/Critical | Any warning | False alarms |
 |---|---|---|---|---|
-| dev (45 · EN/ES/中文) | Used to build the rules | 100% | 100% | 0% |
+| dev (51 · EN/ES/中文/한국어) | Used to build the rules | 100% | 100% | 0% |
 | holdout1 (12 · EN) | First unseen test; its misses led to general rule fixes | 100% | 100% | 0% |
 | **holdout2 (12 · EN)** | **Blind: written before those fixes** | **50%** | **88%** | **0%** |
 | **multilingual (12 · ES/中文)** | **Blind: written before the ES/ZH rules** | **88%** | **100%** | **0%** |
@@ -223,7 +224,7 @@ messages are synthetic and written by our team.
 git clone https://github.com/SHAZAN01/pauseguard.git && cd pauseguard
 python3 -m http.server 8000           # open http://localhost:8000
 python3 -m pip install -r requirements.txt
-python3 -m pytest -q                  # 31 Python tests incl. JS↔Python parity (needs Node.js)
+python3 -m pytest -q                  # 41 Python tests incl. JS↔Python parity (needs Node.js)
 node --test tests/engine.test.mjs     # browser-engine tests
 ```
 **Turn on IBM Granite:** install [Ollama](https://ollama.com/download), run `ollama pull granite4.1:3b`, and reload
@@ -235,7 +236,7 @@ node --test tests/engine.test.mjs     # browser-engine tests
 ## 💼 Business model
 | Plan | Price | For |
 |---|---|---|
-| Community | **Free** | Individuals, senior centers, libraries: the web checker in 3 languages |
+| Community | **Free** | Individuals, senior centers, libraries: the web checker in 4 languages |
 | Credit Union | **$0.10 / member / month** (pilot) | Pause screen SDK, fraud console, SOC 342 flags, trend reports |
 | Enterprise | Custom | Granite on IBM watsonx.ai or on-prem, core-banking integrations, SLA |
 
@@ -252,8 +253,9 @@ A 50,000-member credit union pays **$60,000/yr** and breaks even after about **6
 ## 🗺️ Roadmap
 - [x] 9-agent engine, safety floors, JS/Python parity
 - [x] English, Spanish and Chinese, plus consulate-impostor playbook
+- [x] Korean language pack (built with IBM Bob)
 - [x] Phone pause-screen demo, scam checker, bank console
-- [ ] Korean language pack (IBM Bob) → Vietnamese and Tagalog
+- [ ] Persian (Farsi) → Vietnamese and Tagalog
 - [ ] Granite Vision: "share a screenshot to PauseGuard"
 - [ ] Agents as IBM watsonx Orchestrate tools
 - [ ] A pilot with a California credit union
