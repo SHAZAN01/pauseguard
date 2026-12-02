@@ -71,6 +71,8 @@
     "\\b(?:was|has been|been|got) hacked\\b",
     "\\b(?:account|identity|information) (?:is |was |has been )?(?:exposed|compromised|stolen)\\b",
     "\\borden de arresto\\b",
+    "\\barrestad[oa]s?\\b",
+    "\\bdetenci[oó]n\\b",
     "\\bdeportaci[oó]n\\b",
     "\\bser[aá] (?:bloqueada|cerrada|suspendida)\\b",
     "\\bmulta\\b",
@@ -1695,7 +1697,17 @@
    "mensaje",
    "dinero",
    "favor",
-   "llame"
+   "llame",
+   "con",
+   "será",
+   "del",
+   "está",
+   "sus",
+   "le",
+   "lo",
+   "es",
+   "su",
+   "o"
   ],
   "es_min": 3
  },
