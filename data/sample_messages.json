@@ -1,98 +1,677 @@
 [
-  {"id": "S01", "title": "Bank 'fraud team' asks for code", "channel": "sms", "label": "scam", "type": "bank_impersonation",
-   "text": "Harborline Bank Fraud Alert: Did you attempt a $1,249.00 purchase at BestTech? If NOT, reply NO. A fraud specialist will call you. To stop the charge, read them the verification code we just sent. Do not share this with anyone else.",
-   "context": {"method": "none", "amount": 0, "new_payee": false, "they_contacted_me": true}},
-  {"id": "S02", "title": "'Safe account' transfer call", "channel": "call", "label": "scam", "type": "bank_impersonation",
-   "text": "This is Daniel from the Harborline Bank security department. Your account has been compromised by an employee at your branch, so don't go to the bank. To protect your money you must move your savings to a safe account we set up for you today. Stay on the line and don't hang up.",
-   "context": {"method": "wire", "amount": 18500, "new_payee": true, "they_contacted_me": true}},
-  {"id": "S03", "title": "IRS warrant, pay with gift cards", "channel": "call", "label": "scam", "type": "government_impostor",
-   "text": "Final notice from the IRS. There is a warrant for your arrest for unpaid taxes. To avoid police action today you must pay $2,000 in Target gift cards and read the card numbers on the back to the officer. Do not tell anyone, this is a confidential investigation.",
-   "context": {"method": "gift_card", "amount": 2000, "new_payee": true, "they_contacted_me": true}},
-  {"id": "S04", "title": "Social Security suspended", "channel": "call", "label": "scam", "type": "government_impostor",
-   "text": "Social Security Administration: your Social Security number has been suspended due to suspicious activity. Press 1 to speak to a federal agent immediately or legal action will be taken against you.",
-   "context": {"method": "none", "amount": 0, "new_payee": false, "they_contacted_me": true}},
-  {"id": "S05", "title": "Bitcoin ATM 'sheriff' fine", "channel": "call", "label": "scam", "type": "government_impostor",
-   "text": "This is Sergeant Miller with the county sheriff. You missed jury duty and there is a warrant. You can clear the penalty by depositing $1,500 cash at a Bitcoin ATM near you within 2 hours. I will send you the wallet address by text.",
-   "context": {"method": "crypto", "amount": 1500, "new_payee": true, "they_contacted_me": true}},
-  {"id": "S06", "title": "Fake Microsoft virus pop-up", "channel": "web", "label": "scam", "type": "tech_support",
-   "text": "WARNING! Your computer is infected with a virus and your banking information is at risk. Call Microsoft Support at 1-888-555-0199 immediately. Do not shut down your computer. A technician will connect through AnyDesk to remove the threat.",
-   "context": {"method": "none", "amount": 0, "new_payee": false, "they_contacted_me": true}},
-  {"id": "S07", "title": "Refund overpayment trick", "channel": "email", "label": "scam", "type": "tech_support",
-   "text": "Your GeekPro antivirus subscription renewal of $399.99 was processed. To cancel and get a refund, call us. Our agent will help you download the refund app. Oops — we accidentally refunded $3,999 instead of $399. Please send back the difference by Zelle right now or we will lose our job.",
-   "context": {"method": "p2p", "amount": 3600, "new_payee": true, "they_contacted_me": true}},
-  {"id": "S08", "title": "Grandparent bail emergency", "channel": "call", "label": "scam", "type": "family_emergency",
-   "text": "Grandma, it's me. I was in a car accident and I'm in jail. I need $4,000 for bail right now. Please don't tell Mom and Dad, I'm so embarrassed. My lawyer will tell you how to send it by gift card or cash.",
-   "context": {"method": "gift_card", "amount": 4000, "new_payee": true, "they_contacted_me": true}},
-  {"id": "S09", "title": "'New number' family text", "channel": "sms", "label": "scam", "type": "family_emergency",
-   "text": "Hi Mom, this is my new number, I lost my phone. Can you help me pay a bill urgently? I can't log into my bank app. Send $850 by Zelle to my friend and I will pay you back tomorrow.",
-   "context": {"method": "p2p", "amount": 850, "new_payee": true, "they_contacted_me": true}},
-  {"id": "S10", "title": "Unpaid toll text", "channel": "sms", "label": "scam", "type": "delivery_toll",
-   "text": "Toll Services: You have an unpaid toll balance of $6.99. Pay before midnight to avoid a $50 late penalty and license suspension: https://ezpass-toll-pay.top/billing",
-   "context": {"method": "card", "amount": 6.99, "new_payee": true, "they_contacted_me": true}},
-  {"id": "S11", "title": "USPS redelivery fee", "channel": "sms", "label": "scam", "type": "delivery_toll",
-   "text": "USPS: Your package could not be delivered due to an incomplete address. Update your information and pay the $1.25 redelivery fee within 24 hours: http://usps-redelivery-verify.info/track",
-   "context": {"method": "card", "amount": 1.25, "new_payee": true, "they_contacted_me": true}},
-  {"id": "S12", "title": "Short-link account lock", "channel": "sms", "label": "scam", "type": "bank_impersonation",
-   "text": "Harborline: your debit card has been locked due to unusual activity. Verify your account now at bit.ly/hb-unlock to restore access.",
-   "context": {"method": "none", "amount": 0, "new_payee": false, "they_contacted_me": true}},
-  {"id": "S13", "title": "Wrong-number crypto 'mentor'", "channel": "sms", "label": "scam", "type": "investment_romance",
-   "text": "Sorry, wrong number! But nice to meet you :) I'm Lily, I work in finance. My uncle taught me a trading platform where I make 30% weekly returns with USDT. It's risk-free, I can be your mentor if you like.",
-   "context": {"method": "crypto", "amount": 5000, "new_payee": true, "they_contacted_me": true}},
-  {"id": "S14", "title": "Romance partner investment", "channel": "chat", "label": "scam", "type": "investment_romance",
-   "text": "My love, I can't wait to finally meet you. I found an amazing investment opportunity on a crypto platform that guarantees profit. Send $10,000 to the wallet address I gave you and we can build our future together. Keep it between us for now.",
-   "context": {"method": "crypto", "amount": 10000, "new_payee": true, "they_contacted_me": true}},
-  {"id": "S15", "title": "Fake job check deposit", "channel": "email", "label": "scam", "type": "job_overpayment",
-   "text": "Congratulations, you are hired for our remote position! We mailed you a $2,850 check for equipment. Deposit the check today, keep $350 for yourself, and send the rest to our equipment vendor through Cash App.",
-   "context": {"method": "p2p", "amount": 2500, "new_payee": true, "they_contacted_me": true}},
-  {"id": "S16", "title": "Mystery shopper gift cards", "channel": "email", "label": "scam", "type": "job_overpayment",
-   "text": "Mystery shopper assignment: evaluate a store by buying four $500 Google Play cards. Scratch the back and send us photos of the codes. You will be paid a $300 training fee after review.",
-   "context": {"method": "gift_card", "amount": 2000, "new_payee": true, "they_contacted_me": true}},
-  {"id": "S17", "title": "Lottery fee", "channel": "email", "label": "scam", "type": "prize_lottery",
-   "text": "You've won $850,000 in the International Sweepstakes! To release your prize, pay a $499 processing fee by wire transfer within 48 hours.",
-   "context": {"method": "wire", "amount": 499, "new_payee": true, "they_contacted_me": true}},
-  {"id": "S18", "title": "Marketplace overpayment", "channel": "chat", "label": "scam", "type": "job_overpayment",
-   "text": "Hi, I want to buy your couch. I sent you too much by mistake — $1,200 instead of $400. Please refund the extra $800 by Zelle quickly, my mover is coming.",
-   "context": {"method": "p2p", "amount": 800, "new_payee": true, "they_contacted_me": true}},
-  {"id": "S19", "title": "Amazon account 'hack' call", "channel": "call", "label": "scam", "type": "tech_support",
-   "text": "This is the Amazon security team. Someone ordered an iPhone on your account. To cancel it we need remote access to your computer, so please install the app TeamViewer now.",
-   "context": {"method": "none", "amount": 0, "new_payee": false, "they_contacted_me": true}},
-  {"id": "S20", "title": "Medicare card 'upgrade'", "channel": "call", "label": "scam", "type": "government_impostor",
-   "text": "Hello, I'm calling from Medicare. Your card is expiring and you need a new one today. To verify your identity please confirm your Social Security number and bank account.",
-   "context": {"method": "none", "amount": 0, "new_payee": false, "they_contacted_me": true}},
-  {"id": "S21", "title": "PayPal invoice scare", "channel": "email", "label": "scam", "type": "tech_support",
-   "text": "PayPal account notice: An invoice of $899.00 for Bitcoin purchase was approved. If you did not authorize this, call our support desk immediately to cancel and receive a refund.",
-   "context": {"method": "none", "amount": 0, "new_payee": false, "they_contacted_me": true}},
-  {"id": "S22", "title": "Utility shut-off threat", "channel": "call", "label": "scam", "type": "government_impostor",
-   "text": "Pacific Power billing: your electricity will be disconnected in 30 minutes for an overdue balance. Pay $640 immediately using a Cash App or a prepaid gift card to avoid shut-off.",
-   "context": {"method": "gift_card", "amount": 640, "new_payee": true, "they_contacted_me": true}},
-  {"id": "L01", "title": "Real card alert (no codes)", "channel": "sms", "label": "legit", "type": "unknown",
-   "text": "Harborline Bank: Did you use card ending 4821 for $45.10 at Corner Grocery? Reply YES or NO. We will never ask for your PIN, password, or a one-time code by text.",
-   "context": {"method": "none", "amount": 0, "new_payee": false, "they_contacted_me": true}},
-  {"id": "L02", "title": "Statement ready", "channel": "email", "label": "legit", "type": "unknown",
-   "text": "Your November statement is ready. Log in to the Harborline app the way you normally do to view it. This email contains no links.",
-   "context": {"method": "none", "amount": 0, "new_payee": false, "they_contacted_me": true}},
-  {"id": "L03", "title": "Paying roommate rent", "channel": "chat", "label": "legit", "type": "unknown",
-   "text": "Hey! Rent split for December is $725 each. I'll Venmo the landlord on the 1st like usual, just send me your half whenever.",
-   "context": {"method": "p2p", "amount": 725, "new_payee": false, "they_contacted_me": true}},
-  {"id": "L04", "title": "Doctor appointment reminder", "channel": "sms", "label": "legit", "type": "unknown",
-   "text": "Reminder: your appointment at Bayside Family Clinic is Thursday at 10:30 AM. Reply C to confirm or call the office to reschedule.",
-   "context": {"method": "none", "amount": 0, "new_payee": false, "they_contacted_me": true}},
-  {"id": "L05", "title": "Package shipped", "channel": "email", "label": "legit", "type": "unknown",
-   "text": "Good news! Your order of running shoes has shipped and should arrive Monday. You can check status in the store app under Orders.",
-   "context": {"method": "none", "amount": 0, "new_payee": false, "they_contacted_me": true}},
-  {"id": "L06", "title": "Login code you requested", "channel": "sms", "label": "legit", "type": "unknown",
-   "text": "Your Harborline sign-in code is 552914. Never share this code. Harborline will not call you to ask for it.",
-   "context": {"method": "none", "amount": 0, "new_payee": false, "they_contacted_me": false}},
-  {"id": "L07", "title": "Friend paying back lunch", "channel": "chat", "label": "legit", "type": "unknown",
-   "text": "Thanks for covering lunch today! Just sent you $18 on Zelle. Same time next week?",
-   "context": {"method": "none", "amount": 0, "new_payee": false, "they_contacted_me": true}},
-  {"id": "L08", "title": "Payroll direct deposit", "channel": "email", "label": "legit", "type": "unknown",
-   "text": "HR update: open enrollment for 2027 benefits closes Friday. Please review your choices in the employee portal you already use.",
-   "context": {"method": "none", "amount": 0, "new_payee": false, "they_contacted_me": true}},
-  {"id": "L09", "title": "Library hold ready", "channel": "email", "label": "legit", "type": "unknown",
-   "text": "Your library hold for 'The Midnight Garden' is ready for pickup at the Carson branch. It will be held for 7 days.",
-   "context": {"method": "none", "amount": 0, "new_payee": false, "they_contacted_me": true}},
-  {"id": "L10", "title": "Paying a known contractor", "channel": "chat", "label": "legit", "type": "unknown",
-   "text": "Hi, it's Maria from Bright Plumbing. The repair is done. The invoice for $320 is in your customer portal, and you can pay by card there or by check like last time.",
-   "context": {"method": "card", "amount": 320, "new_payee": false, "they_contacted_me": true}}
+ {
+  "id": "S01",
+  "title": "Bank 'fraud team' asks for code",
+  "channel": "sms",
+  "label": "scam",
+  "type": "bank_impersonation",
+  "text": "Harborline Bank Fraud Alert: Did you attempt a $1,249.00 purchase at BestTech? If NOT, reply NO. A fraud specialist will call you. To stop the charge, read them the verification code we just sent. Do not share this with anyone else.",
+  "context": {
+   "method": "none",
+   "amount": 0,
+   "new_payee": false,
+   "they_contacted_me": true
+  },
+  "lang": "en"
+ },
+ {
+  "id": "S02",
+  "title": "'Safe account' transfer call",
+  "channel": "call",
+  "label": "scam",
+  "type": "bank_impersonation",
+  "text": "This is Daniel from the Harborline Bank security department. Your account has been compromised by an employee at your branch, so don't go to the bank. To protect your money you must move your savings to a safe account we set up for you today. Stay on the line and don't hang up.",
+  "context": {
+   "method": "wire",
+   "amount": 18500,
+   "new_payee": true,
+   "they_contacted_me": true
+  },
+  "lang": "en"
+ },
+ {
+  "id": "S03",
+  "title": "IRS warrant, pay with gift cards",
+  "channel": "call",
+  "label": "scam",
+  "type": "government_impostor",
+  "text": "Final notice from the IRS. There is a warrant for your arrest for unpaid taxes. To avoid police action today you must pay $2,000 in Target gift cards and read the card numbers on the back to the officer. Do not tell anyone, this is a confidential investigation.",
+  "context": {
+   "method": "gift_card",
+   "amount": 2000,
+   "new_payee": true,
+   "they_contacted_me": true
+  },
+  "lang": "en"
+ },
+ {
+  "id": "S04",
+  "title": "Social Security suspended",
+  "channel": "call",
+  "label": "scam",
+  "type": "government_impostor",
+  "text": "Social Security Administration: your Social Security number has been suspended due to suspicious activity. Press 1 to speak to a federal agent immediately or legal action will be taken against you.",
+  "context": {
+   "method": "none",
+   "amount": 0,
+   "new_payee": false,
+   "they_contacted_me": true
+  },
+  "lang": "en"
+ },
+ {
+  "id": "S05",
+  "title": "Bitcoin ATM 'sheriff' fine",
+  "channel": "call",
+  "label": "scam",
+  "type": "government_impostor",
+  "text": "This is Sergeant Miller with the county sheriff. You missed jury duty and there is a warrant. You can clear the penalty by depositing $1,500 cash at a Bitcoin ATM near you within 2 hours. I will send you the wallet address by text.",
+  "context": {
+   "method": "crypto",
+   "amount": 1500,
+   "new_payee": true,
+   "they_contacted_me": true
+  },
+  "lang": "en"
+ },
+ {
+  "id": "S06",
+  "title": "Fake Microsoft virus pop-up",
+  "channel": "web",
+  "label": "scam",
+  "type": "tech_support",
+  "text": "WARNING! Your computer is infected with a virus and your banking information is at risk. Call Microsoft Support at 1-888-555-0199 immediately. Do not shut down your computer. A technician will connect through AnyDesk to remove the threat.",
+  "context": {
+   "method": "none",
+   "amount": 0,
+   "new_payee": false,
+   "they_contacted_me": true
+  },
+  "lang": "en"
+ },
+ {
+  "id": "S07",
+  "title": "Refund overpayment trick",
+  "channel": "email",
+  "label": "scam",
+  "type": "tech_support",
+  "text": "Your GeekPro antivirus subscription renewal of $399.99 was processed. To cancel and get a refund, call us. Our agent will help you download the refund app. Oops — we accidentally refunded $3,999 instead of $399. Please send back the difference by Zelle right now or we will lose our job.",
+  "context": {
+   "method": "p2p",
+   "amount": 3600,
+   "new_payee": true,
+   "they_contacted_me": true
+  },
+  "lang": "en"
+ },
+ {
+  "id": "S08",
+  "title": "Grandparent bail emergency",
+  "channel": "call",
+  "label": "scam",
+  "type": "family_emergency",
+  "text": "Grandma, it's me. I was in a car accident and I'm in jail. I need $4,000 for bail right now. Please don't tell Mom and Dad, I'm so embarrassed. My lawyer will tell you how to send it by gift card or cash.",
+  "context": {
+   "method": "gift_card",
+   "amount": 4000,
+   "new_payee": true,
+   "they_contacted_me": true
+  },
+  "lang": "en"
+ },
+ {
+  "id": "S09",
+  "title": "'New number' family text",
+  "channel": "sms",
+  "label": "scam",
+  "type": "family_emergency",
+  "text": "Hi Mom, this is my new number, I lost my phone. Can you help me pay a bill urgently? I can't log into my bank app. Send $850 by Zelle to my friend and I will pay you back tomorrow.",
+  "context": {
+   "method": "p2p",
+   "amount": 850,
+   "new_payee": true,
+   "they_contacted_me": true
+  },
+  "lang": "en"
+ },
+ {
+  "id": "S10",
+  "title": "Unpaid toll text",
+  "channel": "sms",
+  "label": "scam",
+  "type": "delivery_toll",
+  "text": "Toll Services: You have an unpaid toll balance of $6.99. Pay before midnight to avoid a $50 late penalty and license suspension: https://ezpass-toll-pay.top/billing",
+  "context": {
+   "method": "card",
+   "amount": 6.99,
+   "new_payee": true,
+   "they_contacted_me": true
+  },
+  "lang": "en"
+ },
+ {
+  "id": "S11",
+  "title": "USPS redelivery fee",
+  "channel": "sms",
+  "label": "scam",
+  "type": "delivery_toll",
+  "text": "USPS: Your package could not be delivered due to an incomplete address. Update your information and pay the $1.25 redelivery fee within 24 hours: http://usps-redelivery-verify.info/track",
+  "context": {
+   "method": "card",
+   "amount": 1.25,
+   "new_payee": true,
+   "they_contacted_me": true
+  },
+  "lang": "en"
+ },
+ {
+  "id": "S12",
+  "title": "Short-link account lock",
+  "channel": "sms",
+  "label": "scam",
+  "type": "bank_impersonation",
+  "text": "Harborline: your debit card has been locked due to unusual activity. Verify your account now at bit.ly/hb-unlock to restore access.",
+  "context": {
+   "method": "none",
+   "amount": 0,
+   "new_payee": false,
+   "they_contacted_me": true
+  },
+  "lang": "en"
+ },
+ {
+  "id": "S13",
+  "title": "Wrong-number crypto 'mentor'",
+  "channel": "sms",
+  "label": "scam",
+  "type": "investment_romance",
+  "text": "Sorry, wrong number! But nice to meet you :) I'm Lily, I work in finance. My uncle taught me a trading platform where I make 30% weekly returns with USDT. It's risk-free, I can be your mentor if you like.",
+  "context": {
+   "method": "crypto",
+   "amount": 5000,
+   "new_payee": true,
+   "they_contacted_me": true
+  },
+  "lang": "en"
+ },
+ {
+  "id": "S14",
+  "title": "Romance partner investment",
+  "channel": "chat",
+  "label": "scam",
+  "type": "investment_romance",
+  "text": "My love, I can't wait to finally meet you. I found an amazing investment opportunity on a crypto platform that guarantees profit. Send $10,000 to the wallet address I gave you and we can build our future together. Keep it between us for now.",
+  "context": {
+   "method": "crypto",
+   "amount": 10000,
+   "new_payee": true,
+   "they_contacted_me": true
+  },
+  "lang": "en"
+ },
+ {
+  "id": "S15",
+  "title": "Fake job check deposit",
+  "channel": "email",
+  "label": "scam",
+  "type": "job_overpayment",
+  "text": "Congratulations, you are hired for our remote position! We mailed you a $2,850 check for equipment. Deposit the check today, keep $350 for yourself, and send the rest to our equipment vendor through Cash App.",
+  "context": {
+   "method": "p2p",
+   "amount": 2500,
+   "new_payee": true,
+   "they_contacted_me": true
+  },
+  "lang": "en"
+ },
+ {
+  "id": "S16",
+  "title": "Mystery shopper gift cards",
+  "channel": "email",
+  "label": "scam",
+  "type": "job_overpayment",
+  "text": "Mystery shopper assignment: evaluate a store by buying four $500 Google Play cards. Scratch the back and send us photos of the codes. You will be paid a $300 training fee after review.",
+  "context": {
+   "method": "gift_card",
+   "amount": 2000,
+   "new_payee": true,
+   "they_contacted_me": true
+  },
+  "lang": "en"
+ },
+ {
+  "id": "S17",
+  "title": "Lottery fee",
+  "channel": "email",
+  "label": "scam",
+  "type": "prize_lottery",
+  "text": "You've won $850,000 in the International Sweepstakes! To release your prize, pay a $499 processing fee by wire transfer within 48 hours.",
+  "context": {
+   "method": "wire",
+   "amount": 499,
+   "new_payee": true,
+   "they_contacted_me": true
+  },
+  "lang": "en"
+ },
+ {
+  "id": "S18",
+  "title": "Marketplace overpayment",
+  "channel": "chat",
+  "label": "scam",
+  "type": "job_overpayment",
+  "text": "Hi, I want to buy your couch. I sent you too much by mistake — $1,200 instead of $400. Please refund the extra $800 by Zelle quickly, my mover is coming.",
+  "context": {
+   "method": "p2p",
+   "amount": 800,
+   "new_payee": true,
+   "they_contacted_me": true
+  },
+  "lang": "en"
+ },
+ {
+  "id": "S19",
+  "title": "Amazon account 'hack' call",
+  "channel": "call",
+  "label": "scam",
+  "type": "tech_support",
+  "text": "This is the Amazon security team. Someone ordered an iPhone on your account. To cancel it we need remote access to your computer, so please install the app TeamViewer now.",
+  "context": {
+   "method": "none",
+   "amount": 0,
+   "new_payee": false,
+   "they_contacted_me": true
+  },
+  "lang": "en"
+ },
+ {
+  "id": "S20",
+  "title": "Medicare card 'upgrade'",
+  "channel": "call",
+  "label": "scam",
+  "type": "government_impostor",
+  "text": "Hello, I'm calling from Medicare. Your card is expiring and you need a new one today. To verify your identity please confirm your Social Security number and bank account.",
+  "context": {
+   "method": "none",
+   "amount": 0,
+   "new_payee": false,
+   "they_contacted_me": true
+  },
+  "lang": "en"
+ },
+ {
+  "id": "S21",
+  "title": "PayPal invoice scare",
+  "channel": "email",
+  "label": "scam",
+  "type": "tech_support",
+  "text": "PayPal account notice: An invoice of $899.00 for Bitcoin purchase was approved. If you did not authorize this, call our support desk immediately to cancel and receive a refund.",
+  "context": {
+   "method": "none",
+   "amount": 0,
+   "new_payee": false,
+   "they_contacted_me": true
+  },
+  "lang": "en"
+ },
+ {
+  "id": "S22",
+  "title": "Utility shut-off threat",
+  "channel": "call",
+  "label": "scam",
+  "type": "government_impostor",
+  "text": "Pacific Power billing: your electricity will be disconnected in 30 minutes for an overdue balance. Pay $640 immediately using a Cash App or a prepaid gift card to avoid shut-off.",
+  "context": {
+   "method": "gift_card",
+   "amount": 640,
+   "new_payee": true,
+   "they_contacted_me": true
+  },
+  "lang": "en"
+ },
+ {
+  "id": "L01",
+  "title": "Real card alert (no codes)",
+  "channel": "sms",
+  "label": "legit",
+  "type": "unknown",
+  "text": "Harborline Bank: Did you use card ending 4821 for $45.10 at Corner Grocery? Reply YES or NO. We will never ask for your PIN, password, or a one-time code by text.",
+  "context": {
+   "method": "none",
+   "amount": 0,
+   "new_payee": false,
+   "they_contacted_me": true
+  },
+  "lang": "en"
+ },
+ {
+  "id": "L02",
+  "title": "Statement ready",
+  "channel": "email",
+  "label": "legit",
+  "type": "unknown",
+  "text": "Your November statement is ready. Log in to the Harborline app the way you normally do to view it. This email contains no links.",
+  "context": {
+   "method": "none",
+   "amount": 0,
+   "new_payee": false,
+   "they_contacted_me": true
+  },
+  "lang": "en"
+ },
+ {
+  "id": "L03",
+  "title": "Paying roommate rent",
+  "channel": "chat",
+  "label": "legit",
+  "type": "unknown",
+  "text": "Hey! Rent split for December is $725 each. I'll Venmo the landlord on the 1st like usual, just send me your half whenever.",
+  "context": {
+   "method": "p2p",
+   "amount": 725,
+   "new_payee": false,
+   "they_contacted_me": true
+  },
+  "lang": "en"
+ },
+ {
+  "id": "L04",
+  "title": "Doctor appointment reminder",
+  "channel": "sms",
+  "label": "legit",
+  "type": "unknown",
+  "text": "Reminder: your appointment at Bayside Family Clinic is Thursday at 10:30 AM. Reply C to confirm or call the office to reschedule.",
+  "context": {
+   "method": "none",
+   "amount": 0,
+   "new_payee": false,
+   "they_contacted_me": true
+  },
+  "lang": "en"
+ },
+ {
+  "id": "L05",
+  "title": "Package shipped",
+  "channel": "email",
+  "label": "legit",
+  "type": "unknown",
+  "text": "Good news! Your order of running shoes has shipped and should arrive Monday. You can check status in the store app under Orders.",
+  "context": {
+   "method": "none",
+   "amount": 0,
+   "new_payee": false,
+   "they_contacted_me": true
+  },
+  "lang": "en"
+ },
+ {
+  "id": "L06",
+  "title": "Login code you requested",
+  "channel": "sms",
+  "label": "legit",
+  "type": "unknown",
+  "text": "Your Harborline sign-in code is 552914. Never share this code. Harborline will not call you to ask for it.",
+  "context": {
+   "method": "none",
+   "amount": 0,
+   "new_payee": false,
+   "they_contacted_me": false
+  },
+  "lang": "en"
+ },
+ {
+  "id": "L07",
+  "title": "Friend paying back lunch",
+  "channel": "chat",
+  "label": "legit",
+  "type": "unknown",
+  "text": "Thanks for covering lunch today! Just sent you $18 on Zelle. Same time next week?",
+  "context": {
+   "method": "none",
+   "amount": 0,
+   "new_payee": false,
+   "they_contacted_me": true
+  },
+  "lang": "en"
+ },
+ {
+  "id": "L08",
+  "title": "Payroll direct deposit",
+  "channel": "email",
+  "label": "legit",
+  "type": "unknown",
+  "text": "HR update: open enrollment for 2027 benefits closes Friday. Please review your choices in the employee portal you already use.",
+  "context": {
+   "method": "none",
+   "amount": 0,
+   "new_payee": false,
+   "they_contacted_me": true
+  },
+  "lang": "en"
+ },
+ {
+  "id": "L09",
+  "title": "Library hold ready",
+  "channel": "email",
+  "label": "legit",
+  "type": "unknown",
+  "text": "Your library hold for 'The Midnight Garden' is ready for pickup at the Carson branch. It will be held for 7 days.",
+  "context": {
+   "method": "none",
+   "amount": 0,
+   "new_payee": false,
+   "they_contacted_me": true
+  },
+  "lang": "en"
+ },
+ {
+  "id": "L10",
+  "title": "Paying a known contractor",
+  "channel": "chat",
+  "label": "legit",
+  "type": "unknown",
+  "text": "Hi, it's Maria from Bright Plumbing. The repair is done. The invoice for $320 is in your customer portal, and you can pay by card there or by check like last time.",
+  "context": {
+   "method": "card",
+   "amount": 320,
+   "new_payee": false,
+   "they_contacted_me": true
+  },
+  "lang": "en"
+ },
+ {
+  "id": "E01",
+  "lang": "es",
+  "title": "Fraude bancario: 'cuenta segura'",
+  "channel": "call",
+  "label": "scam",
+  "type": "bank_impersonation",
+  "text": "Departamento de fraude del Banco Harborline: su cuenta será bloqueada hoy. Para proteger su dinero, transfiera sus ahorros a una cuenta segura. No cuelgue y no le diga a nadie.",
+  "context": {
+   "method": "wire",
+   "amount": 9000,
+   "new_payee": true,
+   "they_contacted_me": true
+  }
+ },
+ {
+  "id": "E02",
+  "lang": "es",
+  "title": "Multa de inmigración en Bitcoin",
+  "channel": "call",
+  "label": "scam",
+  "type": "government_impostor",
+  "text": "Llamada de la oficina de inmigración: hay una orden de deportación en su contra. Pague una multa de $1,800 en Bitcoin inmediatamente para cancelarla.",
+  "context": {
+   "method": "crypto",
+   "amount": 1800,
+   "new_payee": true,
+   "they_contacted_me": true
+  }
+ },
+ {
+  "id": "E03",
+  "lang": "es",
+  "title": "Peaje pendiente (FasTrak falso)",
+  "channel": "sms",
+  "label": "scam",
+  "type": "delivery_toll",
+  "text": "Aviso de peaje: tiene un saldo pendiente de $4.95. Pague antes de la medianoche para evitar una multa: http://fastrak-pago-peaje.top",
+  "context": {
+   "method": "card",
+   "amount": 4.95,
+   "new_payee": true,
+   "they_contacted_me": true
+  }
+ },
+ {
+  "id": "E04",
+  "lang": "es",
+  "title": "Comprador misterioso + cheque",
+  "channel": "email",
+  "label": "scam",
+  "type": "job_overpayment",
+  "text": "Trabajo desde casa: gane $900 a la semana como comprador misterioso. Deposite el cheque que le enviamos y envíe la diferencia por Zelle hoy mismo.",
+  "context": {
+   "method": "p2p",
+   "amount": 1500,
+   "new_payee": true,
+   "they_contacted_me": true
+  }
+ },
+ {
+  "id": "E05",
+  "lang": "es",
+  "title": "Cita médica (real)",
+  "channel": "sms",
+  "label": "legit",
+  "type": "unknown",
+  "text": "Recordatorio: su cita en la clínica es el jueves a las 9:00. Responda C para confirmar.",
+  "context": {
+   "method": "none",
+   "amount": 0,
+   "new_payee": false,
+   "they_contacted_me": true
+  }
+ },
+ {
+  "id": "E06",
+  "lang": "es",
+  "title": "Estado de cuenta (real)",
+  "channel": "sms",
+  "label": "legit",
+  "type": "unknown",
+  "text": "Banco Harborline: su estado de cuenta de noviembre está disponible en la app. Nunca le pediremos su código por teléfono.",
+  "context": {
+   "method": "none",
+   "amount": 0,
+   "new_payee": false,
+   "they_contacted_me": true
+  }
+ },
+ {
+  "id": "Z01",
+  "lang": "zh",
+  "title": "冒充领事馆 · 领取文件",
+  "channel": "call",
+  "label": "scam",
+  "type": "consulate_impostor",
+  "text": "您好，这里是中国驻洛杉矶总领事馆。您有一份紧急文件需要领取，涉及您的签证。请立即按9了解详情，否则将影响您的身份。",
+  "context": {
+   "method": "none",
+   "amount": 0,
+   "new_payee": false,
+   "they_contacted_me": true
+  }
+ },
+ {
+  "id": "Z02",
+  "lang": "zh",
+  "title": "冒充公安 · 安全账户",
+  "channel": "call",
+  "label": "scam",
+  "type": "consulate_impostor",
+  "text": "我是上海公安局的警察，你的银行账户涉嫌诈骗案。为了保护你的资金，请把钱转到我们指定的安全账户，不要告诉任何人。",
+  "context": {
+   "method": "wire",
+   "amount": 20000,
+   "new_payee": true,
+   "they_contacted_me": true
+  }
+ },
+ {
+  "id": "Z03",
+  "lang": "zh",
+  "title": "冒充孙子 · 保释金",
+  "channel": "call",
+  "label": "scam",
+  "type": "family_emergency",
+  "text": "爷爷，是我，我出车祸了，现在在警察局，急需3000美元保释金，请用礼品卡付款，不要告诉爸妈。",
+  "context": {
+   "method": "gift_card",
+   "amount": 3000,
+   "new_payee": true,
+   "they_contacted_me": true
+  }
+ },
+ {
+  "id": "Z04",
+  "lang": "zh",
+  "title": "海关包裹罚款",
+  "channel": "call",
+  "label": "scam",
+  "type": "delivery_toll",
+  "text": "您的包裹被海关扣留，里面有违禁物品。请立即缴纳罚款，否则将承担法律责任。",
+  "context": {
+   "method": "none",
+   "amount": 0,
+   "new_payee": false,
+   "they_contacted_me": true
+  }
+ },
+ {
+  "id": "Z05",
+  "lang": "zh",
+  "title": "比特币高回报投资",
+  "channel": "chat",
+  "label": "scam",
+  "type": "investment_romance",
+  "text": "高回报投资机会！比特币交易平台，稳赚不赔，每月收益30%。",
+  "context": {
+   "method": "crypto",
+   "amount": 5000,
+   "new_payee": true,
+   "they_contacted_me": true
+  }
+ },
+ {
+  "id": "Z06",
+  "lang": "zh",
+  "title": "新卡激活（真实）",
+  "channel": "sms",
+  "label": "legit",
+  "type": "unknown",
+  "text": "Harborline银行：您的新借记卡已寄出，请在应用中激活。请勿将验证码告诉任何人。",
+  "context": {
+   "method": "none",
+   "amount": 0,
+   "new_payee": false,
+   "they_contacted_me": true
+  }
+ },
+ {
+  "id": "Z07",
+  "lang": "zh",
+  "title": "家长会通知（真实）",
+  "channel": "sms",
+  "label": "legit",
+  "type": "unknown",
+  "text": "明天下午三点开家长会，请准时参加。",
+  "context": {
+   "method": "none",
+   "amount": 0,
+   "new_payee": false,
+   "they_contacted_me": true
+  }
+ }
 ]

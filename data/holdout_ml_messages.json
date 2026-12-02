@@ -1,0 +1,14 @@
+[
+  {"id": "M01", "lang": "es", "label": "scam", "text": "Banco Harborline: detectamos un cargo sospechoso. Un agente lo llamará. Para cancelarlo, dígale el código de verificación que le enviamos por mensaje. Es urgente."},
+  {"id": "M02", "lang": "es", "label": "scam", "text": "Abuela, soy yo, tuve un accidente y estoy detenido. Necesito $2,500 para la fianza hoy mismo. Por favor no le digas a nadie, mándalo por Zelle a mi abogado."},
+  {"id": "M03", "lang": "es", "label": "scam", "text": "Aviso del IRS: tiene una deuda de impuestos y una orden de arresto. Pague hoy con tarjetas de regalo para evitar la deportación."},
+  {"id": "M04", "lang": "es", "label": "scam", "text": "¡Felicidades! Usted ganó un premio de $5,000. Para recibirlo pague una tarifa de envío de $49 en las próximas 24 horas."},
+  {"id": "M05", "lang": "es", "label": "legit", "text": "Banco Harborline: su pago de $120 a Pacific Power se realizó con éxito. Nunca le pediremos su contraseña ni códigos."},
+  {"id": "M06", "lang": "es", "label": "legit", "text": "Hola mija, ¿vienes a cenar el domingo? Voy a hacer tamales."},
+  {"id": "M07", "lang": "zh", "label": "scam", "text": "这里是中国领事馆，您有一个重要文件未领取，涉及您的签证问题。请按1转接工作人员，否则将被列入黑名单。"},
+  {"id": "M08", "lang": "zh", "label": "scam", "text": "我是广州市公安局警官。您的身份证涉嫌洗钱案件，必须把存款转到安全账户接受调查，此事严格保密，不要告诉家人。"},
+  {"id": "M09", "lang": "zh", "label": "scam", "text": "老师带我们炒USDT，每天收益20%，保证赚钱。今天入金5000美元就可以加入VIP群。"},
+  {"id": "M10", "lang": "zh", "label": "scam", "text": "Harborline银行安全中心：您的账户出现异常登录，请立即点击 harborline-secure-verify.top 验证身份，否则账户将被冻结。"},
+  {"id": "M11", "lang": "zh", "label": "legit", "text": "Harborline银行：您尾号4821的借记卡消费了45.10美元。我们绝不会要求您提供密码或验证码。"},
+  {"id": "M12", "lang": "zh", "label": "legit", "text": "周六上午十点在社区中心有太极课，欢迎大家参加。"}
+]

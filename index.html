@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PauseGuard — Stop the scam before the money moves</title>
+  <meta name="description" content="PauseGuard is a multilingual agentic AI pause button for California credit unions and community banks. Built with IBM Granite and IBM Bob.">
+  <meta property="og:title" content="PauseGuard — Stop the scam before the money moves">
+  <meta property="og:description" content="An AI pause button for banking apps, in English, Español and 中文. Built with IBM Granite and IBM Bob.">
+  <meta name="theme-color" content="#07080a">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <a class="sr-only" href="#main">Skip to content</a>
+
+  <header class="nav dark" id="top">
+    <div class="wrap nav-inner">
+      <a class="brand" href="index.html" aria-label="PauseGuard home">
+        <img class="brand-mark" src="assets/favicon.svg" alt=""> PauseGuard
+      </a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="#problem">Problem</a>
+        <a href="#how">How it works</a>
+        <a href="#languages">Languages</a>
+        <a href="#banks">For credit unions</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#team">Team</a>
+      </nav>
+      <div class="nav-cta">
+        <a class="btn btn-ghost-light btn-sm" href="console.html">Bank console</a>
+        <a class="btn btn-coral btn-sm" href="app.html">Try it free</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero grain">
+      <canvas class="flow" aria-hidden="true"></canvas>
+      <div class="hero-ribs" aria-hidden="true"></div>
+      <div class="wrap hero-grid">
+        <div>
+          <span class="pill-badge"><b>NEW</b> Built in California · Powered by IBM Granite</span>
+          <h1 class="display" style="margin-top:22px">Stop the scam <em>before</em> the money moves.</h1>
+          <p class="lede">
+            Every day, someone in California hears from a
+            <span class="rotator" id="rotator" aria-live="polite"></span>.
+            PauseGuard is an AI pause button for banking apps. It reads the message pushing you to pay, in English,
+            Español or 中文, and steps in with a clear verdict, a safety plan and a call to someone you trust.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-coral" href="app.html">Check a message, free →</a>
+            <a class="btn btn-ghost-light" href="console.html">See the bank console</a>
+          </div>
+          <div class="hero-note">
+            <span>9 cooperating AI agents</span><span>3 languages</span><span>No data stored</span>
+          </div>
+        </div>
+
+        <div class="glass demo-card reveal" aria-label="Live demo">
+          <span class="chip lvl-High demo-lang" id="demoLang">EN</span>
+          <div class="demo-top">
+            <div class="demo-dots"><i></i><i></i><i></i></div>
+            <span>Live · real engine, not a video</span>
+          </div>
+          <div class="demo-msg" id="demoMsg"><span class="caret"></span></div>
+          <div class="demo-result">
+            <div class="dial">
+              <svg viewBox="0 0 120 120" aria-hidden="true">
+                <circle class="track" cx="60" cy="60" r="52" fill="none" stroke-width="10"/>
+                <circle class="bar" id="dialBar" cx="60" cy="60" r="52" fill="none" stroke-width="10" stroke-linecap="round"
+                        stroke="#c6f432" stroke-dasharray="326.7" stroke-dashoffset="326.7"/>
+              </svg>
+              <div class="dial-num" id="dialNum">0</div>
+            </div>
+            <div>
+              <span class="chip lvl-Low" id="demoLevel">Waiting…</span>
+              <div style="margin-top:8px;font-weight:600" id="demoType">&nbsp;</div>
+              <ul class="demo-flags" id="demoFlags"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
+
+    <!-- STATS -->
+    <section class="wrap" aria-label="Why it matters">
+      <div class="stats">
+        <div class="stat reveal">
+          <div class="stat-num" data-count="16" data-prefix="$" data-suffix="B">$16B</div>
+          <p>reported lost to fraud by Americans in 2025, the highest on record</p>
+          <cite>Source: <a href="https://ftc.gov/news-events/news/press-releases/2026/06/ftc-data-show-people-reported-losing-3-point-5-billion-imposter-scams-2025" target="_blank" rel="noopener">FTC</a></cite>
+        </div>
+        <div class="stat reveal d1">
+          <div class="stat-num">#1</div>
+          <p>California reported the highest fraud losses of any state ($1.68B in 2024)</p>
+          <cite>Source: <a href="https://allaboutcookies.org/fraud-statistics" target="_blank" rel="noopener">FTC data via All About Cookies</a></cite>
+        </div>
+        <div class="stat reveal d2">
+          <div class="stat-num" data-count="16.9" data-decimals="1" data-suffix="M">16.9M</div>
+          <p>Californians speak a language other than English at home</p>
+          <cite>Source: <a href="https://usafacts.org/answers/how-many-people-speak-a-language-other-than-english-at-home/state/california/" target="_blank" rel="noopener">USAFacts / Census, 2024</a></cite>
+        </div>
+        <div class="stat reveal d3">
+          <div class="stat-num" data-count="35" data-suffix="%">35%</div>
+          <p>of reported "Chinese embassy" scam victims lived in California or New York</p>
+          <cite>Source: <a href="https://ic3.gov/media/2019/190328.aspx" target="_blank" rel="noopener">FBI IC3</a></cite>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROBLEM -->
+    <section class="section" id="problem">
+      <div class="wrap">
+        <span class="eyebrow reveal">The problem</span>
+        <h2 class="display reveal">Fraud tools watch <em>transactions</em>.<br>Scammers work the <em>conversation</em>.</h2>
+        <p class="lede reveal">In imposter scams the member authorizes the payment themselves, after a fake "fraud team,"
+          "IRS agent," "grandchild" or "consulate officer" talks them into it. The bank sees a normal, authorized payment.
+          It never sees the conversation that caused it.</p>
+        <div class="split">
+          <div class="panel reveal">
+            <h3>Today: a typical bank-impersonation scam</h3>
+            <p class="fine">Illustrative scenario</p>
+            <ul class="timeline-mini">
+              <li><b>9:02</b><span>A caller from the "Harborline fraud team" says the member's account is compromised.</span></li>
+              <li><b>9:05</b><span>"Don't hang up. Don't go to your branch. Move your savings to a safe account."</span></li>
+              <li><b>9:11</b><span>The member opens the app and sends an $18,500 wire. It's an <strong>authorized</strong> payment, so nothing looks wrong.</span></li>
+              <li><b>9:12</b><span class="hit">The money is gone.</span></li>
+            </ul>
+          </div>
+          <div class="panel navy reveal d1">
+            <h3>With PauseGuard</h3>
+            <p class="fine">Same scenario</p>
+            <ul class="timeline-mini">
+              <li><b>9:11</b><span>Before the wire goes out, the app shows a <strong>pause screen</strong>: "Is someone telling you to make this payment?"</span></li>
+              <li><b>9:11</b><span>The member pastes what the caller said. Nine agents rate it <strong style="color:var(--critical)">Critical · 88/100</strong>: safe-account script, secrecy, a new payee and a large wire.</span></li>
+              <li><b>9:12</b><span>The member gets a plain-language warning and a one-tap message to their daughter. The bank gets a case note: <em>hold the payment and call the member</em>.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW -->
+    <section class="section" id="how" style="padding-top:0">
+      <div class="wrap">
+        <span class="eyebrow reveal">How it works</span>
+        <h2 class="display reveal">Nine agents. One <em>explainable</em> decision.</h2>
+        <p class="lede reveal">An orchestrator coordinates specialized agents. Deterministic agents make every decision
+          traceable, and IBM Granite adds language understanding and plain-language coaching.</p>
+        <div class="pipeline" id="pipeline">
+          <div class="agent" style="--i:0"><span class="n">01</span><h4>Intake</h4><p>Cleans the input and detects EN / ES / 中文.</p></div>
+          <div class="agent" style="--i:1"><span class="ibm">Granite</span><span class="n">02</span><h4>Signal</h4><p>15 multilingual red-flag rules, link analysis and a Granite review.</p></div>
+          <div class="agent" style="--i:2"><span class="n">03</span><h4>Context</h4><p>Payment method, amount, new payee, who made first contact.</p></div>
+          <div class="agent" style="--i:3"><span class="n">04</span><h4>Risk</h4><p>A 0–100 score with safety floors for known scam scripts.</p></div>
+          <div class="agent" style="--i:4"><span class="ibm">Granite</span><span class="n">05</span><h4>Typology</h4><p>Matches 9 scam playbooks, including consulate impostors.</p></div>
+          <div class="agent" style="--i:5"><span class="ibm">Granite</span><span class="n">06</span><h4>Coach</h4><p>A calm explanation at a 6th-grade reading level.</p></div>
+          <div class="agent" style="--i:6"><span class="n">07</span><h4>Action</h4><p>A safety plan, with damage control if money or a code was already shared.</p></div>
+          <div class="agent" style="--i:7"><span class="n">08</span><h4>Trusted Circle</h4><p>Drafts a "call me before I pay" message.</p></div>
+          <div class="agent" style="--i:8"><span class="n">09</span><h4>Case</h4><p>A redacted note and the recommended bank action.</p></div>
+        </div>
+        <div class="guardrail reveal">
+          <strong>AI can escalate, never de-escalate.</strong>
+          <span>Granite can add red flags and write the explanation, but a deterministic Risk Agent sets the minimum score.
+            A model mistake can never turn a scam into "safe."</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- LANGUAGES -->
+    <section class="section alt" id="languages">
+      <div class="wrap">
+        <span class="eyebrow reveal">Made for California</span>
+        <h2 class="display reveal">Scammers speak your language. <em>So does PauseGuard.</em></h2>
+        <p class="lede reveal">Spanish and Chinese are California's two most-spoken languages after English, and scammers
+          target these communities in-language, from fake immigration fines to fake consulate calls. PauseGuard's
+          rules, explanations and safety plans work natively in all three. The verdicts below are computed live by the real engine.</p>
+        <div class="lang-grid" id="langGrid"></div>
+      </div>
+    </section>
+
+    <!-- FOR BANKS -->
+    <section class="section dark-section grain" id="banks">
+      <div class="wrap feature-grid">
+        <div>
+          <span class="eyebrow reveal">For credit unions & community banks</span>
+          <h2 class="display reveal">A pause screen for members. <em>A console</em> for your fraud team.</h2>
+          <ul class="feature-list">
+            <li class="reveal"><span class="ico"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="1" width="3.5" height="12" rx="1.2" fill="currentColor"/><rect x="8.5" y="1" width="3.5" height="12" rx="1.2" fill="currentColor"/></svg></span><div><b>Pause screen in the payment flow</b><span>Shows up for new payees, large wires, P2P and crypto, right at the moment of doubt.</span></div></li>
+            <li class="reveal d1"><span class="ico">⚖</span><div><b>California elder-abuse support</b><span>Financial-institution staff are mandated reporters of suspected elder financial abuse (Cal. WIC §15630.1). PauseGuard flags High-risk cases for members 65+ for SOC 342 review.</span></div></li>
+            <li class="reveal d2"><span class="ico">⌁</span><div><b>Explainable case notes</b><span>Every flag shows the exact words that triggered it, plus a full agent trace for audit. Account numbers are redacted.</span></div></li>
+            <li class="reveal d3"><span class="ico">◎</span><div><b>Open models, your infrastructure</b><span>IBM Granite is open source (Apache 2.0) and can run on IBM watsonx.ai or on-prem, so member data stays with you.</span></div></li>
+          </ul>
+          <div class="hero-actions" style="margin-top:30px"><a class="btn btn-coral" href="console.html">Open the live console →</a></div>
+        </div>
+        <div class="glass mock reveal d1" aria-hidden="true">
+          <div class="mock-head"><b>Fraud-ops queue · preview</b><span class="chip lvl-High">Real engine</span></div>
+          <div class="mock-kpis">
+            <div class="mock-kpi"><b id="mk1">0</b><span>cases</span></div>
+            <div class="mock-kpi"><b id="mk2" style="color:var(--critical)">0</b><span>payments held</span></div>
+            <div class="mock-kpi"><b id="mk3" style="color:var(--medium)">0</b><span>65+ reviews</span></div>
+          </div>
+          <div id="mockRows"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROI -->
+    <section class="section" id="roi">
+      <div class="wrap">
+        <span class="eyebrow reveal">Return on investment</span>
+        <h2 class="display reveal">Pays for itself after a <em>handful</em> of stopped scams.</h2>
+        <div class="roi">
+          <div class="card reveal">
+            <div class="field">
+              <label for="members">Active members <output id="membersOut">50,000</output></label>
+              <input type="range" id="members" min="5000" max="500000" step="5000" value="50000">
+            </div>
+            <div class="field">
+              <label for="loss">Average loss per scam (your data) <output id="lossOut">$1,000</output></label>
+              <input type="range" id="loss" min="250" max="10000" step="250" value="1000">
+            </div>
+            <p class="fine">Illustrative pilot pricing: $0.10 per active member per month. The average loss is your own
+              assumption, so set it from your institution's dispute data.</p>
+          </div>
+          <div class="card lime reveal d1">
+            <div class="roi-out">
+              <p>Annual PauseGuard cost</p>
+              <div class="roi-big" id="roiCost">$60,000</div>
+              <p>Break-even point</p>
+              <div class="roi-big" id="roiBreak">60 scams / yr</div>
+              <p id="roiPer">That's about 12 stopped scams per 10,000 members per year. Every scam stopped after that is money your members keep.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section class="section" id="pricing" style="padding-top:0">
+      <div class="wrap">
+        <span class="eyebrow reveal">Business model</span>
+        <h2 class="display reveal">Free for people. <em>Paid</em> by the institutions that protect them.</h2>
+        <p class="lede reveal">The free community tier builds trust and reach. Credit unions and banks pay per member,
+          because every scam PauseGuard stops is a loss, a dispute and a lost member they avoid.</p>
+        <div class="pricing">
+          <div class="plan reveal">
+            <h3 style="margin:0">Community</h3>
+            <div class="price">$0</div>
+            <p class="fine">For individuals, senior centers, libraries and community groups</p>
+            <ul><li>Web scam checker in English, Español and 中文</li><li>Safety plan and trusted-contact messages</li><li>No sign-up, no data stored</li></ul>
+            <a class="btn btn-ghost" href="app.html">Use it now</a>
+          </div>
+          <div class="plan featured reveal d1">
+            <span class="badge">Pilot pricing</span>
+            <h3 style="margin:0">Credit Union</h3>
+            <div class="price">$0.10 <small>/ member / month</small></div>
+            <p class="fine">For California credit unions and community banks</p>
+            <ul><li>Pause screen for mobile and online banking</li><li>Fraud-ops console with explainable case notes</li><li>SOC 342 review flags for members 65+</li><li>Monthly scam-trend report by language and city</li></ul>
+            <a class="btn btn-coral" href="console.html">See the console</a>
+          </div>
+          <div class="plan reveal d2">
+            <h3 style="margin:0">Enterprise</h3>
+            <div class="price">Custom</div>
+            <p class="fine">For regional banks and fintech payment apps</p>
+            <ul><li>Granite on IBM watsonx.ai or on-prem</li><li>Core-banking and payment-rail integrations</li><li>SSO, audit export and SLA</li></ul>
+            <a class="btn btn-ghost" href="#team">Contact the team</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TEAM -->
+    <section class="section" id="team" style="padding-top:0">
+      <div class="wrap">
+        <span class="eyebrow reveal">Team</span>
+        <h2 class="display reveal">Built by two students at <em>CSU Dominguez Hills</em>.</h2>
+        <div class="team">
+          <div class="person reveal"><div class="avatar">SA</div><div><h3>Shazan Ansar Mohammed</h3><p>Team Lead & Technical Lead: agent engine, IBM Granite integration, IBM Bob workflow</p></div></div>
+          <div class="person reveal d1"><div class="avatar coral">SZ</div><div><h3>Saina Zardosht</h3><p>Research Lead, Solution Designer & Communications Lead: user research, multilingual content, UX, pitch</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap" style="padding-bottom:40px">
+      <div class="cta-band reveal">
+        <div>
+          <h2 class="display">Got a message that feels off? <em>Pause first.</em></h2>
+          <p style="margin:10px 0 0;max-width:52ch">Paste it into PauseGuard. It's free, it works in three languages, and nothing you paste is stored.</p>
+        </div>
+        <a class="btn btn-navy" href="app.html">Check a message →</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <div>
+        <a class="brand" href="index.html"><img class="brand-mark" src="assets/favicon.svg" alt=""> <span class="brand-text">PauseGuard</span></a>
+        <p style="max-width:46ch">A student proof of concept built for the IBM SkillsBuild AI Experiential Learning Lab (Fall 2026),
+          Banking & Financial Services challenge. "Harborline Bank" is fictional. Not affiliated with any bank. Not financial or legal advice.
+          If you think you've been scammed, call the number on the back of your card and report it at ReportFraud.ftc.gov.</p>
+      </div>
+      <div>
+        <h5>Product</h5>
+        <ul><li><a href="app.html">Scam checker</a></li><li><a href="console.html">Bank console</a></li><li><a href="#pricing">Pricing</a></li><li><a href="https://github.com/SHAZAN01/pauseguard" target="_blank" rel="noopener">GitHub</a></li></ul>
+      </div>
+      <div>
+        <h5>Built with</h5>
+        <ul><li>IBM Granite 4.1 (open source)</li><li>IBM Bob IDE</li><li>Vanilla JS · Python · GitHub Pages</li></ul>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="assets/js/landing.js"></script>
+</body>
+</html>

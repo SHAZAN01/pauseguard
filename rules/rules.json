@@ -1,0 +1,1726 @@
+{
+ "version": "2.0.0",
+ "languages": [
+  "en",
+  "es",
+  "zh"
+ ],
+ "signals": [
+  {
+   "id": "urgency",
+   "weight": 12,
+   "negatable": false,
+   "label": {
+    "en": "Pressure to act fast",
+    "es": "Presión para actuar rápido",
+    "zh": "催促你马上行动"
+   },
+   "why": {
+    "en": "Scammers rush you so you don't stop to think or check with someone.",
+    "es": "Los estafadores lo apuran para que no se detenga a pensar ni consulte a nadie.",
+    "zh": "骗子催你快点行动，让你没时间思考或找人核实。"
+   },
+   "patterns": [
+    "\\bwithin \\d+ (?:hours?|minutes?|hrs?)\\b",
+    "\\bimmediately\\b",
+    "\\bact now\\b",
+    "\\bfinal (?:notice|warning)\\b",
+    "\\burgent(?:ly)?\\b",
+    "\\btoday only\\b",
+    "\\bright now\\b",
+    "\\bexpires? (?:today|tonight|in \\d+)",
+    "\\bbefore (?:midnight|end of day)\\b",
+    "\\burgente\\b",
+    "\\binmediatamente\\b",
+    "\\bde inmediato\\b",
+    "\\bhoy mismo\\b",
+    "\\bantes de la medianoche\\b",
+    "\\ben las pr[oó]ximas \\d+ horas\\b",
+    "立即",
+    "马上",
+    "立刻",
+    "紧急",
+    "尽快",
+    "今天之内"
+   ]
+  },
+  {
+   "id": "threat",
+   "weight": 18,
+   "negatable": false,
+   "label": {
+    "en": "Threats or fear",
+    "es": "Amenazas o miedo",
+    "zh": "威胁或恐吓"
+   },
+   "why": {
+    "en": "Real agencies and banks don't threaten arrest or instant account closure by text or phone.",
+    "es": "Las agencias y los bancos reales no amenazan con arresto ni con cerrar su cuenta por mensaje o teléfono.",
+    "zh": "真正的机构和银行不会通过短信或电话威胁逮捕你或立即冻结账户。"
+   },
+   "patterns": [
+    "\\barrest(?:ed)?\\b",
+    "\\bwarrant\\b",
+    "\\blawsuit\\b",
+    "\\blegal action\\b",
+    "\\bpolice\\b",
+    "\\bdeport(?:ed|ation)?\\b",
+    "\\bpenalt(?:y|ies)\\b",
+    "\\b(?:account|card|license) (?:will be |has been |is )?(?:closed|suspended|locked|frozen|blocked)\\b",
+    "\\bsuspended\\b",
+    "\\b(?:was|has been|been|got) hacked\\b",
+    "\\b(?:account|identity|information) (?:is |was |has been )?(?:exposed|compromised|stolen)\\b",
+    "\\borden de arresto\\b",
+    "\\bdeportaci[oó]n\\b",
+    "\\bser[aá] (?:bloqueada|cerrada|suspendida)\\b",
+    "\\bmulta\\b",
+    "\\bdemanda legal\\b",
+    "否则",
+    "冻结",
+    "黑名单",
+    "法律责任",
+    "逮捕",
+    "通缉",
+    "涉嫌"
+   ]
+  },
+  {
+   "id": "gift_card",
+   "weight": 35,
+   "negatable": false,
+   "label": {
+    "en": "Asks for gift cards",
+    "es": "Pide tarjetas de regalo",
+    "zh": "要求用礼品卡付款"
+   },
+   "why": {
+    "en": "No real bank, company, or government office will ever ask you to pay with gift cards.",
+    "es": "Ningún banco, empresa u oficina de gobierno real le pedirá pagar con tarjetas de regalo.",
+    "zh": "真正的银行、公司或政府机构绝不会要求你用礼品卡付款。"
+   },
+   "patterns": [
+    "\\bgift ?cards?\\b",
+    "\\bgoogle play (?:card|codes?)\\b",
+    "\\bitunes\\b",
+    "\\bsteam (?:card|codes?)\\b",
+    "\\bscratch (?:off )?the (?:back|code)\\b",
+    "\\bcard numbers? on the back\\b",
+    "\\btarjetas? de regalo\\b",
+    "礼品卡",
+    "购物卡"
+   ]
+  },
+  {
+   "id": "crypto",
+   "weight": 30,
+   "negatable": false,
+   "label": {
+    "en": "Asks for cryptocurrency",
+    "es": "Pide criptomonedas",
+    "zh": "要求用加密货币付款"
+   },
+   "why": {
+    "en": "Crypto payments are almost impossible to reverse, which is why scammers demand them.",
+    "es": "Los pagos en cripto casi nunca se pueden revertir; por eso los estafadores los exigen.",
+    "zh": "加密货币付款几乎无法追回，所以骗子专门要这个。"
+   },
+   "patterns": [
+    "\\bbitcoin\\b",
+    "\\bcrypto(?:currency)?\\b",
+    "\\bbtc\\b",
+    "\\busdt\\b",
+    "\\btether\\b",
+    "\\bwallet address\\b",
+    "\\bbitcoin atm\\b",
+    "\\bcoin ?machine\\b",
+    "\\bcriptomonedas?\\b",
+    "比特币",
+    "虚拟货币",
+    "加密货币",
+    "数字货币"
+   ]
+  },
+  {
+   "id": "p2p_wire",
+   "weight": 18,
+   "negatable": false,
+   "label": {
+    "en": "Asks for wire / instant payment",
+    "es": "Pide transferencia o pago instantáneo",
+    "zh": "要求电汇或即时转账"
+   },
+   "why": {
+    "en": "Wires and instant payment apps work like cash: once sent, the money is usually gone.",
+    "es": "Las transferencias y apps de pago instantáneo son como efectivo: una vez enviado, el dinero se pierde.",
+    "zh": "电汇和即时转账就像现金，一旦转出通常就追不回来。"
+   },
+   "patterns": [
+    "\\bwire (?:transfer|the money|funds)\\b",
+    "\\bwestern union\\b",
+    "\\bmoneygram\\b",
+    "\\b(?:send|pay|transfer|refund|wire)\\b[^.!?\\n]{0,60}\\b(?:zelle|venmo|cash ?app)\\b",
+    "\\b(?:zelle|venmo|cash ?app) (?:it |the money |me )?to\\b",
+    "\\b(?:zelle|venmo|cash ?app) (?:me|us)\\b",
+    "\\bsend (?:a )?(?:wire|payment) to\\b",
+    "\\b(?:env[ií]|m[aá]nd|pag|transfi)[^.!?\\n]{0,60}\\b(?:zelle|venmo|cash ?app)\\b",
+    "\\btransferencia bancaria\\b",
+    "汇款",
+    "电汇",
+    "转账给"
+   ]
+  },
+  {
+   "id": "credentials",
+   "weight": 30,
+   "negatable": true,
+   "label": {
+    "en": "Asks for codes, PIN, or passwords",
+    "es": "Pide códigos, PIN o contraseñas",
+    "zh": "索要验证码、PIN或密码"
+   },
+   "why": {
+    "en": "Your bank will never ask you to share a one-time code, PIN, or password.",
+    "es": "Su banco nunca le pedirá compartir un código de un solo uso, su PIN o su contraseña.",
+    "zh": "你的银行绝不会要求你提供一次性验证码、PIN或密码。"
+   },
+   "patterns": [
+    "\\bone[- ]time (?:code|passcode|password|pin)\\b",
+    "\\bverification code\\b",
+    "\\botp\\b",
+    "\\bpin\\b",
+    "\\bpassword\\b",
+    "\\bsocial security number\\b",
+    "\\bssn\\b",
+    "\\b(?:verify|confirm|update) your (?:account|identity|login|information|details|card)\\b",
+    "\\bsecurity code\\b",
+    "\\bcode (?:we|i) (?:just )?sent\\b",
+    "\\bread (?:me )?the code\\b",
+    "\\b\\d-digit code\\b",
+    "\\b(?:confirm|give|share|tell|read) (?:\\w+ ){0,3}(?:code|passcode)\\b",
+    "\\b(?:code|passcode) (?:you (?:receive|received|get)|we texted)\\b",
+    "\\b(?:update|confirm) your (?:card|payment|billing) (?:details|info(?:rmation)?)\\b",
+    "\\bc[oó]digo de verificaci[oó]n\\b",
+    "\\bcontrase[nñ]a",
+    "\\bverifique su (?:cuenta|identidad)\\b",
+    "\\bn[uú]mero de seguro social\\b",
+    "验证码",
+    "密码",
+    "身份证号",
+    "银行卡号",
+    "验证身份",
+    "社安号"
+   ]
+  },
+  {
+   "id": "safe_account",
+   "weight": 35,
+   "negatable": false,
+   "label": {
+    "en": "Move money to a 'safe' account",
+    "es": "Mover dinero a una cuenta 'segura'",
+    "zh": "把钱转到“安全账户”"
+   },
+   "why": {
+    "en": "Banks never ask you to move money to a 'safe account' — that account belongs to the scammer.",
+    "es": "Los bancos nunca le piden mover su dinero a una 'cuenta segura': esa cuenta es del estafador.",
+    "zh": "银行绝不会让你把钱转到“安全账户”——那个账户属于骗子。"
+   },
+   "patterns": [
+    "\\bsafe (?:account|wallet)\\b",
+    "\\bsecure (?:holding )?account\\b",
+    "\\bmove (?:your |all )?(?:money|funds|savings|balance)\\b",
+    "\\btransfer (?:your |all )?(?:money|funds|savings|balance) to\\b",
+    "\\bprotect your (?:money|funds|savings)\\b",
+    "\\bcuenta segura\\b",
+    "\\btransfiera sus ahorros\\b",
+    "\\bproteger su dinero\\b",
+    "安全账户",
+    "指定账户",
+    "保护(?:你|您)的资金",
+    "把(?:钱|存款)转到"
+   ]
+  },
+  {
+   "id": "secrecy",
+   "weight": 22,
+   "negatable": false,
+   "label": {
+    "en": "Asks you to keep it secret",
+    "es": "Le pide guardar el secreto",
+    "zh": "要求你保密"
+   },
+   "why": {
+    "en": "Secrecy cuts you off from people who could warn you. Real officials don't need it.",
+    "es": "El secreto lo aísla de quienes podrían advertirle. Los funcionarios reales no lo necesitan.",
+    "zh": "要求保密是为了不让别人提醒你。真正的官员不需要你保密。"
+   },
+   "patterns": [
+    "\\bdon'?t tell\\b",
+    "\\bdo not tell\\b",
+    "\\bkeep (?:this|it) (?:between us|secret|confidential|quiet)\\b",
+    "\\bdon'?t hang up\\b",
+    "\\bdo not hang up\\b",
+    "\\bdon'?t (?:call|contact|go to) (?:your|the) bank\\b",
+    "\\bdo not (?:call|contact|go to) (?:your|the) bank\\b",
+    "\\bdon'?t tell (?:the|your) bank\\b",
+    "\\bconfidential investigation\\b",
+    "\\bgag order\\b",
+    "\\btell no one\\b",
+    "\\bnot even your bank\\b",
+    "\\bplease don'?t call\\b",
+    "\\bkeep it quiet\\b",
+    "\\bdo not discuss\\b",
+    "\\bno le digas? a nadie\\b",
+    "\\bno cuelgue\\b",
+    "\\bno se lo diga\\b",
+    "\\ben secreto\\b",
+    "保密",
+    "不要告诉",
+    "别告诉",
+    "不要挂",
+    "不要跟[^。！？]{0,4}说"
+   ]
+  },
+  {
+   "id": "remote_access",
+   "weight": 30,
+   "negatable": false,
+   "label": {
+    "en": "Asks for remote access to your device",
+    "es": "Pide acceso remoto a su dispositivo",
+    "zh": "要求远程控制你的设备"
+   },
+   "why": {
+    "en": "Remote-access apps let a stranger see and control your device and your bank account.",
+    "es": "Las apps de acceso remoto permiten que un extraño vea y controle su dispositivo y su cuenta.",
+    "zh": "远程控制软件会让陌生人看到并控制你的设备和银行账户。"
+   },
+   "patterns": [
+    "\\banydesk\\b",
+    "\\bteamviewer\\b",
+    "\\bremote (?:access|desktop|support session)\\b",
+    "\\bscreen ?shar(?:e|ing)\\b",
+    "\\bdownload (?:this|the|our) (?:app|software|tool)\\b",
+    "\\binstall (?:this|the|our) (?:app|software|tool)\\b",
+    "\\b(?:fix|access|control|connect|repair)\\w*\\b[^.!?\\n]{0,30}\\bremotely\\b",
+    "\\bdownload our (?:secure |security )?app\\b",
+    "\\bacceso remoto\\b",
+    "\\bcomparta su pantalla\\b",
+    "远程",
+    "屏幕共享",
+    "下载[^。！？]{0,6}(?:应用|软件|APP|app)"
+   ]
+  },
+  {
+   "id": "too_good",
+   "weight": 20,
+   "negatable": false,
+   "label": {
+    "en": "Prize or guaranteed returns",
+    "es": "Premio o ganancias garantizadas",
+    "zh": "中奖或保证收益"
+   },
+   "why": {
+    "en": "If you have to pay to get a prize, or returns are 'guaranteed', it's a scam.",
+    "es": "Si tiene que pagar para recibir un premio, o las ganancias están 'garantizadas', es una estafa.",
+    "zh": "如果领奖要先付钱，或者收益“保证”，那就是骗局。"
+   },
+   "patterns": [
+    "\\byou(?:'ve| have)? won\\b",
+    "\\bwinner\\b",
+    "\\bprize\\b",
+    "\\blottery\\b",
+    "\\bsweepstakes\\b",
+    "\\bguaranteed (?:returns?|profit|income)\\b",
+    "\\bdouble your (?:money|investment)\\b",
+    "\\brisk[- ]free\\b",
+    "\\b\\d{2,3}% (?:returns?|profit|daily|weekly|monthly)\\b",
+    "\\b(?:you(?:'ve| have)? been|you were|were) selected\\b",
+    "\\bclaim (?:it|your (?:prize|reward|gift|funds))\\b",
+    "\\byou qualify for\\b",
+    "\\bgovernment grant\\b",
+    "\\bgan[oó] un premio\\b",
+    "\\bpremio\\b",
+    "\\bganancias garantizadas\\b",
+    "\\brendimiento garantizado\\b",
+    "稳赚不赔",
+    "保证赚钱",
+    "高回报",
+    "中奖",
+    "收益\\s?\\d+%",
+    "\\d+%\\s?(?:收益|回报)"
+   ]
+  },
+  {
+   "id": "overpayment",
+   "weight": 20,
+   "negatable": false,
+   "label": {
+    "en": "Refund / overpayment trick",
+    "es": "Truco de reembolso o pago de más",
+    "zh": "退款/多付款骗局"
+   },
+   "why": {
+    "en": "Fake 'overpayments' get you to send real money back before the original payment bounces.",
+    "es": "Los 'pagos de más' falsos hacen que usted devuelva dinero real antes de que el pago original rebote.",
+    "zh": "假的“多付款”是让你先退回真钱，原来的付款随后会被退回。"
+   },
+   "patterns": [
+    "\\boverpaid\\b",
+    "\\boverpayment\\b",
+    "\\bsend (?:back )?the difference\\b",
+    "\\brefund the extra\\b",
+    "\\baccidentally (?:sent|deposited|refunded)\\b",
+    "\\bdeposit (?:the|this) check\\b",
+    "\\bsent you too much\\b",
+    "\\benv[ií]e la diferencia\\b",
+    "\\bpag[oó] de m[aá]s\\b",
+    "\\bdep[oó]site el cheque\\b",
+    "多转了",
+    "退还差额",
+    "退回差额"
+   ]
+  },
+  {
+   "id": "upfront_fee",
+   "weight": 18,
+   "negatable": false,
+   "label": {
+    "en": "Pay a fee to get money or a job",
+    "es": "Pagar una tarifa para recibir dinero o un trabajo",
+    "zh": "先交费才能拿钱或工作"
+   },
+   "why": {
+    "en": "Legit jobs and prizes don't make you pay first.",
+    "es": "Los trabajos y premios legítimos no le cobran primero.",
+    "zh": "正规的工作和奖品不会让你先付钱。"
+   },
+   "patterns": [
+    "\\bprocessing fee\\b",
+    "\\b(?:release|unlock|clearance|delivery|redelivery|customs) fee\\b",
+    "\\btraining fee\\b",
+    "\\bpay (?:a |the )?small fee\\b",
+    "\\bmystery shopper\\b",
+    "\\bequipment (?:check|fee)\\b",
+    "\\b(?:shipping|handling|activation|admin(?:istrative)?) fee\\b",
+    "\\bstarter kit\\b",
+    "\\btarifa de (?:env[ií]o|procesamiento|entrega)\\b",
+    "\\bcomprador misterioso\\b",
+    "手续费",
+    "保证金",
+    "缴纳[^。！？]{0,4}(?:费|罚款)"
+   ]
+  },
+  {
+   "id": "family_emergency",
+   "weight": 15,
+   "negatable": false,
+   "label": {
+    "en": "Family emergency story",
+    "es": "Historia de emergencia familiar",
+    "zh": "家人出事的故事"
+   },
+   "why": {
+    "en": "Scammers pose as a loved one in trouble. Hang up and call the person on a number you already know.",
+    "es": "Los estafadores se hacen pasar por un ser querido en apuros. Cuelgue y llame a esa persona a un número que ya conoce.",
+    "zh": "骗子会冒充遇到麻烦的亲人。挂断电话，用你原来就有的号码打给这个人。"
+   },
+   "patterns": [
+    "\\bgrand(?:ma|pa|mother|father|son|daughter)\\b",
+    "\\bit'?s me\\b",
+    "\\bin jail\\b",
+    "\\bbail\\b",
+    "\\b(?:car )?accident\\b",
+    "\\bhospital\\b",
+    "\\bnew (?:phone )?number\\b",
+    "\\blost my phone\\b",
+    "\\babuel[ao]\\b",
+    "\\bsoy yo\\b",
+    "\\bdetenido\\b",
+    "\\bfianza\\b",
+    "\\baccidente\\b",
+    "\\bn[uú]mero nuevo\\b",
+    "爷爷",
+    "奶奶",
+    "外婆",
+    "外公",
+    "是我",
+    "车祸",
+    "保释",
+    "出事了",
+    "新号码",
+    "换号码"
+   ]
+  },
+  {
+   "id": "impersonation",
+   "weight": 12,
+   "negatable": false,
+   "label": {
+    "en": "Claims to be a bank, agency, or big company",
+    "es": "Dice ser un banco, agencia o gran empresa",
+    "zh": "自称银行、政府机构或大公司"
+   },
+   "why": {
+    "en": "Anyone can fake a name or caller ID. Contact the organization yourself using a number you trust.",
+    "es": "Cualquiera puede falsificar un nombre o identificador de llamada. Comuníquese usted mismo con la organización.",
+    "zh": "任何人都能伪造名字或来电显示。请用你信任的号码自己联系该机构。"
+   },
+   "patterns": [
+    "\\bfraud (?:department|team|alert|prevention)\\b",
+    "\\bsecurity (?:department|team)\\b",
+    "\\birs\\b",
+    "\\bsocial security (?:administration|office)\\b",
+    "\\bmedicare\\b",
+    "\\bdmv\\b",
+    "\\b(?:microsoft|apple|amazon|paypal|geek squad) (?:support|security|account|team)\\b",
+    "\\busps\\b",
+    "\\bfedex\\b",
+    "\\bups (?:package|parcel|delivery|shipment)\\b",
+    "\\btoll (?:services?|notice|balance)\\b",
+    "\\bfederal (?:agent|officer)\\b",
+    "\\bfbi\\b",
+    "\\bsheriff\\b",
+    "\\b(?:representative|specialist|agent) will (?:call|contact)\\b",
+    "\\bpolice department\\b",
+    "\\bofficer \\w+\\b",
+    "\\bconsulate\\b",
+    "\\bembassy\\b",
+    "\\bdepartamento de fraude\\b",
+    "\\binmigraci[oó]n\\b",
+    "\\bseguro social\\b",
+    "\\baviso de peaje\\b",
+    "\\bagente lo llamar[aá]\\b",
+    "领事馆",
+    "大使馆",
+    "公安局",
+    "警察",
+    "警官",
+    "海关",
+    "安全中心",
+    "移民局"
+   ]
+  },
+  {
+   "id": "romance_investment",
+   "weight": 22,
+   "negatable": false,
+   "label": {
+    "en": "Online contact pushing an investment",
+    "es": "Contacto en línea que empuja una inversión",
+    "zh": "网上认识的人推荐投资"
+   },
+   "why": {
+    "en": "Strangers who build trust online and then talk about investing are a top cause of losses.",
+    "es": "Los desconocidos que ganan su confianza en línea y luego hablan de invertir causan grandes pérdidas.",
+    "zh": "网上先取得你信任、再谈投资的陌生人，是造成巨额损失的主要骗局。"
+   },
+   "patterns": [
+    "\\bmy uncle\\b.*\\b(?:trading|platform)\\b",
+    "\\btrading platform\\b",
+    "\\binvestment (?:app|platform|opportunity)\\b",
+    "\\bmentor\\b",
+    "\\bmy (?:dear|love|darling|sweetheart)\\b",
+    "\\bwrong number\\b",
+    "\\bplataforma de inversi[oó]n\\b",
+    "\\boportunidad de inversi[oó]n\\b",
+    "老师带",
+    "带单",
+    "VIP群",
+    "交易平台",
+    "投资机会",
+    "入金"
+   ]
+  }
+ ],
+ "link": {
+  "shorteners": [
+   "bit.ly",
+   "tinyurl",
+   "t.co/",
+   "rb.gy",
+   "cutt.ly",
+   "is.gd",
+   "ow.ly",
+   "shorturl"
+  ],
+  "risky_tlds": [
+   ".top",
+   ".xyz",
+   ".site",
+   ".online",
+   ".link",
+   ".click",
+   ".live",
+   ".info",
+   ".cc",
+   ".biz"
+  ],
+  "lookalike_words": [
+   "secure",
+   "verify",
+   "login",
+   "update",
+   "account",
+   "support",
+   "alert",
+   "unlock",
+   "refund",
+   "billing",
+   "pago",
+   "peaje"
+  ],
+  "url_pattern": "(?:https?://|www\\.)[^\\s<>\\\"'，。]+|\\b[a-z0-9-]+(?:\\.[a-z0-9-]+)*\\.(?:com|net|org|info|top|xyz|co|io|biz|site|online|link|click|live|us|cc)(?:/[^\\s<>\\\"'，。]*)?",
+  "label": {
+   "en": "Suspicious link",
+   "es": "Enlace sospechoso",
+   "zh": "可疑链接"
+  },
+  "intro": {
+   "en": "This link",
+   "es": "Este enlace",
+   "zh": "这个链接"
+  },
+  "outro": {
+   "en": "Type the company's address yourself instead.",
+   "es": "Mejor escriba usted mismo la dirección de la empresa.",
+   "zh": "请自己输入公司的官方网址。"
+  },
+  "reasons": {
+   "shortener": {
+    "en": "uses a link shortener that hides the real website",
+    "es": "usa un acortador que oculta el sitio real",
+    "zh": "使用了隐藏真实网址的短链接"
+   },
+   "tld": {
+    "en": "uses an unusual web ending often used by scam sites",
+    "es": "usa una terminación web poco común en sitios fraudulentos",
+    "zh": "使用了诈骗网站常用的罕见后缀"
+   },
+   "lookalike": {
+    "en": "looks like a copy-cat address (extra words and dashes)",
+    "es": "parece una dirección imitada (palabras y guiones extra)",
+    "zh": "看起来是仿冒网址（多了词语和横线）"
+   },
+   "ip": {
+    "en": "is a raw number address, not a real company website",
+    "es": "es una dirección numérica, no el sitio de una empresa",
+    "zh": "是纯数字地址，不是正规公司网站"
+   },
+   "http": {
+    "en": "is not a secure (https) link",
+    "es": "no es un enlace seguro (https)",
+    "zh": "不是安全的https链接"
+   }
+  }
+ },
+ "negation": "(?:\\b(?:never|not|won'?t|will not|don'?t|do not|cannot|can'?t|no one|nobody|nunca|jam[aá]s)\\b|绝不|决不|从不|不会|请勿|切勿|不要)[^.!?\\n。！？]{0,40}$",
+ "playbooks": [
+  {
+   "id": "bank_impersonation",
+   "name": {
+    "en": "Bank impersonation",
+    "es": "Suplantación de banco",
+    "zh": "冒充银行"
+   },
+   "keywords": [
+    "bank",
+    "fraud department",
+    "fraud team",
+    "debit card",
+    "your account",
+    "unusual activity",
+    "card ending",
+    "security team",
+    "suspicious transaction",
+    "fraud alert",
+    "banco",
+    "cuenta",
+    "cargo sospechoso",
+    "银行",
+    "账户",
+    "异常"
+   ],
+   "entities": [
+    "fraud department",
+    "fraud team",
+    "security department",
+    "fraud alert",
+    "fraud specialist",
+    "safe account",
+    "departamento de fraude",
+    "cuenta segura",
+    "安全中心"
+   ],
+   "signal_boost": [
+    "credentials",
+    "safe_account",
+    "secrecy"
+   ],
+   "what_it_is": {
+    "en": "Someone pretends to be your bank's fraud team to get your codes or make you move money.",
+    "es": "Alguien se hace pasar por el equipo de fraude de su banco para obtener sus códigos o hacer que mueva su dinero.",
+    "zh": "有人冒充你银行的反诈团队，骗取验证码或让你转钱。"
+   },
+   "verify": {
+    "en": "Hang up. Call the number printed on the back of your card or in your bank's official app.",
+    "es": "Cuelgue. Llame al número impreso al reverso de su tarjeta o en la app oficial de su banco.",
+    "zh": "挂断电话，拨打你银行卡背面或银行官方App上的号码。"
+   }
+  },
+  {
+   "id": "government_impostor",
+   "name": {
+    "en": "Government impostor",
+    "es": "Impostor del gobierno",
+    "zh": "冒充政府机构"
+   },
+   "keywords": [
+    "irs",
+    "social security",
+    "medicare",
+    "warrant",
+    "federal",
+    "sheriff",
+    "court",
+    "tax",
+    "dmv",
+    "fbi",
+    "impuestos",
+    "inmigración",
+    "deportación",
+    "gobierno",
+    "移民局",
+    "税"
+   ],
+   "entities": [
+    "irs",
+    "social security",
+    "medicare",
+    "sheriff",
+    "fbi",
+    "dmv",
+    "jury duty",
+    "power billing",
+    "disconnected",
+    "inmigración",
+    "deportación",
+    "seguro social"
+   ],
+   "signal_boost": [
+    "threat",
+    "gift_card",
+    "crypto"
+   ],
+   "what_it_is": {
+    "en": "Someone claims to be a government agency and threatens you unless you pay right away.",
+    "es": "Alguien dice ser una agencia del gobierno y lo amenaza si no paga de inmediato.",
+    "zh": "有人自称政府机构，威胁你必须马上付钱。"
+   },
+   "verify": {
+    "en": "Government agencies don't demand payment by phone, text, gift card, or crypto. Look up the agency's real number.",
+    "es": "El gobierno no exige pagos por teléfono, mensaje, tarjeta de regalo ni cripto. Busque el número real de la agencia.",
+    "zh": "政府机构不会通过电话、短信、礼品卡或加密货币要钱。请自己查找该机构的真实电话。"
+   }
+  },
+  {
+   "id": "consulate_impostor",
+   "name": {
+    "en": "Consulate / overseas police impostor",
+    "es": "Impostor de consulado o policía extranjera",
+    "zh": "冒充领事馆或国内公安"
+   },
+   "keywords": [
+    "consulate",
+    "embassy",
+    "chinese police",
+    "visa",
+    "领事馆",
+    "大使馆",
+    "公安",
+    "警官",
+    "签证",
+    "黑名单",
+    "洗钱",
+    "身份证"
+   ],
+   "entities": [
+    "chinese consulate",
+    "chinese embassy",
+    "领事馆",
+    "大使馆",
+    "公安局"
+   ],
+   "signal_boost": [
+    "impersonation",
+    "threat",
+    "safe_account",
+    "secrecy"
+   ],
+   "what_it_is": {
+    "en": "Callers posing as a consulate or overseas police say you're under investigation, then demand money or secrecy.",
+    "es": "Personas que se hacen pasar por un consulado o policía extranjera dicen que lo investigan y exigen dinero o secreto.",
+    "zh": "冒充领事馆或国内公安的人说你涉案，然后要求你转钱或保密。"
+   },
+   "verify": {
+    "en": "Consulates and police never ask for money or bank details by phone. Hang up and call the consulate's official number yourself.",
+    "es": "Los consulados y la policía nunca piden dinero ni datos bancarios por teléfono. Cuelgue y llame usted mismo al número oficial.",
+    "zh": "领事馆和公安绝不会通过电话要钱或银行信息。挂断后自己拨打领事馆官方电话核实。"
+   }
+  },
+  {
+   "id": "tech_support",
+   "name": {
+    "en": "Tech support scam",
+    "es": "Estafa de soporte técnico",
+    "zh": "冒充技术支持"
+   },
+   "keywords": [
+    "microsoft",
+    "apple support",
+    "virus",
+    "hacked",
+    "computer",
+    "geek squad",
+    "subscription",
+    "renewal",
+    "antivirus",
+    "refund",
+    "soporte técnico",
+    "suscripción",
+    "电脑",
+    "病毒",
+    "技术支持"
+   ],
+   "entities": [
+    "microsoft",
+    "apple support",
+    "geek squad",
+    "antivirus",
+    "amazon security",
+    "paypal",
+    "teamviewer",
+    "anydesk",
+    "soporte técnico",
+    "技术支持"
+   ],
+   "signal_boost": [
+    "remote_access",
+    "overpayment"
+   ],
+   "what_it_is": {
+    "en": "A fake 'support agent' says your device is hacked or you're owed a refund, then takes control of it.",
+    "es": "Un falso 'agente de soporte' dice que su equipo fue hackeado o que le deben un reembolso, y luego lo controla.",
+    "zh": "假“客服”说你的设备被黑或要给你退款，然后控制你的设备。"
+   },
+   "verify": {
+    "en": "Never let a caller control your device. Close the window and contact the company through its official site.",
+    "es": "Nunca deje que alguien controle su dispositivo. Cierre la ventana y contacte a la empresa por su sitio oficial.",
+    "zh": "绝不要让来电者控制你的设备。关闭窗口，通过官网联系该公司。"
+   }
+  },
+  {
+   "id": "family_emergency",
+   "name": {
+    "en": "Family emergency (grandparent) scam",
+    "es": "Estafa de emergencia familiar",
+    "zh": "冒充亲人求救"
+   },
+   "keywords": [
+    "grandma",
+    "grandpa",
+    "jail",
+    "bail",
+    "accident",
+    "hospital",
+    "lawyer",
+    "new number",
+    "it's me",
+    "abuela",
+    "abuelo",
+    "fianza",
+    "detenido",
+    "abogado",
+    "爷爷",
+    "奶奶",
+    "保释",
+    "车祸",
+    "警察局"
+   ],
+   "entities": [
+    "grandma",
+    "grandpa",
+    "jail",
+    "bail",
+    "new number",
+    "hi mom",
+    "hi dad",
+    "abuela",
+    "abuelo",
+    "fianza",
+    "爷爷",
+    "奶奶",
+    "保释"
+   ],
+   "signal_boost": [
+    "family_emergency",
+    "secrecy"
+   ],
+   "what_it_is": {
+    "en": "Someone pretends to be a relative in trouble and begs for money fast and in secret.",
+    "es": "Alguien se hace pasar por un familiar en problemas y pide dinero rápido y en secreto.",
+    "zh": "有人冒充遇到麻烦的亲人，急着要钱还让你保密。"
+   },
+   "verify": {
+    "en": "Hang up and call your family member on the number you already have, or ask a question only they'd know.",
+    "es": "Cuelgue y llame a su familiar al número que ya tiene, o hágale una pregunta que solo él o ella sabría.",
+    "zh": "挂断后用你原有的号码打给家人，或问一个只有他们知道答案的问题。"
+   }
+  },
+  {
+   "id": "delivery_toll",
+   "name": {
+    "en": "Package / toll text scam",
+    "es": "Estafa de paquete o peaje",
+    "zh": "包裹/过路费短信诈骗"
+   },
+   "keywords": [
+    "package",
+    "delivery",
+    "parcel",
+    "usps",
+    "fedex",
+    "toll",
+    "redelivery",
+    "address",
+    "shipment",
+    "unpaid toll",
+    "paquete",
+    "peaje",
+    "envío",
+    "fastrak",
+    "包裹",
+    "快递",
+    "海关"
+   ],
+   "entities": [
+    "usps",
+    "fedex",
+    "toll",
+    "redelivery",
+    "package could not",
+    "peaje",
+    "fastrak",
+    "包裹",
+    "海关"
+   ],
+   "signal_boost": [
+    "suspicious_link",
+    "upfront_fee"
+   ],
+   "what_it_is": {
+    "en": "A text says a package or toll payment is waiting, and the link steals your card details.",
+    "es": "Un mensaje dice que tiene un paquete o un peaje pendiente, y el enlace roba los datos de su tarjeta.",
+    "zh": "短信说你有包裹或过路费待付，链接会盗取你的银行卡信息。"
+   },
+   "verify": {
+    "en": "Don't tap the link. Check your tracking number or toll account on the official website you type in yourself.",
+    "es": "No toque el enlace. Revise su número de rastreo o cuenta de peaje en el sitio oficial que usted escriba.",
+    "zh": "不要点链接。自己输入官网地址查询快递单号或过路费账户。"
+   }
+  },
+  {
+   "id": "investment_romance",
+   "name": {
+    "en": "Investment / romance scam",
+    "es": "Estafa de inversión o romance",
+    "zh": "投资/杀猪盘诈骗"
+   },
+   "keywords": [
+    "investment",
+    "trading",
+    "platform",
+    "crypto",
+    "returns",
+    "profit",
+    "mentor",
+    "wrong number",
+    "my love",
+    "dear",
+    "usdt",
+    "inversión",
+    "plataforma",
+    "投资",
+    "比特币",
+    "交易平台",
+    "收益",
+    "老师"
+   ],
+   "entities": [
+    "trading platform",
+    "usdt",
+    "mentor",
+    "wrong number",
+    "my love",
+    "investment opportunity",
+    "plataforma de inversión",
+    "老师带",
+    "交易平台",
+    "vip群"
+   ],
+   "signal_boost": [
+    "romance_investment",
+    "crypto",
+    "too_good"
+   ],
+   "what_it_is": {
+    "en": "A friendly stranger builds trust over days or weeks, then steers you into a fake investment.",
+    "es": "Un desconocido amable gana su confianza durante días o semanas y luego lo lleva a una inversión falsa.",
+    "zh": "热情的陌生人花几天或几周取得你信任，再把你引向假投资（杀猪盘）。"
+   },
+   "verify": {
+    "en": "Never invest through a platform a new online contact recommends. Talk to someone you trust first.",
+    "es": "Nunca invierta en una plataforma que le recomiende un contacto nuevo en línea. Hable primero con alguien de confianza.",
+    "zh": "绝不要在网上新认识的人推荐的平台投资。先和你信任的人商量。"
+   }
+  },
+  {
+   "id": "job_overpayment",
+   "name": {
+    "en": "Fake job / overpayment scam",
+    "es": "Estafa de trabajo falso o pago de más",
+    "zh": "假工作/多付款诈骗"
+   },
+   "keywords": [
+    "job",
+    "hiring",
+    "remote position",
+    "check",
+    "equipment",
+    "mystery shopper",
+    "overpaid",
+    "difference",
+    "work from home",
+    "trabajo",
+    "cheque",
+    "diferencia",
+    "兼职",
+    "刷单"
+   ],
+   "entities": [
+    "mystery shopper",
+    "you are hired",
+    "remote position",
+    "sent you too much",
+    "buy your",
+    "deposit the check",
+    "comprador misterioso",
+    "trabajo desde casa",
+    "刷单"
+   ],
+   "signal_boost": [
+    "overpayment",
+    "upfront_fee"
+   ],
+   "what_it_is": {
+    "en": "A 'job' or buyer sends a check, then asks you to send part of it back before it bounces.",
+    "es": "Un 'trabajo' o comprador le manda un cheque y le pide devolver una parte antes de que rebote.",
+    "zh": "所谓“工作”或买家给你寄支票，然后让你在支票退票前先退回一部分钱。"
+   },
+   "verify": {
+    "en": "Never send money back from a check you just deposited. Wait until your bank confirms the check is real.",
+    "es": "Nunca devuelva dinero de un cheque que acaba de depositar. Espere a que su banco confirme que es real.",
+    "zh": "刚存入的支票，绝不要先退钱。等银行确认支票真实再说。"
+   }
+  },
+  {
+   "id": "prize_lottery",
+   "name": {
+    "en": "Prize / lottery scam",
+    "es": "Estafa de premio o lotería",
+    "zh": "中奖诈骗"
+   },
+   "keywords": [
+    "won",
+    "winner",
+    "prize",
+    "lottery",
+    "sweepstakes",
+    "claim",
+    "reward",
+    "premio",
+    "felicidades",
+    "ganó",
+    "中奖",
+    "奖品"
+   ],
+   "entities": [
+    "sweepstakes",
+    "lottery",
+    "you've won",
+    "you have won",
+    "ganó un premio",
+    "中奖"
+   ],
+   "signal_boost": [
+    "too_good",
+    "upfront_fee",
+    "gift_card"
+   ],
+   "what_it_is": {
+    "en": "You're told you won something but must pay a fee first.",
+    "es": "Le dicen que ganó algo, pero que primero debe pagar una tarifa.",
+    "zh": "说你中奖了，但要先交费。"
+   },
+   "verify": {
+    "en": "You never have to pay to collect a real prize. Ignore it.",
+    "es": "Nunca tiene que pagar para cobrar un premio real. Ignórelo.",
+    "zh": "真正的奖品绝不需要先付钱。直接忽略。"
+   }
+  }
+ ],
+ "unknown": {
+  "id": "unknown",
+  "name": {
+   "en": "No clear scam pattern",
+   "es": "Sin patrón claro de estafa",
+   "zh": "未发现明显的诈骗模式"
+  },
+  "keywords": [],
+  "entities": [],
+  "signal_boost": [],
+  "what_it_is": {
+   "en": "This doesn't match a common scam pattern.",
+   "es": "No coincide con un patrón de estafa común.",
+   "zh": "不符合常见的诈骗模式。"
+  },
+  "verify": {
+   "en": "If in doubt, contact the company yourself using a number or website you already trust.",
+   "es": "Si tiene dudas, contacte usted mismo a la empresa con un número o sitio que ya conoce.",
+   "zh": "如有疑问，请用你信任的电话或网站自己联系该公司。"
+  }
+ },
+ "floors": [
+  {
+   "id": "safe_account",
+   "value": 88,
+   "all": [
+    "safe_account"
+   ],
+   "any": [],
+   "pay_ask": false,
+   "shared": false,
+   "why": "'Safe account' request is a known bank-scam script"
+  },
+  {
+   "id": "official_gift_crypto",
+   "value": 88,
+   "all": [],
+   "any": [
+    [
+     "gift_card",
+     "crypto"
+    ],
+    [
+     "impersonation",
+     "threat"
+    ]
+   ],
+   "pay_ask": false,
+   "shared": false,
+   "why": "Official-sounding demand for gift cards or crypto"
+  },
+  {
+   "id": "secrecy_payment",
+   "value": 82,
+   "all": [
+    "secrecy"
+   ],
+   "any": [],
+   "pay_ask": true,
+   "shared": false,
+   "why": "Secrecy combined with a payment request"
+  },
+  {
+   "id": "romance_crypto",
+   "value": 82,
+   "all": [
+    "romance_investment"
+   ],
+   "any": [
+    [
+     "crypto",
+     "too_good"
+    ]
+   ],
+   "pay_ask": false,
+   "shared": false,
+   "why": "Online contact pushing crypto investment"
+  },
+  {
+   "id": "credentials_pressure",
+   "value": 78,
+   "all": [
+    "credentials"
+   ],
+   "any": [
+    [
+     "impersonation",
+     "urgency",
+     "threat"
+    ]
+   ],
+   "pay_ask": false,
+   "shared": false,
+   "why": "Asks for codes/passwords while posing as an organization or rushing you"
+  },
+  {
+   "id": "remote_access",
+   "value": 72,
+   "all": [
+    "remote_access"
+   ],
+   "any": [],
+   "pay_ask": false,
+   "shared": false,
+   "why": "Remote-access request"
+  },
+  {
+   "id": "crypto_returns",
+   "value": 80,
+   "all": [
+    "crypto",
+    "too_good"
+   ],
+   "any": [],
+   "pay_ask": false,
+   "shared": false,
+   "why": "Crypto 'investment' with promised returns"
+  },
+  {
+   "id": "pay_to_claim",
+   "value": 75,
+   "all": [
+    "too_good"
+   ],
+   "any": [
+    [
+     "upfront_fee",
+     "gift_card"
+    ]
+   ],
+   "pay_ask": false,
+   "shared": false,
+   "why": "Pay-to-claim prize or grant"
+  },
+  {
+   "id": "crypto_credentials",
+   "value": 80,
+   "all": [
+    "crypto",
+    "credentials"
+   ],
+   "any": [],
+   "pay_ask": false,
+   "shared": false,
+   "why": "Crypto request plus codes or account details"
+  },
+  {
+   "id": "overpayment_refund",
+   "value": 75,
+   "all": [
+    "overpayment"
+   ],
+   "any": [],
+   "pay_ask": true,
+   "shared": false,
+   "why": "Overpayment refund paid by hard-to-reverse method"
+  },
+  {
+   "id": "link_pressure",
+   "value": 60,
+   "all": [
+    "suspicious_link"
+   ],
+   "any": [
+    [
+     "urgency",
+     "threat",
+     "upfront_fee",
+     "impersonation"
+    ]
+   ],
+   "pay_ask": false,
+   "shared": false,
+   "why": "Suspicious link plus pressure or a fee"
+  },
+  {
+   "id": "official_threat_rush",
+   "value": 60,
+   "all": [
+    "impersonation",
+    "threat",
+    "urgency"
+   ],
+   "any": [],
+   "pay_ask": false,
+   "shared": false,
+   "why": "Official-sounding sender + threat + pressure to hurry"
+  },
+  {
+   "id": "already_shared",
+   "value": 80,
+   "all": [],
+   "any": [],
+   "pay_ask": false,
+   "shared": true,
+   "why": "Customer already shared sensitive info or money"
+  }
+ ],
+ "context": {
+  "methods": {
+   "none": {
+    "points": 0,
+    "label": {
+     "en": "No payment yet",
+     "es": "Aún sin pago",
+     "zh": "尚未付款"
+    }
+   },
+   "card": {
+    "points": 0,
+    "label": {
+     "en": "Debit / credit card",
+     "es": "Tarjeta de débito o crédito",
+     "zh": "借记卡/信用卡"
+    }
+   },
+   "bank_transfer": {
+    "points": 8,
+    "label": {
+     "en": "Bank transfer (ACH)",
+     "es": "Transferencia bancaria (ACH)",
+     "zh": "银行转账（ACH）"
+    }
+   },
+   "p2p": {
+    "points": 12,
+    "label": {
+     "en": "Zelle / Venmo / Cash App",
+     "es": "Zelle / Venmo / Cash App",
+     "zh": "Zelle / Venmo / Cash App"
+    }
+   },
+   "wire": {
+    "points": 15,
+    "label": {
+     "en": "Wire transfer",
+     "es": "Transferencia cablegráfica",
+     "zh": "电汇"
+    }
+   },
+   "gift_card": {
+    "points": 30,
+    "label": {
+     "en": "Gift cards",
+     "es": "Tarjetas de regalo",
+     "zh": "礼品卡"
+    }
+   },
+   "crypto": {
+    "points": 30,
+    "label": {
+     "en": "Crypto / Bitcoin ATM",
+     "es": "Cripto / cajero de Bitcoin",
+     "zh": "加密货币/比特币ATM"
+    }
+   }
+  },
+  "pay_ask_methods": [
+   "gift_card",
+   "crypto",
+   "wire",
+   "p2p"
+  ],
+  "pay_ask_signals": [
+   "gift_card",
+   "crypto",
+   "p2p_wire"
+  ],
+  "new_payee": 10,
+  "inbound": 10,
+  "amount_high": 5000,
+  "amount_high_points": 15,
+  "amount_mid": 1000,
+  "amount_mid_points": 8,
+  "notes": {
+   "method": {
+    "en": "Payment method is {label} (+{p})",
+    "es": "Método de pago: {label} (+{p})",
+    "zh": "付款方式：{label}（+{p}）"
+   },
+   "new_payee": {
+    "en": "Paying someone new (+10)",
+    "es": "Pago a alguien nuevo (+10)",
+    "zh": "付款给新收款人（+10）"
+   },
+   "inbound": {
+    "en": "They contacted you first (+10)",
+    "es": "Ellos lo contactaron primero (+10)",
+    "zh": "对方主动联系你（+10）"
+   },
+   "amount_high": {
+    "en": "Large amount, $5,000 or more (+15)",
+    "es": "Monto alto, $5,000 o más (+15)",
+    "zh": "大额，5000美元或以上（+15）"
+   },
+   "amount_mid": {
+    "en": "Amount is $1,000 or more (+8)",
+    "es": "Monto de $1,000 o más (+8)",
+    "zh": "金额1000美元或以上（+8）"
+   }
+  },
+  "shared_options": {
+   "code": {
+    "en": "A one-time code",
+    "es": "Un código de un solo uso",
+    "zh": "一次性验证码"
+   },
+   "password": {
+    "en": "A password or PIN",
+    "es": "Una contraseña o PIN",
+    "zh": "密码或PIN"
+   },
+   "card": {
+    "en": "Card number",
+    "es": "Número de tarjeta",
+    "zh": "银行卡号"
+   },
+   "ssn": {
+    "en": "Social Security number",
+    "es": "Número de Seguro Social",
+    "zh": "社会安全号码"
+   },
+   "remote": {
+    "en": "Installed an app / gave remote access",
+    "es": "Instalé una app / di acceso remoto",
+    "zh": "安装了App/给了远程控制"
+   },
+   "money": {
+    "en": "Already sent money",
+    "es": "Ya envié dinero",
+    "zh": "已经转了钱"
+   }
+  }
+ },
+ "text": {
+  "levels": {
+   "Low": {
+    "en": "Low",
+    "es": "Bajo",
+    "zh": "低"
+   },
+   "Medium": {
+    "en": "Medium",
+    "es": "Medio",
+    "zh": "中"
+   },
+   "High": {
+    "en": "High",
+    "es": "Alto",
+    "zh": "高"
+   },
+   "Critical": {
+    "en": "Critical",
+    "es": "Crítico",
+    "zh": "极高"
+   }
+  },
+  "coach_intro": {
+   "Critical": {
+    "en": "Stop — this looks like a scam.",
+    "es": "Alto: esto parece una estafa.",
+    "zh": "停下——这看起来是诈骗。"
+   },
+   "High": {
+    "en": "Be very careful — this has strong scam warning signs.",
+    "es": "Tenga mucho cuidado: tiene señales fuertes de estafa.",
+    "zh": "务必小心——有明显的诈骗迹象。"
+   },
+   "Medium": {
+    "en": "Slow down — this has some warning signs.",
+    "es": "Vaya despacio: tiene algunas señales de alerta.",
+    "zh": "先别急——有一些可疑迹象。"
+   },
+   "Low": {
+    "en": "This looks mostly normal, but stay alert.",
+    "es": "Parece normal, pero manténgase alerta.",
+    "zh": "看起来基本正常，但请保持警惕。"
+   }
+  },
+  "coach_none": {
+   "en": "PauseGuard didn't find common scam warning signs in this message. That doesn't guarantee it's safe — if it asks for money or personal details, contact the company yourself using a number or website you already trust.",
+   "es": "PauseGuard no encontró señales comunes de estafa en este mensaje. Eso no garantiza que sea seguro: si le pide dinero o datos personales, contacte usted mismo a la empresa con un número o sitio que ya conoce.",
+   "zh": "PauseGuard 没有在这条消息中发现常见的诈骗迹象。但这不代表一定安全——如果对方要钱或个人信息，请用你信任的电话或网站自己联系该公司。"
+  },
+  "coach_kind": {
+   "en": " It matches the **{name}** pattern. {what}",
+   "es": " Coincide con el patrón de **{name}**. {what}",
+   "zh": "这符合**{name}**的模式。{what}"
+  },
+  "next_step": {
+   "en": "**Safest next step:**",
+   "es": "**El paso más seguro:**",
+   "zh": "**最安全的下一步：**"
+  },
+  "actions": {
+   "money": {
+    "urgent": true,
+    "title": {
+     "en": "Call your bank's fraud line now",
+     "es": "Llame ya a la línea de fraude de su banco",
+     "zh": "立即致电银行反诈热线"
+    },
+    "detail": {
+     "en": "Use the number on the back of your card. Ask them to stop or recall the payment — the sooner you call, the better the chance.",
+     "es": "Use el número al reverso de su tarjeta. Pida detener o recuperar el pago: mientras antes llame, mejor.",
+     "zh": "拨打银行卡背面的号码，要求止付或追回款项——越早打，机会越大。"
+    }
+   },
+   "lock": {
+    "urgent": true,
+    "title": {
+     "en": "Lock your account",
+     "es": "Bloquee su cuenta",
+     "zh": "锁定你的账户"
+    },
+    "detail": {
+     "en": "Freeze your card in your bank app and change your online banking password from a device you trust.",
+     "es": "Congele su tarjeta en la app de su banco y cambie su contraseña desde un dispositivo de confianza.",
+     "zh": "在银行App里冻结银行卡，并用可信的设备修改网银密码。"
+    }
+   },
+   "identity": {
+    "urgent": true,
+    "title": {
+     "en": "Protect your identity",
+     "es": "Proteja su identidad",
+     "zh": "保护你的身份信息"
+    },
+    "detail": {
+     "en": "Go to IdentityTheft.gov for a recovery plan and consider a credit freeze with the three credit bureaus.",
+     "es": "Visite IdentityTheft.gov para un plan de recuperación y considere congelar su crédito en las tres agencias.",
+     "zh": "访问 IdentityTheft.gov 获取恢复方案，并考虑在三大征信机构冻结信用。"
+    }
+   },
+   "device": {
+    "urgent": true,
+    "title": {
+     "en": "Disconnect and clean your device",
+     "es": "Desconecte y limpie su dispositivo",
+     "zh": "断网并清理设备"
+    },
+    "detail": {
+     "en": "Turn off Wi-Fi, uninstall the remote-access app, and have the device checked before using online banking again.",
+     "es": "Apague el Wi-Fi, desinstale la app de acceso remoto y revise el equipo antes de volver a usar la banca en línea.",
+     "zh": "关闭Wi-Fi，卸载远程控制软件，检查设备后再使用网银。"
+    }
+   },
+   "stop": {
+    "urgent": null,
+    "title": {
+     "en": "Don't pay, don't reply, don't click",
+     "es": "No pague, no responda, no haga clic",
+     "zh": "不付款、不回复、不点链接"
+    },
+    "detail": {
+     "en": "Stop all contact. Do not send money, codes, or personal details.",
+     "es": "Corte todo contacto. No envíe dinero, códigos ni datos personales.",
+     "zh": "停止一切联系。不要转钱、不要给验证码或个人信息。"
+    }
+   },
+   "verify": {
+    "urgent": false,
+    "title": {
+     "en": "Verify on your own",
+     "es": "Verifique por su cuenta",
+     "zh": "自己核实"
+    },
+    "detail": null
+   },
+   "tell": {
+    "urgent": false,
+    "title": {
+     "en": "Tell someone you trust",
+     "es": "Cuénteselo a alguien de confianza",
+     "zh": "告诉你信任的人"
+    },
+    "detail": {
+     "en": "Scammers rely on secrecy. A 2-minute call with family or a friend can stop a loss.",
+     "es": "Los estafadores dependen del secreto. Una llamada de 2 minutos con familia o amigos puede evitar una pérdida.",
+     "zh": "骗子靠的就是保密。和家人朋友通个两分钟电话，就可能避免损失。"
+    }
+   },
+   "pause": {
+    "urgent": false,
+    "title": {
+     "en": "Pause before acting",
+     "es": "Haga una pausa antes de actuar",
+     "zh": "先暂停，再行动"
+    },
+    "detail": {
+     "en": "Don't use links or numbers in the message. ",
+     "es": "No use enlaces ni números del mensaje. ",
+     "zh": "不要使用消息里的链接或号码。"
+    }
+   },
+   "alert": {
+    "urgent": false,
+    "title": {
+     "en": "Stay alert",
+     "es": "Manténgase alerta",
+     "zh": "保持警惕"
+    },
+    "detail": {
+     "en": "If it later asks for money, codes, or personal info, run it through PauseGuard again.",
+     "es": "Si luego le pide dinero, códigos o datos personales, vuelva a revisarlo con PauseGuard.",
+     "zh": "如果之后对方要钱、验证码或个人信息，请再用 PauseGuard 检查一次。"
+    }
+   },
+   "ftc": {
+    "urgent": false,
+    "title": {
+     "en": "Report the scam to the FTC",
+     "es": "Reporte la estafa a la FTC",
+     "zh": "向FTC举报诈骗"
+    },
+    "detail": {
+     "en": "Reporting helps stop scammers: https://reportfraud.ftc.gov",
+     "es": "Reportar ayuda a detener a los estafadores: https://reportfraud.ftc.gov",
+     "zh": "举报有助于阻止骗子：https://reportfraud.ftc.gov"
+    }
+   },
+   "spam_text": {
+    "urgent": false,
+    "title": {
+     "en": "Forward scam texts to 7726 (SPAM)",
+     "es": "Reenvíe los mensajes de estafa al 7726 (SPAM)",
+     "zh": "把诈骗短信转发到7726（SPAM）"
+    },
+    "detail": {
+     "en": "Then delete the text. Most U.S. carriers support this.",
+     "es": "Luego borre el mensaje. La mayoría de las compañías de EE. UU. lo aceptan.",
+     "zh": "然后删除短信。美国大多数运营商都支持。"
+    }
+   },
+   "ic3": {
+    "urgent": false,
+    "title": {
+     "en": "Report internet crime to the FBI",
+     "es": "Reporte el delito al FBI",
+     "zh": "向FBI举报网络犯罪"
+    },
+    "detail": {
+     "en": "https://www.ic3.gov",
+     "es": "https://www.ic3.gov",
+     "zh": "https://www.ic3.gov"
+    }
+   },
+   "dfpi": {
+    "urgent": false,
+    "title": {
+     "en": "California: report to the DFPI",
+     "es": "California: reporte al DFPI",
+     "zh": "加州：向DFPI举报"
+    },
+    "detail": {
+     "en": "California's financial regulator tracks crypto and investment scams: https://dfpi.ca.gov/file-a-complaint",
+     "es": "El regulador financiero de California rastrea estafas de cripto e inversión: https://dfpi.ca.gov/file-a-complaint",
+     "zh": "加州金融监管机构专门追踪加密货币和投资诈骗：https://dfpi.ca.gov/file-a-complaint"
+    }
+   }
+  },
+  "trusted": {
+   "en": "Hi, it's me. I got a message asking me to {ask}. My bank's PauseGuard tool flagged it as {level} risk ({pb}: {reasons}). Can you call me before I do anything? I'm not sending anything until we talk.",
+   "es": "Hola, soy yo. Recibí un mensaje que me pide {ask}. La herramienta PauseGuard de mi banco lo marcó como riesgo {level} ({pb}: {reasons}). ¿Me puedes llamar antes de que haga algo? No voy a enviar nada hasta que hablemos.",
+   "zh": "是我。我收到一条消息要我{ask}。银行的 PauseGuard 工具把它标为{level}风险（{pb}：{reasons}）。你能先给我打个电话吗？我们谈之前我什么都不会转。"
+  },
+  "ask": {
+   "money": {
+    "en": "send money",
+    "es": "enviar dinero",
+    "zh": "转钱"
+   },
+   "info": {
+    "en": "share personal information",
+    "es": "compartir información personal",
+    "zh": "提供个人信息"
+   }
+  },
+  "joiner": {
+   "en": " and ",
+   "es": " y ",
+   "zh": "和"
+  },
+  "bank_action": {
+   "Critical": "HOLD payment; outbound call to member on number of record; flag payee",
+   "High": "Show full-screen scam warning; require member confirmation; offer 24h payment delay",
+   "Medium": "Show in-app education card before payment",
+   "Low": "Allow; no action"
+  },
+  "elder_flag": "Member 65+: review for elder financial abuse report (Cal. WIC §15630.1, form SOC 342)",
+  "granite_lang": {
+   "en": "English",
+   "es": "Spanish",
+   "zh": "Simplified Chinese"
+  }
+ },
+ "detect": {
+  "cjk": "[一-鿿]",
+  "es_words": [
+   "usted",
+   "su",
+   "para",
+   "que",
+   "el",
+   "la",
+   "por",
+   "una",
+   "cuenta",
+   "hoy",
+   "necesito",
+   "pague",
+   "banco",
+   "tiene",
+   "mensaje",
+   "dinero",
+   "favor",
+   "llame"
+  ],
+  "es_min": 3
+ },
+ "levels": [
+  [
+   "Low",
+   0
+  ],
+  [
+   "Medium",
+   25
+  ],
+  [
+   "High",
+   50
+  ],
+  [
+   "Critical",
+   80
+  ]
+ ],
+ "typology": {
+  "entity_weight": 2.5,
+  "boost_weight": 1.5,
+  "min_score": 1.5,
+  "granite_override_below": 3.0
+ }
+}

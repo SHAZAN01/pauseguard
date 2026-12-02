@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fraud-ops console — PauseGuard</title>
+  <meta name="description" content="PauseGuard fraud-operations console for credit unions: explainable scam cases, payment holds and California elder-abuse review flags.">
+  <meta name="theme-color" content="#07080a">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body class="console-body">
+  <div class="console">
+    <aside class="side" aria-label="Console navigation">
+      <a class="brand" href="index.html"><img class="brand-mark" src="assets/favicon.svg" alt=""> <span class="brand-text">PauseGuard</span></a>
+      <a class="navi active" href="#queue">▤ Case queue</a>
+      <a class="navi" href="#insights">◔ Scam insights</a>
+      <a class="navi" href="#quality">✓ Detection quality</a>
+      <a class="navi" href="app.html">↗ Member app</a>
+      <a class="navi" href="index.html">← Website</a>
+      <div class="org"><b style="color:#fff">Harborline Credit Union</b><br>Fictional institution · synthetic demo data<br><br>Engine: 9 agents · rules mode<br>Same engine as the member app</div>
+    </aside>
+
+    <main class="main" id="main">
+      <div class="c-top">
+        <div>
+          <h1>Fraud-ops console</h1>
+          <div class="sub">Scam cases flagged by the PauseGuard pause screen · California</div>
+        </div>
+        <div class="right">
+          <span class="chip lvl-Low" id="engineChip">Loading engine…</span>
+          <a class="btn btn-coral btn-sm" href="app.html">Open member app</a>
+        </div>
+      </div>
+
+      <section class="kpis" aria-label="Key numbers">
+        <div class="kpi"><span>Cases in queue</span><b id="kCases">0</b><small id="kCasesSub">&nbsp;</small></div>
+        <div class="kpi alert"><span>Payments held (Critical)</span><b id="kHeld">0</b><small>auto-hold + call member</small></div>
+        <div class="kpi"><span>Elder (65+) reviews · SOC 342</span><b id="kElder" style="color:var(--medium)">0</b><small>Cal. WIC §15630.1</small></div>
+        <div class="kpi"><span>Payment value paused</span><b id="kValue">$0</b><small>High + Critical · synthetic</small></div>
+      </section>
+
+      <section class="c-panel" id="queue">
+        <h2>Case queue</h2>
+        <p class="hint">Click a case to see why it was flagged and take action. All messages and members are synthetic.</p>
+        <div class="filters">
+          <label class="sr-only" for="fLevel">Risk level</label>
+          <select id="fLevel"><option value="">All risk levels</option><option>Critical</option><option>High</option><option>Medium</option><option>Low</option></select>
+          <label class="sr-only" for="fLang">Language</label>
+          <select id="fLang"><option value="">All languages</option><option value="en">English</option><option value="es">Español</option><option value="zh">中文</option></select>
+          <label class="sr-only" for="fElder">Age</label>
+          <select id="fElder"><option value="">All members</option><option value="65">Members 65+</option></select>
+          <label class="sr-only" for="fSearch">Search</label>
+          <input id="fSearch" type="search" placeholder="Search messages, cities, scam types…" style="flex:1;min-width:200px">
+        </div>
+        <div style="overflow-x:auto">
+          <table class="queue">
+            <thead><tr><th>Case</th><th>Member</th><th>Message</th><th>Lang</th><th>Risk</th><th>Scam type</th><th>Amount</th><th>Status</th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="c-panel" id="insights">
+        <h2>Scam insights</h2>
+        <p class="hint">What scammers are trying on your members right now (High and Critical cases).</p>
+        <div class="charts">
+          <div><h3 style="font-size:.9rem;margin:0 0 12px">By scam type</h3><div class="bars" id="chartType"></div></div>
+          <div><h3 style="font-size:.9rem;margin:0 0 12px">By language</h3><div class="donut-wrap"><svg id="donut" width="130" height="130" viewBox="0 0 42 42" aria-label="Language mix"></svg><div class="legend" id="donutLegend"></div></div></div>
+          <div><h3 style="font-size:.9rem;margin:0 0 12px">By city</h3><div class="bars" id="chartCity"></div></div>
+        </div>
+      </section>
+
+      <section class="c-panel" id="quality">
+        <h2>Detection quality</h2>
+        <p class="hint">Measured live in your browser on labeled synthetic test sets. <b>dev</b> was used to build the rules.
+          <b>holdout2</b> and <b>multilingual</b> were written before the rules they test and never tuned on, so those are the honest numbers.
+          Rules-only mode; IBM Granite review adds coverage on top.</p>
+        <div style="overflow-x:auto"><table class="q-table"><thead><tr><th>Dataset</th><th>Messages</th><th>Scams rated High/Critical</th><th>Scams with any warning</th><th>False alarms on real messages</th></tr></thead><tbody id="qualityRows"></tbody></table></div>
+      </section>
+    </main>
+  </div>
+
+  <aside class="drawer" id="drawer" aria-hidden="true" aria-labelledby="dTitle">
+    <button class="close" id="dClose" type="button" aria-label="Close">✕</button>
+    <div id="dBody"></div>
+  </aside>
+
+  <script type="module" src="assets/js/console.js"></script>
+</body>
+</html>
