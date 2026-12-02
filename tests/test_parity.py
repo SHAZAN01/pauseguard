@@ -30,7 +30,7 @@ def test_js_and_python_engines_agree():
         for m in load(name):
             a = orch.assess(m["text"], PaymentContext(**m.get("context", {})), m.get("lang"))
             j = js_by_id[m["id"]]
-            py = {"score": a.score, "level": a.level, "lang": a.lang, "playbook": a.playbook_id,
+            py = {"score": a.score, "level": a.level, "context_score": a.context_score, "lang": a.lang, "playbook": a.playbook_id,
                   "signals": [h.signal_id for h in a.hits], "actions": [x["key"] for x in a.actions],
                   "trusted": a.trusted_message, "explanation": a.explanation,
                   "spans": [list(s) for s in all_spans(m["text"])]}

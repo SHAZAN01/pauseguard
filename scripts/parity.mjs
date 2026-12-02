@@ -15,7 +15,7 @@ for (const f of files) {
   const data = JSON.parse(readFileSync(join(root, "data", f + ".json"), "utf8"));
   for (const m of data) {
     const a = await engine.assess(m.text, m.context || {}, m.lang || null, null);
-    out.push({ id: m.id, score: a.score, level: a.level, lang: a.lang, playbook: a.playbook_id,
+    out.push({ id: m.id, score: a.score, level: a.level, lang: a.lang, playbook: a.playbook_id, context_score: a.context_score,
       signals: a.hits.map((h) => h.signal_id), actions: a.actions.map((x) => x.key),
       trusted: a.trusted_message, explanation: a.explanation, spans: engine.allSpans(m.text) });
   }

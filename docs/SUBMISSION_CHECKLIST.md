@@ -8,7 +8,7 @@ Team: **Shazan Ansar Mohammed** and **Saina Zardosht**. Each of you uploads the 
 | 2 | Problem and Solution Statement (≤ 500 words) | `docs/PROBLEM_AND_SOLUTION.md` | ☐ |
 | 3 | Technology Statement on IBM Bob and IBM tools (≤ 500 words) | `docs/TECHNOLOGY_STATEMENT.md` | ☐ |
 | 4 | Public GitHub repository link | https://github.com/SHAZAN01/pauseguard | ☐ |
-| 5 | Working prototype link | https://shazan01.github.io/pauseguard/ | ☐ |
+| 5 | Working prototype link | https://shazan01.github.io/pauseguard/ (live demo: `/demo.html`) | ☐ |
 | 6 | Proof of the mandatory SkillsBuild courses | Your own screenshots or credential PDFs | ☐ |
 
 ## Before you submit, check that:
@@ -30,5 +30,6 @@ Challenge: Revolutionizing Banking & Financial Services
 3. Technology Statement: attached / pasted below
 4. GitHub repository: https://github.com/SHAZAN01/pauseguard
 5. Working prototype (website): https://shazan01.github.io/pauseguard/
+   Live phone demo: https://shazan01.github.io/pauseguard/demo.html
 6. SkillsBuild course completion: screenshots attached
 ```

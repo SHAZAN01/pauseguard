@@ -358,7 +358,7 @@ export function createEngine(rules) {
       "Bank action: " + caseNote.recommended_bank_actions[0].split(";")[0], t);
 
     return {
-      score: r.score, level, level_label: tr(T.levels[level], lang), lang, playbook_id: pb.id,
+      score: r.score, level, level_label: tr(T.levels[level], lang), lang, playbook_id: pb.id, context_score: c.pts,
       playbook_name: tr(pb.name, lang), hits, context_points: c.notes, explanation: coach.text, actions,
       trusted_message: msg, case_note: caseNote, trace, floor_reasons: r.reasons, granite_used: graniteUsed,
       backend_label: llm && llm.available ? llm.label : "Rules mode",

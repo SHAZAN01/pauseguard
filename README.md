@@ -6,7 +6,7 @@ Built with **IBM Granite** and **IBM Bob** · English · Español · 中文
 [![tests](https://github.com/SHAZAN01/pauseguard/actions/workflows/ci.yml/badge.svg)](https://github.com/SHAZAN01/pauseguard/actions)
 
 **🌐 Live website:** https://shazan01.github.io/pauseguard/ · **🎬 Video (3 min):** _add your YouTube link_
-**Pages:** [Landing](https://shazan01.github.io/pauseguard/) · [Scam checker](https://shazan01.github.io/pauseguard/app.html) · [Bank console](https://shazan01.github.io/pauseguard/console.html)
+**Pages:** [Landing](https://shazan01.github.io/pauseguard/) · [▶ Live phone demo](https://shazan01.github.io/pauseguard/demo.html) · [Scam checker](https://shazan01.github.io/pauseguard/app.html) · [Bank console](https://shazan01.github.io/pauseguard/console.html)
 
 **Team:** Shazan Ansar Mohammed (Team Lead & Technical Lead) · Saina Zardosht (Research Lead, Solution Designer &
 Communications Lead), California State University, Dominguez Hills
@@ -21,7 +21,11 @@ agent," "grandchild" or "consulate officer" talks them into it. Bank fraud tools
 conversation. **16.9M Californians** speak a language other than English at home, and scammers target them in-language.
 
 ## The product
-| Member app (`app.html`) | Bank fraud-ops console (`console.html`) |
+**▶ Live phone demo (`demo.html`):** a member tries to wire $18,500. PauseGuard pauses, nine agents decide, and the payment is cancelled.
+
+![Phone demo](docs/screenshots/5_demo.png)
+
+| Member scam checker (`app.html`) | Bank fraud-ops console (`console.html`) |
 |---|---|
 | ![App](docs/screenshots/2_app_verdict.png) | ![Console](docs/screenshots/4_console.png) |
 
@@ -51,7 +55,8 @@ assets/js/engine.js     Browser engine (9 agents) — runs the website with no s
 pauseguard/             Python reference engine (same rules) + IBM Granite/watsonx.ai client + evaluation
 tests/test_parity.py    Proves both engines give identical results on all 81 test messages
 assets/js/granite.js    IBM Granite via Ollama, called from the browser (messages stay on your computer)
-index.html · app.html · console.html   Website: landing, member app, bank console
+index.html · demo.html · app.html · console.html   Landing (with SVG figures), phone demo, member app, bank console
+assets/js/charts.js     Hand-built animated SVG charts: FTC trend, architecture diagram, score waterfall, results
 docs/                   Statements, video script, IBM Bob prompts, business model, checklist
 bob_sessions/           IBM Bob task session screenshots
 ```

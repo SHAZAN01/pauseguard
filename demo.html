@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Live demo: the pause screen — PauseGuard</title>
+  <meta name="description" content="Interactive demo: a credit-union member tries to send money to a scammer and PauseGuard steps in. Built by Shazan Ansar Mohammed and Saina Zardosht.">
+  <meta name="theme-color" content="#07080a">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body class="app-body">
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="index.html" aria-label="PauseGuard home"><img class="brand-mark" src="assets/favicon.svg" alt=""> <span class="brand-text">PauseGuard</span></a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="index.html#what">What it does</a>
+        <a href="demo.html" aria-current="page">Live demo</a>
+        <a href="app.html">Check a message</a>
+        <a href="console.html">Bank console</a>
+      </nav>
+      <div class="nav-cta"><a class="btn btn-coral btn-sm" href="app.html">Check your own message</a></div>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <section class="demo-head">
+      <span class="eyebrow">Interactive demo</span>
+      <h1 class="display">The pause screen, <em>live</em>.</h1>
+      <p class="lede">This is what a credit-union member sees. Pick a scenario, tap <b>Send</b> on the phone, and watch PauseGuard's
+        nine agents work behind the scenes, in English, Español or 中文.</p>
+      <div class="scenarios" id="scenarios" role="group" aria-label="Scenario"></div>
+      <div class="demo-tools">
+        <button class="btn btn-ghost btn-sm" id="autoplay" type="button">▶ Auto-play this scenario</button>
+        <button class="btn btn-ghost btn-sm" id="restart" type="button">↺ Restart</button>
+      </div>
+    </section>
+
+    <section class="demo-grid">
+      <div class="phone-col">
+        <div class="phone" aria-label="Phone demo">
+          <div class="phone-notch"></div>
+          <div class="phone-screen" id="screen" aria-live="polite"></div>
+        </div>
+        <p class="fine" style="text-align:center;margin-top:14px">"Harborline Credit Union" is fictional. Every verdict is computed live by the real engine.</p>
+      </div>
+
+      <div class="behind">
+        <div class="behind-card">
+          <div class="behind-head"><span class="eyebrow">Behind the scenes</span><span class="fine" id="engineState">Engine ready</span></div>
+          <ol class="agents-live" id="agentsLive"></ol>
+        </div>
+        <div class="behind-card" id="whyCard" hidden>
+          <div class="behind-head"><span class="eyebrow">Why this verdict</span><span class="chip" id="whyChip"></span></div>
+          <ul class="why-list" id="whyList"></ul>
+        </div>
+        <div class="behind-card" id="bankCard" hidden>
+          <div class="behind-head"><span class="eyebrow">Sent to the bank's fraud console</span><a class="fine" href="console.html" style="color:var(--lime)">Open console →</a></div>
+          <pre class="json" id="caseNote"></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <div><a class="brand" href="index.html"><img class="brand-mark" src="assets/favicon.svg" alt=""> PauseGuard</a>
+        <p>Designed and built by <b style="color:var(--text)">Shazan Ansar Mohammed</b> and <b style="color:var(--text)">Saina Zardosht</b>, CSU Dominguez Hills.
+        IBM SkillsBuild AI Experiential Learning Lab, Fall 2026. Student proof of concept, not financial advice.</p></div>
+      <div><h5>Product</h5><ul><li><a href="index.html">Home</a></li><li><a href="app.html">Scam checker</a></li><li><a href="console.html">Bank console</a></li></ul></div>
+      <div><h5>Built with</h5><ul><li>IBM Granite 4.1</li><li>IBM Bob IDE</li><li>Vanilla JS · GitHub Pages</li></ul></div>
+    </div>
+  </footer>
+
+  <script type="module" src="assets/js/demo.js"></script>
+</body>
+</html>

@@ -67,6 +67,7 @@ class Assessment:
     floor_reasons: List[str]
     granite_used: bool
     backend_label: str
+    context_score: int = 0
 
     def to_dict(self) -> Dict[str, Any]:
         return asdict(self)
@@ -406,4 +407,4 @@ class Orchestrator:
 
         return Assessment(score, level, tr(rules()["text"]["levels"][level], lang), lang, pb["id"],
                           tr(pb["name"], lang), hits, cnotes, explanation, actions, msg, case, trace,
-                          floor_reasons, granite_used, self.llm.label)
+                          floor_reasons, granite_used, self.llm.label, cpts)

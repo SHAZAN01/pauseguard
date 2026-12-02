@@ -1,4 +1,5 @@
 import { loadEngine } from "./engine.js";
+import { barChart, groupedBars, waterfall, architecture, animateWhenVisible } from "./charts.js";
 import { $, $$, esc, countUp, revealOnScroll, reducedMotion, spotlight, LEVEL_COLORS } from "./ui.js";
 
 revealOnScroll();
@@ -114,10 +115,14 @@ const io = new IntersectionObserver((entries) => {
 }, { threshold: 0.6 });
 $$("[data-count]").forEach((el) => io.observe(el));
 
-/* ---------------- Agent pipeline animation ---------------- */
-new IntersectionObserver(([e], obs) => {
-  if (e.isIntersecting) { $("#pipeline").classList.add("run"); obs.disconnect(); }
-}, { threshold: 0.4 }).observe($("#pipeline"));
+/* ---------------- Figures ---------------- */
+barChart($("#ftcChart"), [
+  { label: "2020", value: 3.5, text: "$3.5B" }, { label: "2021", value: 6.1, text: "$6.1B" },
+  { label: "2022", value: 8.8, text: "$8.8B" }, { label: "2023", value: 10.0, text: "$10B" },
+  { label: "2024", value: 12.5, text: "$12.5B" }, { label: "2025", value: 15.9, text: "$15.9B" },
+]);
+architecture($("#arch"), $("#archCaption"));
+$$(".story .step").forEach((el) => animateWhenVisible(el));
 
 /* ---------------- ROI calculator ---------------- */
 (function roi() {
@@ -225,7 +230,52 @@ async function consoleMock(engine) {
   countUp($("#mk1"), rows.length); countUp($("#mk2"), held); countUp($("#mk3"), elder);
 }
 
+async function anatomy(engine) {
+  const ctx = { method: "wire", amount: 18500, new_payee: true, they_contacted_me: true };
+  const text = "This is Daniel from the Harborline Bank security department. Your account has been compromised by an employee at your branch, so don't go to the bank. To protect your money you must move your savings to a safe account we set up for you today. Stay on the line and don't hang up.";
+  const a = await engine.assess(text, ctx, "en");
+  const steps = [];
+  let keep = 1, prev = 0;
+  for (const h of a.hits) {
+    keep *= 1 - Math.min(h.weight, 60) / 100;
+    const s = Math.floor(100 * (1 - keep) + 0.5);
+    steps.push({ label: h.label, from: prev, to: s, kind: "signal" });
+    prev = s;
+  }
+  keep *= 1 - Math.min(a.context_score, 60) / 100;
+  const c = Math.floor(100 * (1 - keep) + 0.5);
+  steps.push({ label: "Payment: wire, $18.5k, new payee", from: prev, to: c, kind: "context" });
+  prev = c;
+  if (a.score > prev) steps.push({ label: "Safety floor: 'safe account' script", from: prev, to: a.score, kind: "floor" });
+  steps.push({ label: `Final: ${a.level}`, from: 0, to: a.score, kind: "final" });
+  $("#anScore").textContent = a.score;
+  waterfall($("#waterfall"), steps);
+}
+
+async function results(engine) {
+  const sets = [["Dev set", "data/sample_messages.json"], ["Holdout 1", "data/holdout_messages.json"],
+    ["Blind EN", "data/holdout2_messages.json"], ["Blind ES/中文", "data/holdout_ml_messages.json"]];
+  const groups = [];
+  for (const [label, url] of sets) {
+    const data = await (await fetch(url)).json();
+    let hi = 0, any = 0, fa = 0, scams = 0, legit = 0;
+    for (const m of data) {
+      const a = await engine.assess(m.text, m.context || {}, m.lang || null);
+      const isHi = a.level === "High" || a.level === "Critical";
+      if (m.label === "scam") { scams++; if (isHi) hi++; if (a.level !== "Low") any++; } else { legit++; if (isHi) fa++; }
+    }
+    groups.push({ label, values: [hi / scams, any / scams, fa / legit] });
+  }
+  groupedBars($("#resultsChart"), groups, [
+    { name: "Scams rated High/Critical", color: "#c6f432" },
+    { name: "Scams with any warning", color: "#8b7cff" },
+    { name: "False alarms on real messages", color: "#ff3b5c" },
+  ]);
+}
+
 loadEngine("rules/rules.json").then((engine) => {
+  anatomy(engine);
+  results(engine);
   langCards(engine);
   consoleMock(engine);
   runDemo(engine);
